@@ -1,0 +1,32 @@
+# Gros binaires : jamais dans git (voir les Releases)
+output/
+*.iso
+*.img
+*.qcow2
+*.raw
+*.part*
+bzImage*
+vmlinuz*
+initrd*
+kernel-src/
+kernel/kbuild-output/
+kernel/*.log
+work/
+prebuilt/
+downloads/
+upstream-ohos-qemu/
+vm/
+out/
+# Captures et traces de tests : seules docs/img/* et tests-logs/ (texte) sont suivis
+tests/
+*.png
+!docs/img/*.png
+*.tgz
+*.tar.gz
+*.tar.zst
+# Secrets
+.env
+*.token
+*.pem
+*.key
+hosts.yml

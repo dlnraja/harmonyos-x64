@@ -1,0 +1,7 @@
+#!/inst/bin/sh
+. /inst/common.sh
+early_mounts
+exec </dev/console >/dev/console 2>&1
+find_iso && msg "medium mounted at /inst/iso"
+msg "Rescue shell. Tools: busybox, sgdisk, mkfs.fat, mkfs.f2fs, grub-install. 'reboot -f' to restart."
+exec sh

@@ -1,0 +1,8 @@
+# fstab file (OHOS x86_64 PC/ISO build: partitions are exposed as loop0..4 by /inst/disk-init or /inst/live-init)
+#<src>                                                  <mnt_point> <type>    <mnt_flags and options>                              <fs_mgr_flags>
+/dev/block/loop0	/usr		ext4	ro,barrier=1  wait,required
+/dev/block/loop1	/vendor		ext4	ro,barrier=1  wait,required
+/dev/block/loop2	/sys_prod	ext4	ro,barrier=1  wait
+/dev/block/loop3	/chip_prod	ext4	ro,barrier=1  wait
+/dev/block/loop4	/data		f2fs	nosuid,nodev,noatime,usrquota,grpquota,prjquota wait,reservedsize=104857600
+/dev/block/by-name/misc			/misc	none	none	wait

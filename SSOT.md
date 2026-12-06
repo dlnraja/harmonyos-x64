@@ -1,0 +1,67 @@
+# SSOT — source unique de vérité (harmonyos-x64)
+
+**Dernière synchronisation du dépôt :** (mise à jour automatique par `scripts/sync-repo.sh`)
+Heures en Europe/Paris (CET, UTC+1). Détails historiques : `docs/NOTES-STATUS.md`.
+
+## 1. Objectif et périmètre
+ISO **OpenHarmony 7.0 x86_64** installable, démarrant en **BIOS et UEFI**, d'abord en VM, puis sur PC courants (pilotes génériques/anciens). Base : OpenHarmony (open source) et **non** HarmonyOS commercial (pas d'image publique, sources/licence fermées ; aucune image commerciale téléchargée ni redistribuée).
+
+## 2. État actuel (6 décembre 2026)
+| Élément | État |
+|---|---|
+| ISO publiée | `v2-preview` (pré-release, **VM uniquement**) : `openharmony-x86_64-installer-v2.iso`, 2 436 816 896 octets, SHA256 `7c2033bd6797321a5590def4880d7ed795ed86d3a60beeecff3b7ea97b6ed05d` |
+| Contenu ISO | images `x86_64_virt` de `harmony-contrib/ohos-qemu v20261204` (SHA256 de l'archive `036366455a1818cf88615aea8edcc8acaeb897d8c4c5cdbbd802c9a0af90e2e9`), noyau Linux 6.6.101 d'origine, GRUB 2 hybride, installateur busybox |
+| Correctif sécurité | formatage automatique des disques AHCI/NVMe désactivé (`scripts/patch-qemu-init-setup.sh`) |
+| Noyau « PC générique » | **non utilisable** (ABI `access_tokenid` ≠ userspace 7.0) ; à refaire avec le noyau exact de la release 7.0 via le build complet |
+| Test sur PC réel | **jamais fait** |
+| Workflows | `kernel-and-iso.yml` (runner GitHub, non validé en conditions réelles) ; `full-ohos-build-selfhosted.yml` (runner auto-hébergé **non enregistré**, TODO des patches remplacé par `apply-ohos-qemu-patches.sh`, non testé) |
+
+## 3. Versions
+- OpenHarmony : 7.0-Release (tag `OpenHarmony-v7.0-Release`), manifeste `https://gitcode.com/openharmony/manifest.git` (le manifeste 7.0 n'existe pas sur gitee). Verrou ohos-qemu : manifeste `f079c4ad9848f9cc4a9a4b3a3613ad8fbb142549`, 519 projets.
+- Noyau livré : Linux 6.6.101 (build OHOS d'origine) ; noyau exact 7.0 : commit `14c77f15` (à récupérer par `repo sync`).
+- ohos-qemu : release `v20261204` (MIT).
+- Hôte de test : QEMU en TCG (KVM indisponible) ; OVMF (UEFI) et SeaBIOS (BIOS).
+
+## 4. Matrice de tests (ISO v2, VM, TCG)
+| Firmware | Disque | GPU | Résultat |
+|---|---|---|---|
+| UEFI | AHCI | virtio-gpu | ✅ bureau ~510 s, stable 12 min, GPT intacte |
+| UEFI | NVMe | virtio-gpu | ✅ bureau au 2ᵉ démarrage (~600 s), GPT intacte |
+| BIOS | NVMe | virtio-gpu | ✅ bureau (RAM ≤ 2560 Mo) |
+| BIOS | virtio-blk | virtio-gpu | ✅ bureau (test initial v1) |
+| BIOS | AHCI | virtio-gpu | ❔ pas de résultat propre |
+| UEFI/BIOS | AHCI/NVMe | VGA standard | ❌ pas de `renderD128` → crash `foundation` → panic |
+| PC réel | — | — | ⛔ non testé |
+Preuves : `docs/img/`, `tests-logs/`.
+
+## 5. Bugs connus
+1. **Sans virtio-gpu, pas d'interface graphique** (`/dev/dri/renderD128` absent). Non résolu ; piste : noyau avec vgem + pilotes DRM + Mesa.
+2. **Noyau PC (gitee master)** incompatible ABI avec userspace 7.0.
+3. **NVMe sous SeaBIOS** : échec si RAM invitée ≥ ~2,75 Go (artefact QEMU/SeaBIOS) ; sur PC réel dépend du firmware.
+4. **Lenteur** : 8–10 min jusqu'au bureau en TCG ; deux VM en parallèle provoquent des stalls RCU / sorties silencieuses (artefact d'hôte).
+5. **Corrigé (v2)** : l'image d'origine reformatait tout disque AHCI/NVMe (voir `docs/diagnostics.md`). Corrigé et vérifié en VM seulement.
+6. L'installateur efface le disque choisi : jamais hors VM / disque jetable.
+
+## 6. Décisions (datées)
+- **2026-12-06 (matin)** : base OpenHarmony, pas HarmonyOS commercial (pas d'image publique x86_64 ; on ne télécharge/redistribue pas d'images commerciales).
+- **2026-12-06** : utiliser les images communautaires ohos-qemu v20261204 comme première base, avec ISO hybride GRUB maison.
+- **2026-12-06 07:35** : neutraliser `mke2fs` automatique de `qemu-init-setup.sh` (cause de l'effacement des disques).
+- **2026-12-06** : abandon du noyau gitee master 6.6.101 (ABI) ; noyau exact 7.0 via build complet.
+- **2026-12-06 12:20** : build complet sur PC HP sous WSL2 Ubuntu-22.04 (distro séparée), sources dans le disque Linux, manifeste gitcode.
+- **2026-12-06 13:xx** : dépôt **public**, licence Apache-2.0 (cohérent avec OpenHarmony), ISO en pré-release découpée en parties < 2 GiB.
+- Pas de runner auto-hébergé enregistré sans accord explicite du propriétaire.
+
+## 7. Build complet sur le HP (WSL2)
+- Sync démarrée le **6/12/2026 à 12:30** (`repo sync -c -j8`, tag `OpenHarmony-v7.0-Release`) ; **terminée avec succès** avant 13:03 ; `git lfs pull` 13:03 → 13:15 ; téléchargement des prébuilts démarré à 13:15.
+- `03-build.sh` attend `SYNC_DONE` + `PREBUILTS_OK` puis : ajoute `kernel/pc_x86_64.fragment.config` + `CONFIG_DRM_VGEM=y` à `x86_64_virt_defconfig`, réactive le support CPU AMD/Hygon, lance `./build.sh --product-name x86_64_virt --ccache` (journal `~/ohos-logs/build.log`).
+- Estimation : build 4–8 h sur 12 threads (soit fin entre ~18 h et ~23 h CET si lancé vers 14 h–15 h).
+- Publication des résultats : `hp-build/04-publish-results.sh` (préparé, non lancé) ; nécessite une authentification GitHub **sur le HP** (voir `docs/hp-wsl2-build.md`).
+- Mise à jour de cette section : à chaque `sync-repo.sh`.
+
+## 8. Prochaines étapes
+1. Terminer le build complet 7.0 sur le HP, récupérer les images et le noyau exact, regarder si `renderD128` est possible avec vgem/i915/amdgpu.
+2. Reconstruire l'ISO avec ce noyau (+ correctif anti-formatage, à reporter dans le `vendor` si le build l'embarque), retester la matrice.
+3. Authentifier `gh` sur le HP pour publier journaux et images ; **accord du propriétaire requis** avant d'enregistrer un runner auto-hébergé (`full-ohos-build-selfhosted.yml`).
+4. Valider `kernel-and-iso.yml` en exécution réelle sur GitHub Actions.
+5. Tests sur PC réel **uniquement** sur matériel jetable, après revue de sécurité de l'installateur.
+6. Compléter le tableau de compatibilité matérielle avec les retours de la communauté.

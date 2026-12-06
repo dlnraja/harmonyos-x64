@@ -1,0 +1,35 @@
+===== scripts/test-boot.sh v2a-uefi-ahci bios ahci virtio 600 (07:47:03)
+bash: line 1: 767077 Killed                  <repo>/scripts/run-vm.sh v2a-uefi-ahci bios ahci disk virtio > <repo>/tests/v2a-uefi-ahci/qemu-disk.out 2>&1
+Traceback (most recent call last):
+  File "<repo>/scripts/qmp.py", line 5, in <module>
+    f.readline()
+    ~~~~~~~~~~^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+!! VM exited (guest reboot/poweroff with -no-reboot, or crash) before 150s
+Traceback (most recent call last):
+  File "<repo>/scripts/qmp.py", line 4, in <module>
+    s=socket.socket(socket.AF_UNIX); s.connect(sys.argv[1]); f=s.makefile('rw')
+                                     ~~~~~~~~~^^^^^^^^^^^^^
+ConnectionRefusedError: [Errno 111] Connection refused
+== bios-ahci-virtio after 150s
+[ohos-iso] system: /dev/sda4 -> loop0
+[ohos-iso] system: /dev/sda4 -> loop0
+[ohos-iso] vendor: /dev/sda5 -> loop1
+[ohos-iso] vendor: /dev/sda5 -> loop1
+[ohos-iso] sys_prod: /dev/sda6 -> loop2
+[ohos-iso] sys_prod: /dev/sda6 -> loop2
+[ohos-iso] chip_prod: /dev/sda7 -> loop3
+[ohos-iso] chip_prod: /dev/sda7 -> loop3
+[ohos-iso] userdata: /dev/sda8 -> loop4
+[ohos-iso] userdata: /dev/sda8 -> loop4
+[ohos-iso] handoff to OpenHarmony init: /dev = console 
+Traceback (most recent call last):
+  File "<repo>/scripts/qmp.py", line 4, in <module>
+    s=socket.socket(socket.AF_UNIX); s.connect(sys.argv[1]); f=s.makefile('rw')
+                                     ~~~~~~~~~^^^^^^^^^^^^^
+ConnectionRefusedError: [Errno 111] Connection refused
+===== scripts/check-gpt.sh v2a-uefi-ahci (07:49:45)
+GPT-CHECK v2a-uefi-ahci: OK (GPT intact) 07:49:45

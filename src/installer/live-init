@@ -1,0 +1,19 @@
+#!/inst/bin/sh
+# Live mode: expose OHOS partition images from the ISO as loop devices, then hand PID 1 to OHOS init.
+. /inst/common.sh
+early_mounts
+msg "OpenHarmony x86_64 live boot"
+find_iso || die "install medium not found"
+RAM_KB=$(awk '/MemTotal/{print $2}' /proc/meminfo)
+mount -t tmpfs -o size=$((RAM_KB*3/4))k,mode=0755 tmpfs /inst/rw || die "tmpfs"
+I=/inst/iso/images
+losetup -r /dev/loop0 $I/system.img || die "loop system"
+losetup -r /dev/loop1 $I/vendor.img || die "loop vendor"
+gunzip -c $I/sys_prod.img.gz  > /inst/rw/sys_prod.img  && losetup /dev/loop2 /inst/rw/sys_prod.img  || die "sys_prod"
+gunzip -c $I/chip_prod.img.gz > /inst/rw/chip_prod.img && losetup /dev/loop3 /inst/rw/chip_prod.img || die "chip_prod"
+DATA_MB=$(cmdline_get ohosiso.livedata_mb || echo 4096)
+truncate -s ${DATA_MB}M /inst/rw/userdata.img
+mkfs.f2fs -f -q -O encrypt,verity,extra_attr,project_quota,quota,sb_checksum -l /data /inst/rw/userdata.img >/dev/null || die "mkfs.f2fs"
+losetup /dev/loop4 /inst/rw/userdata.img || die "loop userdata"
+msg "loop devices ready: system=loop0 vendor=loop1 sys_prod=loop2 chip_prod=loop3 userdata=loop4 (RAM-backed, lost at reboot)"
+handoff_to_ohos "$@"

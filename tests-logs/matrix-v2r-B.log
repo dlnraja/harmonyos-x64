@@ -1,0 +1,15 @@
+===== scripts/test-boot.sh v2b-uefi-nvme uefi nvme virtio 600 (07:47:03)
+== uefi-nvme-virtio after 600s
+[ohos-iso] system: /dev/nvme0n1p4 -> loop0
+[ohos-iso] system: /dev/nvme0n1p4 -> loop0
+[ohos-iso] vendor: /dev/nvme0n1p5 -> loop1
+[ohos-iso] vendor: /dev/nvme0n1p5 -> loop1
+[ohos-iso] sys_prod: /dev/nvme0n1p6 -> loop2
+[ohos-iso] sys_prod: /dev/nvme0n1p6 -> loop2
+[ohos-iso] chip_prod: /dev/nvme0n1p7 -> loop3
+[ohos-iso] chip_prod: /dev/nvme0n1p7 -> loop3
+[ohos-iso] userdata: /dev/nvme0n1p8 -> loop4
+[ohos-iso] userdata: /dev/nvme0n1p8 -> loop4
+[ohos-iso] handoff to OpenHarmony init: /dev = console 
+===== scripts/check-gpt.sh v2b-uefi-nvme (07:58:10)
+GPT-CHECK v2b-uefi-nvme: OK (GPT intact) 07:58:10

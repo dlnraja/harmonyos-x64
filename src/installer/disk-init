@@ -1,0 +1,25 @@
+#!/inst/bin/sh
+# Installed-system pre-init: OHOS ueventd only creates /dev/block/by-name/* for disks under a *platform* bus
+# device (ARM SoCs). PC disks (AHCI/NVMe/virtio/USB) sit on PCI, so we resolve GPT partition names ourselves
+# and expose them as fixed loop devices (loop0..4) which the ohos.required_mount.* cmdline points to.
+. /inst/common.sh
+early_mounts
+WANT_GUID=$(cmdline_get ohos.diskguid)
+disk_guid() { bs=$(cat /sys/block/$1/queue/logical_block_size 2>/dev/null || echo 512)
+  dd if=/dev/$1 bs=1 skip=$((bs+56)) count=16 2>/dev/null | hexdump -v -e '16/1 "%02x"'; }
+find_parts() {
+  for u in /sys/class/block/*/uevent; do
+    pn=$(sed -n 's/^PARTNAME=//p' $u); [ "$pn" = system ] || continue
+    dev=$(sed -n 's/^DEVNAME=//p' $u); disk=$(basename $(dirname $(readlink -f /sys/class/block/$dev)))
+    if [ -n "$WANT_GUID" ] && [ "$(disk_guid $disk)" != "$WANT_GUID" ]; then msg "skip $disk (other OHOS install)"; continue; fi
+    DISK=$disk; return 0
+  done; return 1; }
+i=0; until find_parts; do i=$((i+1)); [ $i -gt 20 ] && die "OpenHarmony system partition not found (diskguid=$WANT_GUID)"; sleep 1; mdev -s; done
+part() { for p in /sys/block/$DISK/$DISK*; do [ "$(sed -n 's/^PARTNAME=//p' $p/uevent)" = "$1" ] && { echo /dev/$(basename $p); return 0; }; done; return 1; }
+n=0; for name in system vendor sys_prod chip_prod userdata; do
+  d=$(part $name) || die "partition '$name' missing on $DISK"
+  ro=""; case $name in system|vendor) ro="-r";; esac
+  losetup $ro /dev/loop$n $d || die "losetup $d"
+  msg "$name: $d -> loop$n"; n=$((n+1))
+done
+handoff_to_ohos "$@"

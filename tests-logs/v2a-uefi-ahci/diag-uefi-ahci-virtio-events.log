@@ -1,0 +1,2 @@
+07:59:46 connected
+08:12:54 {"timestamp": {"seconds": 1796541174, "microseconds": 680445}, "event": "SHUTDOWN", "data": {"guest": false, "reason": "host-qmp-quit"}}

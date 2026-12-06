@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "<repo>/scripts/qmp.py", line 4, in <module>
+    s=socket.socket(socket.AF_UNIX); s.connect(sys.argv[1]); f=s.makefile('rw')
+                                     ~~~~~~~~~^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory
+!! VM exited (guest reboot/poweroff with -no-reboot, or crash) before 270s
+Traceback (most recent call last):
+  File "<repo>/scripts/qmp.py", line 4, in <module>
+    s=socket.socket(socket.AF_UNIX); s.connect(sys.argv[1]); f=s.makefile('rw')
+                                     ~~~~~~~~~^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory
+== bios-virtio-virtio after 270s
+[ohos-iso] system: /dev/vda4 -> loop0
+[ohos-iso] system: /dev/vda4 -> loop0
+[ohos-iso] vendor: /dev/vda5 -> loop1
+[ohos-iso] vendor: /dev/vda5 -> loop1
+[ohos-iso] sys_prod: /dev/vda6 -> loop2
+[ohos-iso] sys_prod: /dev/vda6 -> loop2
+[ohos-iso] chip_prod: /dev/vda7 -> loop3
+[ohos-iso] chip_prod: /dev/vda7 -> loop3
+[ohos-iso] userdata: /dev/vda8 -> loop4
+[ohos-iso] userdata: /dev/vda8 -> loop4
+[ohos-iso] handoff to OpenHarmony init: /dev = console 
+[   56.403227][    T1] Kernel panic - not syncing: sysrq triggered crash
+[   56.412936][    T1] ---[ end Kernel panic - not syncing: sysrq triggered crash ]---
+Traceback (most recent call last):
+  File "<repo>/scripts/qmp.py", line 4, in <module>
+    s=socket.socket(socket.AF_UNIX); s.connect(sys.argv[1]); f=s.makefile('rw')
+                                     ~~~~~~~~~^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory

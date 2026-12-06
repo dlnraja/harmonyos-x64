@@ -1,0 +1,56 @@
+name: Boot bug / Bug de démarrage
+description: L'ISO ou le système installé ne démarre pas correctement
+labels: ["bug", "boot"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ⚠️ Prototype, VM recommandée. N'essayez pas sur une machine contenant des données. Retirez toute donnée personnelle des journaux.
+  - type: input
+    id: iso
+    attributes:
+      label: Version de l'ISO (release / SHA256)
+      placeholder: v2-preview
+    validations: {required: true}
+  - type: dropdown
+    id: firmware
+    attributes:
+      label: Firmware
+      options: [UEFI, BIOS (legacy/CSM), Je ne sais pas]
+    validations: {required: true}
+  - type: dropdown
+    id: where
+    attributes:
+      label: Environnement
+      options: [QEMU/KVM, QEMU/TCG, VirtualBox, VMware, Hyper-V, Machine réelle]
+    validations: {required: true}
+  - type: input
+    id: disk
+    attributes:
+      label: Contrôleur de disque (AHCI / NVMe / virtio / autre)
+    validations: {required: true}
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU / carte vidéo émulée (virtio-gpu, VGA standard, i915, amdgpu…)
+    validations: {required: true}
+  - type: input
+    id: ram
+    attributes:
+      label: RAM et nombre de CPU
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Étape où ça échoue
+      options: [GRUB / menu, Chargement noyau, Installateur, Premier démarrage système, Interface graphique, Autre]
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes:
+      label: Ce qui se passe / ce qui était attendu
+    validations: {required: true}
+  - type: textarea
+    id: logs
+    attributes:
+      label: Journaux (série, dmesg, ligne de commande QEMU)
+      render: shell

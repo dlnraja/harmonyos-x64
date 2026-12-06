@@ -1,0 +1,97 @@
+===== scripts/test-install.sh t1-bios-virtio bios virtio (06:15:07)
+[ohos-iso] OpenHarmony x86_64 installer
+[ohos-iso] Install medium found on /dev/sr0
+[ohos-iso] Partitioning /dev/vda (system 2304M, vendor 334M)
+[ohos-iso] Writing system image (this takes a while)
+[ohos-iso] Writing vendor / sys_prod / chip_prod / updater
+[ohos-iso] Formatting userdata (f2fs)
+[ohos-iso] Installing boot files on ESP
+[ohos-iso] disk GUID (raw) 91db433bab224f4ca5d0043c89cc3f61
+[ohos-iso] grub-install (BIOS / i386-pc)
+[ohos-iso] grub-install (UEFI / x86_64-efi, removable path EFI/BOOT/BOOTX64.EFI)
+[ohos-iso] Installation finished on /dev/vda. Remove the install medium.
+===== scripts/test-boot.sh t1-bios-virtio bios virtio virtio 420 (06:16:14)
+== bios-virtio-virtio after 420s
+[ohos-iso] system: /dev/vda4 -> loop0
+[ohos-iso] system: /dev/vda4 -> loop0
+[ohos-iso] vendor: /dev/vda5 -> loop1
+[ohos-iso] vendor: /dev/vda5 -> loop1
+[ohos-iso] sys_prod: /dev/vda6 -> loop2
+[ohos-iso] sys_prod: /dev/vda6 -> loop2
+[ohos-iso] chip_prod: /dev/vda7 -> loop3
+[ohos-iso] chip_prod: /dev/vda7 -> loop3
+[ohos-iso] userdata: /dev/vda8 -> loop4
+[ohos-iso] userdata: /dev/vda8 -> loop4
+[ohos-iso] handoff to OpenHarmony init: /dev = console 
+===== scripts/test-boot.sh t1-bios-virtio uefi virtio std 420 (06:23:21)
+== uefi-virtio-std after 420s
+[ohos-iso] system: /dev/vda4 -> loop0
+[ohos-iso] system: /dev/vda4 -> loop0
+[ohos-iso] vendor: /dev/vda5 -> loop1
+[ohos-iso] vendor: /dev/vda5 -> loop1
+[ohos-iso] sys_prod: /dev/vda6 -> loop2
+[ohos-iso] sys_prod: /dev/vda6 -> loop2
+[ohos-iso] chip_prod: /dev/vda7 -> loop3
+[ohos-iso] chip_prod: /dev/vda7 -> loop3
+[ohos-iso] userdata: /dev/vda8 -> loop4
+[ohos-iso] userdata: /dev/vda8 -> loop4
+[ohos-iso] handoff to OpenHarmony init: /dev = console 
+[  147.389839][    T1] Kernel panic - not syncing: sysrq triggered crash
+[  147.390478][    T1] ---[ end Kernel panic - not syncing: sysrq triggered crash ]---
+===== scripts/test-install.sh t2-uefi-ahci uefi ahci (06:31:00)
+[ohos-iso] OpenHarmony x86_64 installer
+[ohos-iso] Install medium found on /dev/sr0
+[ohos-iso] Partitioning /dev/sda (system 2304M, vendor 334M)
+[ohos-iso] Writing system image (this takes a while)
+[ohos-iso] Writing vendor / sys_prod / chip_prod / updater
+[ohos-iso] Formatting userdata (f2fs)
+[ohos-iso] Installing boot files on ESP
+[ohos-iso] disk GUID (raw) 84ff1cb2102c0f4dbd0c8556200fa535
+[ohos-iso] grub-install (BIOS / i386-pc)
+[ohos-iso] grub-install (UEFI / x86_64-efi, removable path EFI/BOOT/BOOTX64.EFI)
+[ohos-iso] Installation finished on /dev/sda. Remove the install medium.
+===== scripts/test-boot.sh t2-uefi-ahci uefi ahci virtio 420 (06:32:16)
+== uefi-ahci-virtio after 420s
+[ohos-iso] system: /dev/sda4 -> loop0
+[ohos-iso] system: /dev/sda4 -> loop0
+[ohos-iso] vendor: /dev/sda5 -> loop1
+[ohos-iso] vendor: /dev/sda5 -> loop1
+[ohos-iso] sys_prod: /dev/sda6 -> loop2
+[ohos-iso] sys_prod: /dev/sda6 -> loop2
+[ohos-iso] chip_prod: /dev/sda7 -> loop3
+[ohos-iso] chip_prod: /dev/sda7 -> loop3
+[ohos-iso] userdata: /dev/sda8 -> loop4
+[ohos-iso] userdata: /dev/sda8 -> loop4
+[ohos-iso] handoff to OpenHarmony init: /dev = console 
+[  169.064731][    T1] Kernel panic - not syncing: sysrq triggered crash
+[  169.065555][    T1] ---[ end Kernel panic - not syncing: sysrq triggered crash ]---
+===== scripts/test-install.sh t3-uefi-nvme uefi nvme (06:39:49)
+[ohos-iso] OpenHarmony x86_64 installer
+[ohos-iso] Install medium found on /dev/sr0
+[ohos-iso] Partitioning /dev/nvme0n1 (system 2304M, vendor 334M)
+[ohos-iso] Writing system image (this takes a while)
+[ohos-iso] Writing vendor / sys_prod / chip_prod / updater
+[ohos-iso] Formatting userdata (f2fs)
+[ohos-iso] Installing boot files on ESP
+[ohos-iso] disk GUID (raw) 70ae64c781b0134bbd12329ce9851bae
+[ohos-iso] grub-install (BIOS / i386-pc)
+[ohos-iso] grub-install (UEFI / x86_64-efi, removable path EFI/BOOT/BOOTX64.EFI)
+[ohos-iso] Installation finished on /dev/nvme0n1. Remove the install medium.
+===== scripts/test-boot.sh t3-uefi-nvme uefi nvme std 420 (06:41:10)
+== uefi-nvme-std after 420s
+[ohos-iso] system: /dev/nvme0n1p4 -> loop0
+[ohos-iso] system: /dev/nvme0n1p4 -> loop0
+[ohos-iso] vendor: /dev/nvme0n1p5 -> loop1
+[ohos-iso] vendor: /dev/nvme0n1p5 -> loop1
+[ohos-iso] sys_prod: /dev/nvme0n1p6 -> loop2
+[ohos-iso] sys_prod: /dev/nvme0n1p6 -> loop2
+[ohos-iso] chip_prod: /dev/nvme0n1p7 -> loop3
+[ohos-iso] chip_prod: /dev/nvme0n1p7 -> loop3
+[ohos-iso] userdata: /dev/nvme0n1p8 -> loop4
+[ohos-iso] userdata: /dev/nvme0n1p8 -> loop4
+[ohos-iso] handoff to OpenHarmony init: /dev = console 
+[  104.405015][    T1] Kernel panic - not syncing: sysrq triggered crash
+[  104.412586][    T1] ---[ end Kernel panic - not syncing: sysrq triggered crash ]---
+===== scripts/test-boot.sh t2-uefi-ahci bios ahci std 360 (06:48:18)
+== bios-ahci-std after 360s
+===== matrix done (06:54:25)

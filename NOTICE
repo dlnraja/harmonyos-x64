@@ -1,0 +1,22 @@
+harmonyos-x64
+Copyright 2026 dlnraja and contributors
+
+Ce produit est distribué sous licence Apache-2.0 (voir LICENSE).
+
+Ce projet n'est pas affilié à Huawei, ni au projet OpenAtom OpenHarmony. « HarmonyOS » est une marque de Huawei.
+Aucune image ni source de HarmonyOS commercial n'est incluse ou redistribuée.
+
+Composants tiers et crédits :
+
+* OpenHarmony — OpenAtom Foundation / OpenHarmony project (https://gitee.com/openharmony, https://gitcode.com/openharmony).
+  Les images x86_64_virt, le noyau Linux 6.6 (GPL-2.0) et les composants système sont sous leurs licences d'origine
+  (principalement Apache-2.0, avec des composants GPL-2.0, BSD, MIT, etc.).
+* harmony-contrib/ohos-qemu — https://github.com/harmony-contrib/ohos-qemu (licence MIT).
+  Les images x86_64_virt de l'ISO proviennent de leur release v20261204 ; le script
+  `/bin/qemu-init-setup.sh` de ces images est modifié par scripts/patch-qemu-init-setup.sh
+  (désactivation du formatage automatique de disques entiers).
+* Linux kernel (GPL-2.0), GRUB 2 (GPL-3.0), BusyBox (GPL-2.0), e2fsprogs, gptfdisk, dosfstools, f2fs-tools,
+  xorriso, QEMU/SeaBIOS/OVMF (utilisés pour construire et tester) — licences respectives.
+
+Les ISO publiées dans les Releases contiennent des composants GPL : les sources correspondantes sont celles des projets
+ci-dessus (voir les versions épinglées dans SSOT.md) ; contactez le dépôt pour toute demande de sources.

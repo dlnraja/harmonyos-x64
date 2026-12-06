@@ -1,0 +1,99 @@
+#!/inst/bin/sh
+# Install mode: partition a disk (GPT, BIOS boot + ESP), write OHOS images, install GRUB for BIOS and UEFI.
+. /inst/common.sh
+early_mounts
+exec </dev/console >/dev/console 2>&1
+clear 2>/dev/null
+msg "OpenHarmony x86_64 installer"
+find_iso || die "install medium not found"
+I=/inst/iso/images
+ISO_BASE=$(basename "$ISO_DEV" | sed -E 's/p?[0-9]+$//')
+case "$ISO_DEV" in /dev/sr*) ISO_BASE=none;; esac
+
+list_disks() {
+  n=0
+  for s in /sys/block/*; do
+    b=$(basename $s)
+    case $b in loop*|ram*|sr*|zram*|dm-*|md*|nbd*|mtdblock*) continue;; esac
+    [ "$b" = "$ISO_BASE" ] && continue
+    [ "$(cat $s/removable 2>/dev/null)" = 1 ] && [ "$(cat $s/size)" = 0 ] && continue
+    sz=$(( $(cat $s/size) / 2048 ))
+    [ $sz -lt 8192 ] && continue
+    model=$(cat $s/device/model 2>/dev/null | tr -s ' '); [ -z "$model" ] && model=$(cat $s/device/../model 2>/dev/null)
+    n=$((n+1)); eval DISK_$n=/dev/$b
+    printf "  %d) /dev/%-10s %8d MiB  %s\n" $n $b $sz "$model"
+  done
+  NDISK=$n
+}
+
+TARGET=$(cmdline_get ohosiso.target)
+AUTO=$(cmdline_get ohosiso.auto)
+if [ -z "$TARGET" ]; then
+  while :; do
+    echo; echo "Disks available for installation (ALL DATA ON THE CHOSEN DISK WILL BE ERASED):"
+    list_disks
+    [ "$NDISK" -gt 0 ] || die "no suitable disk (>= 8 GiB) found - check SATA mode (AHCI, not RAID/RST/VMD)"
+    echo "  s) shell   r) reboot"
+    printf "Choose target disk [1-%d]: " $NDISK; read c
+    case "$c" in s) exec sh;; r) reboot -f;; esac
+    eval TARGET=\$DISK_$c; [ -b "$TARGET" ] && break
+  done
+fi
+[ -b "$TARGET" ] || die "target $TARGET is not a block device"
+if [ "$AUTO" != 1 ]; then
+  printf "Type YES to erase %s and install OpenHarmony: " "$TARGET"; read ok
+  [ "$ok" = YES ] || { msg "aborted"; sleep 2; reboot -f; }
+fi
+case "$TARGET" in *nvme*|*mmcblk*|*loop*) P=${TARGET}p;; *) P=$TARGET;; esac
+
+SYS_MB=$(( ($(stat -c %s $I/system.img) + 1048575) / 1048576 + 256 ))
+VEN_MB=$(( ($(stat -c %s $I/vendor.img) + 1048575) / 1048576 + 128 ))
+msg "Partitioning $TARGET (system ${SYS_MB}M, vendor ${VEN_MB}M)"
+for m in $(grep "^$TARGET" /proc/mounts | cut -d' ' -f1); do umount $m; done
+dd if=/dev/zero of=$TARGET bs=1M count=4 conv=fsync 2>/dev/null
+sgdisk --zap-all $TARGET >/dev/null 2>&1
+sgdisk -a 2048 \
+  -n 1:0:+1M     -t 1:ef02 -c 1:bios_grub \
+  -n 2:0:+300M   -t 2:ef00 -c 2:ESP \
+  -n 3:0:+64M    -t 3:8300 -c 3:updater \
+  -n 4:0:+${SYS_MB}M -t 4:8300 -c 4:system \
+  -n 5:0:+${VEN_MB}M -t 5:8300 -c 5:vendor \
+  -n 6:0:+64M    -t 6:8300 -c 6:sys_prod \
+  -n 7:0:+64M    -t 7:8300 -c 7:chip_prod \
+  -n 8:0:0       -t 8:8300 -c 8:userdata \
+  $TARGET || die "sgdisk failed"
+sgdisk -A 2:set:2 $TARGET >/dev/null 2>&1   # legacy BIOS bootable attr on ESP (some firmwares want it)
+partprobe $TARGET 2>/dev/null; blockdev --rereadpt $TARGET 2>/dev/null; sleep 2; mdev -s
+for n in 2 3 4 5 6 7 8; do i=0; while [ ! -b ${P}$n ] && [ $i -lt 10 ]; do sleep 1; mdev -s; i=$((i+1)); done; [ -b ${P}$n ] || die "${P}$n missing"; done
+
+msg "Writing system image (this takes a while)"
+dd if=$I/system.img of=${P}4 bs=4M conv=fsync 2>&1 | tail -1
+msg "Writing vendor / sys_prod / chip_prod / updater"
+dd if=$I/vendor.img of=${P}5 bs=4M conv=fsync 2>/dev/null || die "vendor"
+gunzip -c $I/sys_prod.img.gz  | dd of=${P}6 bs=4M conv=fsync 2>/dev/null || die "sys_prod"
+gunzip -c $I/chip_prod.img.gz | dd of=${P}7 bs=4M conv=fsync 2>/dev/null || die "chip_prod"
+dd if=$I/updater.img of=${P}3 bs=4M conv=fsync 2>/dev/null || die "updater"
+msg "Formatting userdata (f2fs)"
+mkfs.f2fs -f -q -O encrypt,verity,extra_attr,project_quota,quota,sb_checksum -l /data ${P}8 >/dev/null || die "mkfs.f2fs"
+
+msg "Installing boot files on ESP"
+mkfs.fat -F 32 -n OHOS_ESP ${P}2 >/dev/null || die "mkfs.fat"
+mount -t vfat ${P}2 /inst/mnt || die "mount ESP"
+mkdir -p /inst/mnt/ohos /inst/mnt/boot/grub
+cp /inst/iso/ohos/bzImage /inst/iso/ohos/ramdisk.img /inst/iso/ohos/preinit.img /inst/mnt/ohos/ || die "copy kernel"
+TB=$(basename $TARGET); BS=$(cat /sys/block/$TB/queue/logical_block_size 2>/dev/null || echo 512)
+DGUID=$(dd if=$TARGET bs=1 skip=$((BS+56)) count=16 2>/dev/null | hexdump -v -e '16/1 "%02x"')
+msg "disk GUID (raw) $DGUID"
+sed "s/@DISKGUID@/$DGUID/g" /inst/iso/ohos/disk-grub.cfg > /inst/mnt/boot/grub/grub.cfg
+mkdir -p /run /var/lock
+msg "grub-install (BIOS / i386-pc)"
+grub-install --target=i386-pc --directory=/inst/lib/grub/i386-pc --boot-directory=/inst/mnt/boot $TARGET 2>&1 | tail -2
+msg "grub-install (UEFI / x86_64-efi, removable path EFI/BOOT/BOOTX64.EFI)"
+grub-install --target=x86_64-efi --directory=/inst/lib/grub/x86_64-efi --efi-directory=/inst/mnt --boot-directory=/inst/mnt/boot --removable --no-nvram 2>&1 | tail -2
+[ -f /inst/mnt/EFI/BOOT/BOOTX64.EFI ] || msg "WARNING: BOOTX64.EFI missing"
+[ -f /inst/mnt/boot/grub/i386-pc/core.img ] || msg "WARNING: BIOS core.img missing"
+cp $LOG /inst/mnt/ohos/install.log 2>/dev/null
+sync; umount /inst/mnt; sync
+msg "Installation finished on $TARGET. Remove the install medium."
+if [ "$AUTO" = 1 ]; then msg "INSTALL_OK"; sleep 2; poweroff -f; fi
+printf "Press Enter to reboot..."; read x; reboot -f

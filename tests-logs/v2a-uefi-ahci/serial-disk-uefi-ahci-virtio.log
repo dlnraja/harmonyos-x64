@@ -1,0 +1,1540 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0002 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+BdsDxe: starting Boot0002 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+[0m[30m[40m[2J[01;01H[0m[37m[40m[02;35HGNU GRUB  version 2.12-9+deb13u4
+
+[04;02H┌────────────────────────────────────────────────────────────────────────────────────────────────┐[05;02H││[06;02H││[07;02H││[08;02H││[09;02H││[10;02H││[11;02H││[12;02H││[13;02H││[14;02H││[15;02H││[16;02H││[17;02H││[18;02H││[19;02H││[20;02H││[21;02H││[22;02H││[23;02H││[24;02H└────────────────────────────────────────────────────────────────────────────────────────────────┘[25;02H[26;02H     Use the ▲ and ▼ keys to select which entry is highlighted.                              
+      Press enter to boot the selected OS, `e' to edit the commands before booting or `c' for 
+      a command-line.                                                                          [0m[30m[47m[05;03H*OpenHarmony                                                                                    [0m[37m[40m[06;03H OpenHarmony (VM: ip=dhcp for hdc over QEMU user net)                                           [07;03H OpenHarmony (verbose kernel log, safe graphics: nomodeset)                                     [08;03H UEFI firmware settings                                                                         [09;03H                                                                                                [10;03H                                                                                                [11;03H                                                                                                [12;03H                                                                                                [13;03H                                                                                                [14;03H                                                                                                [15;03H                                                                                                [16;03H                                                                                                [17;03H                                                                                                [18;03H                                                                                                [19;03H                                                                                                [20;03H                                                                                                [21;03H                                                                                                [22;03H                                                                                                [23;03H                                                                                                 [29;01H   The highlighted entry will be executed automatically in 3s.                                     [29;01H   The highlighted entry will be executed automatically in 2s.                                     [29;01H   The highlighted entry will be executed automatically in 1s.                                     [29;01H   The highlighted entry will be executed automatically in 0s.                                     [0m[30m[40m[2J[01;01H[0m[37m[40m[0m[30m[40m[2J[01;01H[0m[37m[40m  Booting `OpenHarmony'
+
+EFI stub: Loaded initrd from LINUX_EFI_INITRD_MEDIA_GUID device path
+[    0.000000][    T0] CPU: vendor_id 'AuthenticAMD' unknown, using generic init.
+[    0.000000][    T0] CPU: Your system may be unstable.
+[    1.535411][    T1] uvesafb: failed to execute /sbin/v86d
+[    1.537216][    T1] uvesafb: make sure that the v86d helper is installed and executable
+[    1.537434][    T1] uvesafb: Getting VBE info block failed (eax=0x4f00, err=-2)
+[    1.537604][    T1] uvesafb: vbe_init() failed with -22
+[    1.940633][    T1] 	 register hilog error -16
+[    1.978131][    T1] mce: Unable to init MCE device (rc: -5)
+[    2.037009][    T1] [E/mmc_adapter_c] Vendor need to adapter GetMmcHost
+[    2.070912][    T1] [E/HDF_LOG_TAG] TouchSetupBus: open i2c1 failed
+[    2.071262][    T1] [E/devhost_service] failed to add device, attach devNode failed
+[    2.071790][    T1] [E/HDF_LOG_TAG] HdfTouchDriverRelease: param is null
+[    2.072062][    T1] [E/devmgr_service] devmgr detach devic not found
+[    2.072421][    T1] [E/devhost_service_clnt] failed to AddDevice hdf_input_event1, ret = -204
+[    2.075383][    T1] [E/pwm_adapter] HdfPwmOpen: pwm_request API is unavailable on kernel 6.6.101!
+[    2.075733][    T1] [E/pwm_core] PwmDeviceGet: open fail, ret: -2!
+[    2.075930][    T1] [E/pwm_if] PwmOpen: PwmDeviceGet fail, ret: -1!
+[    2.076137][    T1] [E/HDF_DISP] BlPwmDevInit: PwmOpen failed
+[    2.076327][    T1] [E/HDF_DISP] BlPwmEntryInit: BlPwmDevInit fail
+[    2.076489][    T1] [E/devhost_service] failed to add device, attach devNode failed
+[    2.076749][    T1] [E/devmgr_service] devmgr detach devic not found
+[    2.076896][    T1] [E/devhost_service_clnt] failed to AddDevice , ret = -204
+[    2.077180][    T1] [E/HDF_DISP] HdfDispEntryInit: panelManager is null!
+[    2.077348][    T1] [E/devhost_service] failed to add device, attach devNode failed
+[    2.077498][    T1] [E/devmgr_service] devmgr detach devic not found
+[    2.077689][    T1] [E/devhost_service_clnt] failed to AddDevice hdf_disp, ret = -204
+[    2.079224][    T1] [E/HDF_LOG_TAG] HdfDriverManagerGetDriver:driver HDF_DRMPANEL not found
+[    2.079449][    T1] [E/devhost_service] failed to add device HDF_DRMPANEL, get driver failed
+[    2.079652][    T1] [E/devhost_service_clnt] failed to AddDevice , ret = -207
+[    2.080606][    T1] [E/HDF_AUDIO_KADM] [AudioSeekCpuDaiDevice][line:209]: daiController is empty.
+[    2.347896][   T48] [E/HDF_LOG_TAG] LoadCachedHid: no need repeat load cache
+[    2.348859][   T48] [E/HDF_LOG_TAG] LoadCachedHid: no need repeat load cache
+[    2.352978][   T48] [E/HDF_LOG_TAG] HotPlugNotify: send event failed
+[    2.356211][  T113] [E/USB_PNP_NOTIFY] UsbPnpNotifyHdfSendEvent:383 HdfDeviceSendEvent ret=-1
+[    2.661785][  T113] [E/USB_PNP_NOTIFY] UsbPnpNotifyHdfSendEvent:383 HdfDeviceSendEvent ret=-1
+[ohos-iso] system: /dev/sda4 -> loop0
+[ohos-iso] system: /dev/sda4 -> loop0
+[ohos-iso] vendor: /dev/sda5 -> loop1
+[ohos-iso] vendor: /dev/sda5 -> loop1
+[ohos-iso] sys_prod: /dev/sda6 -> loop2
+[ohos-iso] sys_prod: /dev/sda6 -> loop2
+[ohos-iso] chip_prod: /dev/sda7 -> loop3
+[ohos-iso] chip_prod: /dev/sda7 -> loop3
+[ohos-iso] userdata: /dev/sda8 -> loop4
+[ohos-iso] userdata: /dev/sda8 -> loop4
+[ohos-iso] handoff to OpenHarmony init: /dev = console 
+[    3.565745][    T1] [pid=1][ueventd][ERROR][ueventd.c:397]Failed get default_boot_device value from cmdline
+[    4.292004][    T1] [pid=1][Init][ERROR][switch_root.c:121]Failed to mount moving /mnt/data to /usr/mnt/data, err = 2
+[    4.336730][    T1] [pid=1][BEGET][ERROR][fstab_mount.c:598]boot slot not need CheckVabMountInfo
+[    4.689741][  T227]  F2FS-tools: failed to stat /log/
+[    7.844413][  T227]  F2FS.fsck: Fail to open hievent node: 2.
+[    7.847274][  T227]  F2FS.fsck: Write sysfs tools_report failed
+[    7.919844][  T231]  F2FS-tools: failed to stat /log/
+[    8.435422][  T231]  F2FS.resize: Fail to open hievent node: 2.
+[    8.445254][  T231]  F2FS.resize: Write sysfs tools_report failed
+[    8.822396][  T235] [pid=235][Init][ERROR][init.c:99]prelinker prctl failed, errno = 22
+[    8.832211][    T1] [pid=1][BEGET][ERROR][fstab.c:323]Failed to get fstab item from mount point " /misc "
+[    8.837142][    T1] [pid=1][BEGET][ERROR][reboot_misc.c:77]Failed to get misc path
+[    8.884752][    T1] [pid=1][PARAM][ERROR][param_base.c:390]Invalid workSpace for musl.log.enable
+[    8.884800][    T1] [pid=1][PARAM][ERROR]Forbid to access parameter musl.log.enable
+[    8.886497][    T1] [pid=1][PARAM][ERROR][param_base.c:390]Invalid workSpace for musl.log.level
+[    8.890068][    T1] [pid=1][PARAM][ERROR]Forbid to access parameter musl.log.level
+[    8.891799][    T1] [pid=1][PARAM][ERROR][param_base.c:390]Invalid workSpace for musl.ld.debug.dlopen
+[    8.893485][    T1] [pid=1][PARAM][ERROR]Forbid to access parameter musl.ld.debug.dlopen
+[    8.895278][    T1] [pid=1][PARAM][ERROR][param_base.c:390]Invalid workSpace for musl.ld.debug.dlclose
+[    8.897083][    T1] [pid=1][PARAM][ERROR]Forbid to access parameter musl.ld.debug.dlclose
+[    8.898819][    T1] [pid=1][PARAM][ERROR][param_base.c:390]Invalid workSpace for debug.hitrace.tags.enableflags
+[    8.900536][    T1] [pid=1][PARAM][ERROR]Forbid to access parameter debug.hitrace.tags.enableflags
+[    9.321203][    T1] [pid=1][Init][ERROR][init_utils.c:554]Read dir :/proc/dsmm/dsl failed.2
+[    9.321478][    T1] [pid=1][Init][ERROR][init_utils.c:554]Read dir :/proc/dsmm/dsl failed.2
+[    9.327749][    T1] [pid=1][PARAM][ERROR][param_dac.c:238]Read dir :/proc/dsmm/dsl failed.2
+[   10.110237][    T1] [pid=1][PARAM][ERROR][trigger_processor.c:257]Command array size must positive fs
+[   10.122480][    T1] [pid=1][Init][ERROR][init_config.c:61]Cfg error, /etc/init.usb.configfs.cfg not found
+[   10.132910][    T1] [pid=1][PARAM][ERROR][trigger_processor.c:257]Command array size must positive fs
+[   10.135207][    T1] [pid=1][Init][ERROR][init_config.c:61]Cfg error, init.virt.usb.cfg not found
+[   10.209470][    T1] [pid=1][PLUGIN][ERROR][selinux_static.c:33]No secon item in pin_auth_host
+[   10.300746][    T1] [pid=1][PARAM][ERROR][trigger_processor.c:257]Command array size must positive services:telecom
+[   10.303936][    T1] [pid=1][Init][ERROR][init_service_manager.c:240]Args size is wrong permission, 0
+[   10.526060][    T1] [pid=1][PLUGIN][ERROR][selinux_adp.c:143]restoreContentRecurse failed for '/dev/unix/socket/ueventd', err 2.
+[   10.625032][    T1] [pid=1][Init][ERROR][init_service_manager.c:240]Args size is wrong permission_acls, 0
+[   10.719924][    T1] [pid=1][PARAM][ERROR][trigger_processor.c:257]Command array size must positive post-fs-data
+[   10.736745][    T1] [pid=1][Init][ERROR][init.c:134]prelinker execution failed, ws = 256
+[   10.822333][    T1] [pid=1][BEGET][ERROR][fstab_mount.c:598]boot slot not need CheckVabMountInfo
+[   10.897732][  T239]  F2FS-tools: failed to stat /log/
+[   10.910055][  T237] [pid=237][ueventd][ERROR][ueventd.c:397]Failed get default_boot_device value from cmdline
+[   10.929518][    T1] [pid=1][BEGET][ERROR][fstab_mount.c:953]Failed to fsck.f2fs dir /dev/block/loop4 , ret = 8
+[   10.999292][  T240]  F2FS-tools: failed to stat /log/
+[   11.069200][    T1] [pid=1][BEGET][ERROR][fstab_mount.c:383]remount and resize again.
+[   11.139754][  T241]  F2FS-tools: failed to stat /log/
+[   11.641990][  T241]  F2FS.resize: Fail to open hievent node: 2.
+[   11.652923][  T241]  F2FS.resize: Write sysfs tools_report failed
+[   11.978417][    T1] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:2147762457
+[   14.284755][    T1] [pid=1][PARAM][ERROR][param_persistadp.c:216]create file /data/service/el1/public/startup/persist_param_fixed fail error 2
+[   14.443373][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/hdf_input_event1, err 2.
+[   14.444962][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/hdf_input_event3, err 2.
+[   14.451800][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/hdf_input_event4, err 2.
+[   14.455370][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/hdf_input_event5, err 2.
+[   14.459253][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/hdf_input_event6, err 2.
+[   14.463583][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/hdf_audio_render, err 2.
+[   14.467535][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/hdf_audio_capture, err 2.
+[   14.470863][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/hdf_audio_control, err 2.
+[   14.474173][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/hdf_sensor_manager_ap, err 2.
+[   14.477480][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/sensorhub, err 2.
+[   14.480764][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /sys/class/sensors/libsensor_ver, err 2.
+[   14.484967][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/motionhub, err 2.
+[   14.488520][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/hdf_misc_vibrator, err 2.
+[   14.492898][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/haptics, err 2.
+[   14.495909][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/ar, err 2.
+[   14.499649][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/hdf_light, err 2.
+[   14.503044][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /sys/class/leds/blue/brightness, err 2.
+[   14.506021][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /sys/class/leds/blue/delay_on, err 2.
+[   14.509415][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /sys/class/leds/blue/delay_off, err 2.
+[   14.512638][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /sys/class/leds/red/brightness, err 2.
+[   14.515099][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /sys/class/leds/red/delay_on, err 2.
+[   14.518289][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /sys/class/leds/red/delay_off, err 2.
+[   14.520979][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /sys/class/leds/green/brightness, err 2.
+[   14.523481][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /sys/class/leds/green/delay_on, err 2.
+[   14.526292][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /sys/class/leds/green/delay_off, err 2.
+[   14.528989][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/mpp_service, err 2.
+[   14.531448][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/rga, err 2.
+[   14.535117][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/video1, err 2.
+[   14.537852][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/video2, err 2.
+[   14.541355][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/video3, err 2.
+[   14.544066][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/video4, err 2.
+[   14.546489][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/video5, err 2.
+[   14.549178][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/video6, err 2.
+[   14.551480][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/video7, err 2.
+[   14.554042][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/video8, err 2.
+[   14.558233][    T1] [pid=1][Init][ERROR][init_common_cmds.c:490]failed mount for /sys/kernel/debug, err 16.
+[   14.562695][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/snapshot " to 0666, err=2
+[   14.566024][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/no_filter_events " to 0666, err=2
+[   14.572511][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/cpufreq_interactive/ " to 0755, err=2
+[   14.574538][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/cpufreq_interactive/enable " to 0666, err=2
+[   14.577078][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/fence/ " to 0755, err=2
+[   14.580330][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/fence/enable " to 0666, err=2
+[   14.588646][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/kmem/ion_heap_grow/ " to 0755, err=2
+[   14.591446][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/kmem/ion_heap_shrink/ " to 0755, err=2
+[   14.594964][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/kmem/ion_heap_grow/enable " to 0666, err=2
+[   14.598087][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/kmem/ion_heap_shrink/enable " to 0666, err=2
+[   14.602070][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/lowmemorykiller/ " to 0755, err=2
+[   14.605144][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/lowmemorykiller/lowmemory_kill/ " to 0755, err=2
+[   14.607155][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/lowmemorykiller/enable " to 0666, err=2
+[   14.610447][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/lowmemorykiller/lowmemory_kill/enable " to 0666,
+[   14.616818][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/mm_event/ " to 0755, err=2
+[   14.620223][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/mm_event/mm_event_record/ " to 0755, err=2
+[   14.623737][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/mm_event/mm_event_record/enable " to 0666, err=2
+[   14.630280][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/power_kernel/clock_set_rate/ " to 0755, err=2
+[   14.633655][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/power_kernel/cpu_frequency/ " to 0755, err=2
+[   14.637244][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/power_kernel/cpu_frequency_limits/ " to 0755, er
+[   14.644470][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/power/gpu_frequency/ " to 0755, err=2
+[   14.645424][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/power_kernel/clock_set_rate/enable " to 0666, er
+[   14.652092][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/power_kernel/cpu_frequency_limits/enable " to 06
+[   14.656515][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/power_kernel/cpu_frequency/enable " to 0666, err
+[   14.662659][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/power/gpu_frequency/enable " to 0666, err=2
+[   14.663489][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/sched/sched_switch_lite/ " to 0755, err=2
+[   14.674856][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/sched/sched_wakeup_lite/ " to 0755, err=2
+[   14.684592][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/sched/sched_blocked_reason/ " to 0755, err=2
+[   14.694606][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/sched/sched_switch_lite/enable " to 0666, err=2
+[   14.705873][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/sched/sched_wakeup_lite/enable " to 0666, err=2
+[   14.719015][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/sched/sched_blocked_reason/enable " to 0666, err
+[   14.774690][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/sync/ " to 0755, err=2
+[   14.775571][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/sync/enable " to 0666, err=2
+[   14.800063][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/block/decrypt_endio_entry/ " to 0755, err=2
+[   14.835625][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/block/decrypt_endio_exit/ " to 0755, err=2
+[   14.857451][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/block/decrypt_endio_entry/enable " to 0666, err=2
+[   14.872017][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/block/decrypt_endio_exit/enable " to 0666, err=2
+[   14.896869][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/erofs/erofs_readpage/enable " to 0666, err=2
+[   14.904844][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/erofs/erofs_readpages/enable " to 0666, err=2
+[   14.913317][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/options/print-tgid " to 0666, err=2
+[   14.921039][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu4/ " to 0755, err=2
+[   14.924770][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu5/ " to 0755, err=2
+[   14.928685][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu6/ " to 0755, err=2
+[   14.932182][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu7/ " to 0755, err=2
+[   14.935792][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu8/ " to 0755, err=2
+[   14.941390][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu9/ " to 0755, err=2
+[   14.944911][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu10/ " to 0755, err=2
+[   14.948239][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu11/ " to 0755, err=2
+[   14.951969][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu12/ " to 0755, err=2
+[   14.955078][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu13/ " to 0755, err=2
+[   14.958628][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu14/ " to 0755, err=2
+[   14.961834][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu15/ " to 0755, err=2
+[   14.965971][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu4/trace " to 0666, err=2
+[   14.972420][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu5/trace " to 0666, err=2
+[   14.975935][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu6/trace " to 0666, err=2
+[   14.978997][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu7/trace " to 0666, err=2
+[   14.982077][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu8/trace " to 0666, err=2
+[   14.987041][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu9/trace " to 0666, err=2
+[   14.989770][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu10/trace " to 0666, err=2
+[   14.992355][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu11/trace " to 0666, err=2
+[   14.995087][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu12/trace " to 0666, err=2
+[   14.997916][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu13/trace " to 0666, err=2
+[   15.000884][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu14/trace " to 0666, err=2
+[   15.003772][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu15/trace " to 0666, err=2
+[   15.007224][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu4/buffer_size_kb " to 0666, err=2
+[   15.009756][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu5/buffer_size_kb " to 0666, err=2
+[   15.012504][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu6/buffer_size_kb " to 0666, err=2
+[   15.014852][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu7/buffer_size_kb " to 0666, err=2
+[   15.017195][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu8/buffer_size_kb " to 0666, err=2
+[   15.019417][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu9/buffer_size_kb " to 0666, err=2
+[   15.021696][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu10/buffer_size_kb " to 0666, err=2
+[   15.023774][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu11/buffer_size_kb " to 0666, err=2
+[   15.025672][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu12/buffer_size_kb " to 0666, err=2
+[   15.027966][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu13/buffer_size_kb " to 0666, err=2
+[   15.029853][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu14/buffer_size_kb " to 0666, err=2
+[   15.031651][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu15/buffer_size_kb " to 0666, err=2
+[   15.033788][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu0/snapshot " to 0666, err=2
+[   15.035523][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu1/snapshot " to 0666, err=2
+[   15.037435][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu2/snapshot " to 0666, err=2
+[   15.039175][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu3/snapshot " to 0666, err=2
+[   15.040850][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu4/snapshot " to 0666, err=2
+[   15.042373][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu5/snapshot " to 0666, err=2
+[   15.043889][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu6/snapshot " to 0666, err=2
+[   15.045343][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu7/snapshot " to 0666, err=2
+[   15.046871][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu8/snapshot " to 0666, err=2
+[   15.048325][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu9/snapshot " to 0666, err=2
+[   15.049764][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu10/snapshot " to 0666, err=2
+[   15.050993][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu11/snapshot " to 0666, err=2
+[   15.052298][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu12/snapshot " to 0666, err=2
+[   15.053444][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu13/snapshot " to 0666, err=2
+[   15.054738][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu14/snapshot " to 0666, err=2
+[   15.056185][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu15/snapshot " to 0666, err=2
+[   15.057513][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu0/snapshot_raw " to 0444, err=2
+[   15.058783][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu1/snapshot_raw " to 0444, err=2
+[   15.059977][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu2/snapshot_raw " to 0444, err=2
+[   15.061140][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu3/snapshot_raw " to 0444, err=2
+[   15.062277][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu4/snapshot_raw " to 0444, err=2
+[   15.063860][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu5/snapshot_raw " to 0444, err=2
+[   15.064970][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu6/snapshot_raw " to 0444, err=2
+[   15.066050][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu7/snapshot_raw " to 0444, err=2
+[   15.067217][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu8/snapshot_raw " to 0444, err=2
+[   15.068410][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu9/snapshot_raw " to 0444, err=2
+[   15.069509][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu10/snapshot_raw " to 0444, err=2
+[   15.070859][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu11/snapshot_raw " to 0444, err=2
+[   15.071961][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu12/snapshot_raw " to 0444, err=2
+[   15.073001][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu13/snapshot_raw " to 0444, err=2
+[   15.074068][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu14/snapshot_raw " to 0444, err=2
+[   15.075139][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/per_cpu/cpu15/snapshot_raw " to 0444, err=2
+[   15.083243][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/ftrace/enable " to 0666, err=2
+[   15.093950][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/ftrace/print/enable " to 0666, err=2
+[   15.102877][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/thermal_power_allocator/enable " to 0666, err=2
+[   15.104970][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/preemptirq/irq_enable/ " to 0755, err=2
+[   15.110825][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/preemptirq/irq_enable/enable " to 0666, err=2
+[   15.113136][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/preemptirq/irq_disable/ " to 0755, err=2
+[   15.116336][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/preemptirq/irq_disable/enable " to 0666, err=2
+[   15.119984][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/preemptirq/preempt_enable/ " to 0755, err=2
+[   15.124522][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/preemptirq/preempt_enable/enable " to 0666, err=2
+[   15.128690][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/preemptirq/preempt_disable/ " to 0755, err=2
+[   15.133827][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/preemptirq/preempt_disable/enable " to 0666, err
+[   15.142190][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/memory_bus/ " to 0755, err=2
+[   15.142693][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/memory_bus/enable " to 0666, err=2
+[   15.147048][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/xacct " to 0755, err=2
+[   15.150378][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/xacct/enable " to 0666, err=2
+[   15.155139][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/xacct/tracing_mark_write " to 0755, err=2
+[   15.157997][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/xacct/tracing_mark_write/enable " to 0666, err=2
+[   15.163483][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/zbinder/ " to 0755, err=2
+[   15.169428][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/zbinder/enable " to 0666, err=2
+[   15.173174][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/power_kernel/cpu_idle " to 0755, err=2
+[   15.176766][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/power_kernel/cpu_idle/enable " to 0666, err=2
+[   15.180498][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/hmfs " to 0755, err=2
+[   15.186756][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/hmfs/hmfs_bread/enable " to 0666, err=2
+[   15.189755][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/hmfs/hmfs_bread_async/enable " to 0666, err=2
+[   15.192885][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/hmfs/hmfs_direct_IO_enter/enable " to 0666, err=2
+[   15.198293][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/hmfs/hmfs_direct_IO_exit/enable " to 0666, err=2
+[   15.204100][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/hmfs/hmfs_do_write_data_page/enable " to 0666, e
+[   15.214864][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/hmfs/hmfs_fscache_end_pages_io/enable " to 0666,
+[   15.222119][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/hmfs/hmfs_mmap_enter/enable " to 0666, err=2
+[   15.222356][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/hmfs/hmfs_mmap_exit/enable " to 0666, err=2
+[   15.231739][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/hmfs/hmfs_read_enter/enable " to 0666, err=2
+[   15.237967][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/hmfs/hmfs_read_exit/enable " to 0666, err=2
+[   15.244284][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/hmfs/hmfs_read_iter_enter/enable " to 0666, err=2
+[   15.252831][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/hmfs/hmfs_read_iter_exit/enable " to 0666, err=2
+[   15.261073][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/hmfs/hmfs_readpage/enable " to 0666, err=2
+[   15.269345][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/hmfs/hmfs_readpages/enable " to 0666, err=2
+[   15.276175][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/hmfs/hmfs_submit_buffers_write/enable " to 0666,
+[   15.289346][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/hmfs/hmfs_submit_read_io/enable " to 0666, err=2
+[   15.289939][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/hmfs/hmfs_submit_write_io/enable " to 0666, err=2
+[   15.297532][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/hmfs/hmfs_write_enter/enable " to 0666, err=2
+[   15.307374][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/hmfs/hmfs_write_exit/enable " to 0666, err=2
+[   15.316930][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/hmfs/hmfs_write_iter_enter/enable " to 0666, err
+[   15.335823][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/hmfs/hmfs_write_iter_exit/enable " to 0666, err=2
+[   15.336187][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/hmfs/hmfs_writepage/enable " to 0666, err=2
+[   15.343082][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/hmfs/hmfs_writepages/enable " to 0666, err=2
+[   15.356095][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/hmfs/hmfs_writepages_end_io/enable " to 0666, er
+[   15.374167][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/hmfs/hmfs_sync/enable " to 0666, err=2
+[   15.374536][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/hmfs/hmfs_sync_exit/enable " to 0666, err=2
+[   15.380830][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/hmfs/hmfs_sync_file_enter/enable " to 0666, err=2
+[   15.391090][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/hmfs/hmfs_sync_file_exit/enable " to 0666, err=2
+[   15.401991][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/erofs " to 0755, err=2
+[   15.412405][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/erofs/erofs_read_enter/enable " to 0666, err=2
+[   15.418477][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/erofs/erofs_read_exit/enable " to 0666, err=2
+[   15.428720][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/erofs/erofs_read_iter_enter/enable " to 0666, er
+[   15.442336][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/erofs/erofs_read_iter_exit/enable " to 0666, err
+[   15.449424][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/erofs/erofs_readdir/enable " to 0666, err=2
+[   15.449786][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/erofs/erofs_lookup_start/enable " to 0666, err=2
+[   15.461257][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/erofs/erofs_lookup_end/enable " to 0666, err=2
+[   15.468034][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/erofs/erofs_getattr_enter/enable " to 0666, err=2
+[   15.474733][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/erofs/erofs_getattr_exit/enable " to 0666, err=2
+[   15.482485][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/erofs/erofs_listxattr_enter/enable " to 0666, er
+[   15.495804][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/erofs/erofs_listxattr_exit/enable " to 0666, err
+[   15.503065][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/erofs/erofs_raw_access_readpages_start/enable " 
+[   15.509350][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/erofs/erofs_raw_access_readpages_end/enable " to
+[   15.516300][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/erofs/erofs_read_raw_page_start/enable " to 0666
+[   15.522981][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/erofs/erofs_read_raw_page_end/enable " to 0666, 
+[   15.530327][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/erofs/z_erofs_vle_normalaccess_readpage_end/enab
+[   15.537354][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/erofs/z_erofs_vle_normalaccess_readpage_start/en
+[   15.543917][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/erofs/z_erofs_vle_normalaccess_readpages_end/ena
+[   15.550432][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/debug/tracing/events/erofs/z_erofs_vle_normalaccess_readpages_start/e
+[   15.700693][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/snapshot " to 0666, err=2
+[   15.701439][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/no_filter_events " to 0666, err=2
+[   15.714370][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/cpufreq_interactive/ " to 0755, err=2
+[   15.725461][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/cpufreq_interactive/enable " to 0666, err=2
+[   15.729260][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/fence/ " to 0755, err=2
+[   15.740675][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/fence/enable " to 0666, err=2
+[   15.746736][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/kmem/ion_heap_grow/ " to 0755, err=2
+[   15.758453][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/kmem/ion_heap_shrink/ " to 0755, err=2
+[   15.776301][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/kmem/ion_heap_grow/enable " to 0666, err=2
+[   15.781297][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/kmem/ion_heap_shrink/enable " to 0666, err=2
+[   15.785470][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/lowmemorykiller/ " to 0755, err=2
+[   15.802823][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/lowmemorykiller/lowmemory_kill/ " to 0755, err=2
+[   15.807265][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/lowmemorykiller/enable " to 0666, err=2
+[   15.829400][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/lowmemorykiller/lowmemory_kill/enable " to 0666, err=2
+[   15.834217][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/mm_event/ " to 0755, err=2
+[   15.852708][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/mm_event/mm_event_record/ " to 0755, err=2
+[   15.857147][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/mm_event/mm_event_record/enable " to 0666, err=2
+[   15.870351][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/power_kernel/clock_set_rate/ " to 0755, err=2
+[   15.875482][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/power_kernel/cpu_frequency/ " to 0755, err=2
+[   15.878808][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/power_kernel/cpu_frequency_limits/ " to 0755, err=2
+[   15.881876][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/power/gpu_frequency/ " to 0755, err=2
+[   15.887546][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/power_kernel/clock_set_rate/enable " to 0666, err=2
+[   15.890532][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/power_kernel/cpu_frequency/enable " to 0666, err=2
+[   15.896958][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/power_kernel/cpu_frequency_limits/enable " to 0666, er
+[   15.906965][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/power/gpu_frequency/enable " to 0666, err=2
+[   15.907692][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/sched/sched_switch_lite/ " to 0755, err=2
+[   15.910834][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/sched/sched_wakeup_lite/ " to 0755, err=2
+[   15.914137][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/sched/sched_blocked_reason/ " to 0755, err=2
+[   15.917158][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/sched/sched_switch_lite/enable " to 0666, err=2
+[   15.920172][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/sched/sched_wakeup_lite/enable " to 0666, err=2
+[   15.924714][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/sched/sched_blocked_reason/enable " to 0666, err=2
+[   15.931385][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/sync/ " to 0755, err=2
+[   15.936391][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/sync/enable " to 0666, err=2
+[   15.942725][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/block/decrypt_endio_entry/ " to 0755, err=2
+[   15.946311][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/block/decrypt_endio_exit/ " to 0755, err=2
+[   15.950280][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/block/decrypt_endio_exit/enable " to 0666, err=2
+[   15.953958][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/block/decrypt_endio_entry/enable " to 0666, err=2
+[   15.964952][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/erofs/erofs_readpage/enable " to 0666, err=2
+[   15.969778][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/erofs/erofs_readpages/enable " to 0666, err=2
+[   15.973798][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/options/print-tgid " to 0666, err=2
+[   15.977233][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu4/ " to 0755, err=2
+[   15.979844][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu5/ " to 0755, err=2
+[   15.982409][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu6/ " to 0755, err=2
+[   15.985925][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu7/ " to 0755, err=2
+[   15.988643][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu8/ " to 0755, err=2
+[   15.991226][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu9/ " to 0755, err=2
+[   15.993870][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu10/ " to 0755, err=2
+[   15.996342][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu11/ " to 0755, err=2
+[   15.999286][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu12/ " to 0755, err=2
+[   16.002257][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu13/ " to 0755, err=2
+[   16.004751][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu14/ " to 0755, err=2
+[   16.007975][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu15/ " to 0755, err=2
+[   16.010921][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu4/trace " to 0666, err=2
+[   16.013282][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu5/trace " to 0666, err=2
+[   16.015656][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu6/trace " to 0666, err=2
+[   16.018035][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu7/trace " to 0666, err=2
+[   16.020336][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu8/trace " to 0666, err=2
+[   16.022699][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu9/trace " to 0666, err=2
+[   16.024871][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu10/trace " to 0666, err=2
+[   16.026948][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu11/trace " to 0666, err=2
+[   16.029120][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu12/trace " to 0666, err=2
+[   16.031169][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu13/trace " to 0666, err=2
+[   16.033237][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu14/trace " to 0666, err=2
+[   16.035682][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu15/trace " to 0666, err=2
+[   16.038375][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu4/buffer_size_kb " to 0666, err=2
+[   16.040300][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu5/buffer_size_kb " to 0666, err=2
+[   16.042716][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu6/buffer_size_kb " to 0666, err=2
+[   16.044695][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu7/buffer_size_kb " to 0666, err=2
+[   16.046534][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu8/buffer_size_kb " to 0666, err=2
+[   16.048503][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu9/buffer_size_kb " to 0666, err=2
+[   16.050608][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu10/buffer_size_kb " to 0666, err=2
+[   16.052270][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu11/buffer_size_kb " to 0666, err=2
+[   16.053959][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu12/buffer_size_kb " to 0666, err=2
+[   16.055714][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu13/buffer_size_kb " to 0666, err=2
+[   16.057469][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu14/buffer_size_kb " to 0666, err=2
+[   16.058663][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu15/buffer_size_kb " to 0666, err=2
+[   16.066147][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu0/snapshot " to 0666, err=2
+[   16.067815][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu1/snapshot " to 0666, err=2
+[   16.069217][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu2/snapshot " to 0666, err=2
+[   16.070692][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu3/snapshot " to 0666, err=2
+[   16.072434][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu4/snapshot " to 0666, err=2
+[   16.073846][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu5/snapshot " to 0666, err=2
+[   16.075168][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu6/snapshot " to 0666, err=2
+[   16.076636][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu7/snapshot " to 0666, err=2
+[   16.078063][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu8/snapshot " to 0666, err=2
+[   16.079930][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu9/snapshot " to 0666, err=2
+[   16.081174][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu10/snapshot " to 0666, err=2
+[   16.082333][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu11/snapshot " to 0666, err=2
+[   16.083442][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu12/snapshot " to 0666, err=2
+[   16.084548][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu13/snapshot " to 0666, err=2
+[   16.085679][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu14/snapshot " to 0666, err=2
+[   16.087109][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu15/snapshot " to 0666, err=2
+[   16.088204][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu0/snapshot_raw " to 0444, err=2
+[   16.089235][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu1/snapshot_raw " to 0444, err=2
+[   16.090280][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu2/snapshot_raw " to 0444, err=2
+[   16.091322][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu3/snapshot_raw " to 0444, err=2
+[   16.092353][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu4/snapshot_raw " to 0444, err=2
+[   16.093431][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu5/snapshot_raw " to 0444, err=2
+[   16.094473][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu6/snapshot_raw " to 0444, err=2
+[   16.095538][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu7/snapshot_raw " to 0444, err=2
+[   16.096688][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu8/snapshot_raw " to 0444, err=2
+[   16.097850][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu9/snapshot_raw " to 0444, err=2
+[   16.098949][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu10/snapshot_raw " to 0444, err=2
+[   16.100100][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu11/snapshot_raw " to 0444, err=2
+[   16.101247][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu12/snapshot_raw " to 0444, err=2
+[   16.102279][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu13/snapshot_raw " to 0444, err=2
+[   16.103316][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu14/snapshot_raw " to 0444, err=2
+[   16.104335][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/per_cpu/cpu15/snapshot_raw " to 0444, err=2
+[   16.109970][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/ftrace/enable " to 0666, err=2
+[   16.113076][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/ftrace/print/enable " to 0666, err=2
+[   16.115487][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/thermal_power_allocator/enable " to 0666, err=2
+[   16.116818][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/preemptirq/irq_enable/ " to 0755, err=2
+[   16.118531][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/preemptirq/irq_enable/enable " to 0666, err=2
+[   16.119874][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/preemptirq/irq_disable/ " to 0755, err=2
+[   16.121116][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/preemptirq/irq_disable/enable " to 0666, err=2
+[   16.122979][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/preemptirq/preempt_enable/ " to 0755, err=2
+[   16.124848][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/preemptirq/preempt_enable/enable " to 0666, err=2
+[   16.126179][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/preemptirq/preempt_disable/ " to 0755, err=2
+[   16.128376][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/preemptirq/preempt_disable/enable " to 0666, err=2
+[   16.129930][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/memory_bus/ " to 0755, err=2
+[   16.132232][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/memory_bus/enable " to 0666, err=2
+[   16.133933][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/xacct " to 0755, err=2
+[   16.135955][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/xacct/enable " to 0666, err=2
+[   16.137849][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/xacct/tracing_mark_write " to 0755, err=2
+[   16.139480][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/xacct/tracing_mark_write/enable " to 0666, err=2
+[   16.141512][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/zbinder/ " to 0755, err=2
+[   16.144525][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/zbinder/enable " to 0666, err=2
+[   16.146384][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/power_kernel/cpu_idle " to 0755, err=2
+[   16.148276][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/power_kernel/cpu_idle/enable " to 0666, err=2
+[   16.150148][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/hmfs " to 0755, err=2
+[   16.152393][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/hmfs/hmfs_bread/enable " to 0666, err=2
+[   16.154154][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/hmfs/hmfs_bread_async/enable " to 0666, err=2
+[   16.155964][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/hmfs/hmfs_direct_IO_enter/enable " to 0666, err=2
+[   16.158155][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/hmfs/hmfs_direct_IO_exit/enable " to 0666, err=2
+[   16.161058][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/hmfs/hmfs_do_write_data_page/enable " to 0666, err=2
+[   16.164269][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/hmfs/hmfs_fscache_end_pages_io/enable " to 0666, err=2
+[   16.167935][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/hmfs/hmfs_mmap_enter/enable " to 0666, err=2
+[   16.171512][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/hmfs/hmfs_mmap_exit/enable " to 0666, err=2
+[   16.173938][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/hmfs/hmfs_read_enter/enable " to 0666, err=2
+[   16.176142][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/hmfs/hmfs_read_exit/enable " to 0666, err=2
+[   16.179905][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/hmfs/hmfs_read_iter_enter/enable " to 0666, err=2
+[   16.182189][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/hmfs/hmfs_read_iter_exit/enable " to 0666, err=2
+[   16.185968][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/hmfs/hmfs_readpage/enable " to 0666, err=2
+[   16.190132][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/hmfs/hmfs_readpages/enable " to 0666, err=2
+[   16.192599][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/hmfs/hmfs_submit_buffers_write/enable " to 0666, err=2
+[   16.193225][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/hmfs/hmfs_submit_read_io/enable " to 0666, err=2
+[   16.200781][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/hmfs/hmfs_submit_write_io/enable " to 0666, err=2
+[   16.206120][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/hmfs/hmfs_write_enter/enable " to 0666, err=2
+[   16.211822][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/hmfs/hmfs_write_exit/enable " to 0666, err=2
+[   16.214911][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/hmfs/hmfs_write_iter_enter/enable " to 0666, err=2
+[   16.217827][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/hmfs/hmfs_write_iter_exit/enable " to 0666, err=2
+[   16.222337][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/hmfs/hmfs_writepage/enable " to 0666, err=2
+[   16.227095][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/hmfs/hmfs_writepages/enable " to 0666, err=2
+[   16.230267][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/hmfs/hmfs_writepages_end_io/enable " to 0666, err=2
+[   16.232985][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/hmfs/hmfs_sync/enable " to 0666, err=2
+[   16.237521][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/hmfs/hmfs_sync_exit/enable " to 0666, err=2
+[   16.240359][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/hmfs/hmfs_sync_file_enter/enable " to 0666, err=2
+[   16.243022][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/hmfs/hmfs_sync_file_exit/enable " to 0666, err=2
+[   16.248129][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/erofs " to 0755, err=2
+[   16.253074][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/erofs/erofs_read_enter/enable " to 0666, err=2
+[   16.256012][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/erofs/erofs_read_exit/enable " to 0666, err=2
+[   16.260904][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/erofs/erofs_read_iter_enter/enable " to 0666, err=2
+[   16.263828][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/erofs/erofs_read_iter_exit/enable " to 0666, err=2
+[   16.268885][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/erofs/erofs_readdir/enable " to 0666, err=2
+[   16.273962][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/erofs/erofs_lookup_start/enable " to 0666, err=2
+[   16.278183][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/erofs/erofs_lookup_end/enable " to 0666, err=2
+[   16.283959][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/erofs/erofs_getattr_enter/enable " to 0666, err=2
+[   16.289034][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/erofs/erofs_getattr_exit/enable " to 0666, err=2
+[   16.293976][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/erofs/erofs_listxattr_enter/enable " to 0666, err=2
+[   16.299409][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/erofs/erofs_listxattr_exit/enable " to 0666, err=2
+[   16.304784][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/erofs/erofs_raw_access_readpages_start/enable " to 066
+[   16.315011][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/erofs/erofs_raw_access_readpages_end/enable " to 0666,
+[   16.320539][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/erofs/erofs_read_raw_page_start/enable " to 0666, err=2
+[   16.320868][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/erofs/erofs_read_raw_page_end/enable " to 0666, err=2
+[   16.326509][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/erofs/z_erofs_vle_normalaccess_readpage_end/enable " t
+[   16.337700][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/erofs/z_erofs_vle_normalaccess_readpage_start/enable "
+[   16.343095][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/erofs/z_erofs_vle_normalaccess_readpages_end/enable " 
+[   16.348691][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/tracing/events/erofs/z_erofs_vle_normalaccess_readpages_start/enable 
+[   16.356078][    T1] [pid=1][PLUGIN][ERROR][init_trace.c:682]init trace disabled
+[   16.373520][    T1] [pid=1][BEGET][ERROR][sandbox.c:460]Failed to bind mount ' /log ' to ' /mnt/sandbox/system/log ', err = 2
+[   16.386004][    T1] [pid=1][BEGET][ERROR][sandbox.c:460]Failed to bind mount ' /system/resource ' to ' /mnt/sandbox/system/system/resource ', err = 2
+[   16.418148][    T1] [pid=1][Init][ERROR][init_common_cmds.c:310]failed fsync for target: 22
+[   16.418703][    T1] [pid=1][Init][ERROR][init_common_cmds.c:276]failed get real path /system/etc/prop.default
+[   16.438008][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /proc/pressure/memory, err 2.
+[   16.445241][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /proc/pressure/memory " to 0664, err=2
+[   16.499533][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /sys/kernel/hungtask/userlist, err 2.
+[   16.511577][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /proc/sys/kernel/user_handle_freezing, err 2.
+[   16.650390][    T1] [pid=1][Init][ERROR][init_common_cmds.c:589]Failed unlink -rf err=30.
+[   16.662610][    T1] cgroup: Unknown subsys name 'freezer'
+[   16.666349][    T1] [pid=1][Init][ERROR][init_common_cmds.c:490]failed mount for /dev/frz, err 22.
+[   16.684050][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/frz/cgroup.procs, err 2.
+[   16.685453][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/frz/Frozen/cgroup.procs, err 2.
+[   16.694589][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/frz/Thawed/cgroup.procs, err 2.
+[   16.700681][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/frz/DeepFrozen/cgroup.procs, err 2.
+[   16.704419][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/frz/DeepFrozenTemporary/cgroup.procs, err 2.
+[   16.709107][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/frz/DeepFrozenTemporary/hm.freezer.pin_state, err 2.
+[   16.716885][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /sys/class/hw_echub/ladder_standby/power_threshold, err 2.
+[   16.720854][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /sys/class/hw_echub/ladder_standby/ulsr_wakeup_alarm, err 2.
+[   16.724390][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /sys/devices/platform/ec_platform/ec_platform:ec_state_sync/s3_wakeup, err 2.
+[   16.729005][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /sys/devices/platform/rtc-spmi-pmic_rtc/alarm_poweron, err 2.
+[   16.733995][    T1] [pid=1][Init][ERROR][init_common_cmds.c:358]Create directory '/log/crash' failed, err=2.
+[   16.737312][    T1] [pid=1][PLUGIN][ERROR][selinux_adp.c:143]restoreContentRecurse failed for '/log/crash', err 2.
+[   16.764365][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /sys/kernel/tui/c_state, err 2.
+[   16.764842][    T1] [pid=1][Init][ERROR][init_common_cmds.c:490]failed mount for /sec_storage, err 2.
+[   16.779101][  T250] [pid=250][PLUGIN][ERROR][selinux_adp.c:143]restoreContentRecurse failed for '/dev/unix/socket/faultloggerd.server', err 2.
+[   16.780314][  T250] [pid=250][PLUGIN][ERROR][selinux_adp.c:143]restoreContentRecurse failed for '/dev/unix/socket/faultloggerd.crash.server', err 2.
+[   16.785126][  T250] [pid=250][Init][ERROR][init_common_cmds.c:337]failed change owner for /sys/kbox/snapshot_clear, err 2.
+[   16.788969][  T250] [pid=250][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/pdump, err 2.
+[   16.789904][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /sec_storage, err 2.
+[   16.791770][  T250] [pid=250][Init][ERROR][init_common_cmds.c:410]failed change mode " /dev/lperf " to 0666, err=2
+[   16.793913][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sec_storage " to 0700, err=2
+[   16.806364][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/tc_ns_client, err 2.
+[   16.807495][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/tc_private, err 2.
+[   16.878490][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /dev/mali0 " to 0666, err=2
+[   16.880186][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/mali0, err 2.
+[   16.972068][  T255] [pid=255][Init][ERROR][init_common_service.c:334]failed open realPath: (null)  /dev/memcg/perf_sensitive/cgroup.procs errno:2.
+[   17.001229][  T258] [pid=258][Init][ERROR][init_common_service.c:334]failed open realPath: (null)  /dev/memcg/perf_sensitive/cgroup.procs errno:2.
+[   17.030291][  T259] [pid=259][Init][ERROR][init_common_service.c:334]failed open realPath: (null)  /dev/memcg/perf_sensitive/cgroup.procs errno:2.
+[   17.142588][    T1] [pid=1][BEGET][ERROR][fstab.c:433]LoadFscryptPolicy:buf or fscrypt policy is empty
+[   17.323777][  T257] [pid=257][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/ucollection, err 2.
+[   17.325125][  T257] [pid=257][Init][ERROR][init_common_cmds.c:337]failed change owner for /sys/kernel/hungtask/userlist, err 2.
+[   17.332051][  T257] [pid=257][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/hungtask/userlist " to 0662, err=2
+[   17.342507][  T257] [pid=257][Init][ERROR][init_common_cmds.c:337]failed change owner for /proc/sys/hguard/user_list, err 2.
+[   17.347339][  T268] [AUTH_CTRL] no auth data for this pid = 252
+[   17.347339][  T268] , tgid
+[   17.349670][  T268] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   17.350034][  T249] [E/code_sign_kernel]code_sign_ioctl: code_sign cmd error, cmd: 1074817808
+[   17.355480][  T257] [pid=257][Init][ERROR][init_common_cmds.c:337]failed change owner for /proc/devhost/root/ldk_buddy_tracker, err 2.
+[   17.357141][  T270] [AUTH_CTRL] no auth data for this pid = 252
+[   17.357141][  T270] , tgid
+[   17.359190][  T270] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   17.365393][  T116] [E/HDF_LOG_TAG] HdfDriverManagerGetDriver:driver HDF_WLAN_CHIPS_AP6275S not found
+[   17.367031][  T116] [E/devhost_service] failed to add device HDF_WLAN_CHIPS_AP6275S, get driver failed
+[   17.368536][  T249] [E/code_sign_kernel]code_sign_ioctl: code_sign cmd error, cmd: 1074817808
+[   17.369341][  T257] [pid=257][Init][ERROR][init_common_cmds.c:337]failed change owner for /proc/workqueue_statistics_switch, err 2.
+[   17.369768][  T257] [pid=257][Init][ERROR][init_common_cmds.c:410]failed change mode " /proc/workqueue_statistics_switch " to 0664, err=2
+[   17.369986][  T257] [pid=257][Init][ERROR][init_common_cmds.c:410]failed change mode " /proc/sys/hguard/user_list " to 0662, err=2
+[   17.370311][  T257] [pid=257][Init][ERROR][init_common_cmds.c:410]failed change mode " /dev/ucollection " to 0664, err=2
+[   17.372739][  T116] [E/HDF_WIFI_CORE] HdfWifiInitDevice: get chipDriverFact failed! driverName=ap6275s
+[   17.374167][  T249] [E/code_sign_kernel]code_sign_ioctl: code_sign cmd error, cmd: 1074817808
+[   17.418230][  T272] [AUTH_CTRL] no auth data for this pid = 252
+[   17.418230][  T272] , tgid
+[   17.418254][  T272] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   18.327455][  T294] [AUTH_CTRL] no auth data for this pid = 259
+[   18.327455][  T294] , tgid
+[   18.327455][  T294] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   18.334917][  T296] [AUTH_CTRL] no auth data for this pid = 259
+[   18.334917][  T296] , tgid
+[   18.334946][  T296] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   18.340546][  T295] [AUTH_CTRL] no auth data for this pid = 259
+[   18.340546][  T295] , tgid
+[   18.340571][  T295] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   18.357097][  T298] [AUTH_CTRL] no auth data for this pid = 259
+[   18.357097][  T298] , tgid
+[   18.357097][  T298] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   18.396863][  T302] [AUTH_CTRL] no auth data for this pid = 259
+[   18.396863][  T302] , tgid
+[   18.396901][  T302] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   18.961002][    T1] [pid=1][Init][ERROR][init_common_service.c:683]ServiceStart pathArgs invalid, please check wifi_hal_service,/system/bin/wifi_hal_service
+[   18.961084][    T1] [pid=1][Init][ERROR][init_common_service.c:713]IsServiceInvalid falied: wifi_hal_service
+[   18.968953][    T1] [pid=1][Init][ERROR][init_service_manager.c:1348]Service wifi_hal_service start failed!
+[   18.976427][    T1] [pid=1][Init][ERROR][init_common_cmds.c:490]failed mount for /config, err 16.
+[   19.055126][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/fscklogs/log, err 2.
+[   19.055891][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /dev/fscklogs/log " to 0770, err=2
+[   19.076392][    T1] [pid=1][PLUGIN][ERROR][selinux_adp.c:143]restoreContentRecurse failed for '/data/service/el1/public/activation_lock', err 2.
+[   19.082911][    T1] [pid=1][PLUGIN][ERROR][selinux_adp.c:143]restoreContentRecurse failed for '/data/updater', err 2.
+[   19.094059][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/teelog, err 2.
+[   19.189376][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /data/service/el1/public/background_task_mgr/running_task, err 2.
+[   19.190544][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /data/service/el1/public/background_task_mgr/resource_record, err 2.
+[   19.206413][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /data/service/el1/public/background_task_mgr/auth_record, err 2.
+[   19.211380][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /data/service/el1/public/WorkScheduler/persisted_work, err 2.
+[   19.388902][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /data/service/el1/public/ressched/top_scene.db, err 2.
+[   19.390027][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /data/service/el1/public/ressched/device_version, err 2.
+[   19.401074][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /data/service/el1/public/ressched/workingset, err 2.
+[   19.411041][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /data/service/el1/public/efficiency_manager/task_detection_information, err 2.
+[   19.411287][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /data/service/el1/public/device_standby/power_off_record, err 2.
+[   19.422271][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /data/service/el1/public/device_standby/switch_status_record, err 2.
+[   19.425140][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /data/service/el1/public/device_standby/sleep_shared_pred.xml, err 2.
+[   19.440686][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /data/service/el1/public/device_standby/databases, err 2.
+[   19.444649][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /data/service/el1/public/device_standby/databases/sleep.db, err 2.
+[   19.448172][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /data/service/el1/public/device_standby/databases/sleep.db-shm, err 2.
+[   19.452688][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /data/service/el1/public/device_standby/databases/sleep.db-wal, err 2.
+[   19.519126][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /proc/net/aware/bg_uids, err 2.
+[   19.519395][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /proc/net/aware/bg_uids " to 0660, err=2
+[   19.540544][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /proc/net/aware/bg_pids, err 2.
+[   19.544812][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /proc/net/aware/bg_pids " to 0660, err=2
+[   19.547832][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /proc/net/aware/fg_uids, err 2.
+[   19.547998][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /proc/net/aware/fg_uids " to 0660, err=2
+[   19.576319][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /proc/net/aware/aware_ctrl, err 2.
+[   19.582273][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /proc/net/aware/aware_ctrl " to 0660, err=2
+[   19.631152][  T337] [pid=337][Init][ERROR][init_common_service.c:334]failed open realPath: (null)  /dev/memcg/perf_sensitive/cgroup.procs errno:2.
+[   20.408974][    T1] [pid=1][Init][ERROR][init_common_cmds.c:358]Create directory '/data/update/upload' failed, err=2.
+[   20.409144][    T1] [pid=1][Init][ERROR][init_common_cmds.c:358]Create directory '/data/update/vab' failed, err=2.
+[   20.435278][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /data/update/vab, err 2.
+[   20.471860][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /data/update/vab " to 0775, err=2
+[   20.478463][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /data/update/upload, err 2.
+[   20.484748][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /data/update/upload " to 0770, err=2
+[   20.516532][    T1] [pid=1][PLUGIN][ERROR][selinux_adp.c:143]restoreContentRecurse failed for '/metadata/ota_log', err 2.
+[   20.517132][    T1] [pid=1][PLUGIN][ERROR][selinux_adp.c:143]restoreContentRecurse failed for '/metadata/ota_log/vab_update_result', err 2.
+[   20.526905][    T1] [pid=1][PLUGIN][ERROR][selinux_adp.c:143]restoreContentRecurse failed for '/metadata/ota_log/vab_rollback_reason', err 2.
+[   20.527230][    T1] [pid=1][PLUGIN][ERROR][selinux_adp.c:143]restoreContentRecurse failed for '/data/data/.pulse_dir/runtime', err 2.
+[   20.549946][    T1] [pid=1][PLUGIN][ERROR][selinux_adp.c:143]restoreContentRecurse failed for '/data/data/.pulse_dir/state', err 2.
+[   20.555824][    T1] [pid=1][Init][ERROR][init_common_cmds.c:589]Failed unlink /data/data/.pulse_dir/runtime/pid err=2.
+[   20.665664][  T356] [pid=356][Init][ERROR][init_common_service.c:334]failed open realPath: (null)  /dev/memcg/perf_sensitive/cgroup.procs errno:2.
+[   20.669820][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/hdf_disp, err 2.
+[   20.674762][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/hdf_dsoftbus, err 2.
+[   20.684785][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /sys/class/backlight/backlight/brightness, err 2.
+[   20.725558][    T1] [pid=1][Init][ERROR][init_common_cmds.c:325]SetOwner invalid uid : thermal.
+[   20.725558][    T1] [pid=1][Init][ERROR][init_common_cmds.c:390]failed change owner /data/service/el0/thermal, err 0.
+[   20.808707][    T1] [pid=1][Init][ERROR][init_common_cmds.c:358]Create directory '0777' failed, err=30.
+[   20.846994][    T1] [pid=1][Init][ERROR][init_common_cmds.c:589]Failed unlink /data/service/el1/public/database/serial_manager/SerialRight.db err=2.
+[   20.847294][    T1] [pid=1][Init][ERROR][init_common_cmds.c:589]Failed unlink /data/service/el1/public/database/serial_manager/SerialRight.db-dwr err=2.
+[   20.866134][    T1] [pid=1][Init][ERROR][init_common_cmds.c:589]Failed unlink /data/service/el1/public/database/serial_manager/SerialRight.db-wal err=2.
+[   20.868958][    T1] [pid=1][Init][ERROR][init_common_cmds.c:589]Failed unlink /data/service/el1/public/database/serial_manager/SerialRight.db-compare err=2.
+[   20.871791][    T1] [pid=1][Init][ERROR][init_common_cmds.c:589]Failed unlink /data/service/el1/public/database/serial_manager/SerialRight.db-shm err=2.
+[   21.898086][    T1] [pid=1][Init][ERROR][init_common_cmds.c:276]failed get real path /chip_prod/etc/gps/grs_app_global_route_config.json
+[   21.907510][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /data/service/el1/public/location/cccs_grs/router/grs_app_global_route_config.
+[   27.273949][  T484] [AUTH_CTRL] no auth data for this pid = 250783176
+[   27.273949][  T484] , tgid
+[   27.273994][  T484] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   27.285228][  T484] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   27.288612][  T369] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   27.293296][  T484] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   27.294676][  T369] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   27.322314][  T488] [AUTH_CTRL] no auth data for this pid = 250783024
+[   27.322314][  T488] , tgid
+[   27.322344][  T488] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   27.322363][  T493] [AUTH_CTRL] no auth data for this pid = 250783024
+[   27.322363][  T493] , tgid
+[   27.327977][  T493] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   27.333123][  T492] [AUTH_CTRL] no auth data for this pid = 250783024
+[   27.333123][  T492] , tgid
+[   27.333192][  T492] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   27.341333][  T491] [AUTH_CTRL] no auth data for this pid = 250783024
+[   27.341333][  T491] , tgid
+[   27.341360][  T491] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   27.483322][  T369] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   27.500705][  T369] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   27.507097][  T369] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   27.573818][  T335] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   29.453918][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /proc/net/foreground_uid, err 2.
+[   29.511286][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /sys/block/zram0/idle, err 2.
+[   29.511748][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/block/zram0/idle " to 0664, err=2
+[   29.530649][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/block/by-name/misc, err 2.
+[   29.554620][    T1] [pid=1][Init][ERROR][init_common_cmds.c:490]failed mount for /config, err 16.
+[   29.677777][    T1] [pid=1][Init][ERROR][init_common_cmds.c:276]failed get real path /sys/block/mmcblk0/device/cid
+[   30.137947][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /dev/ttyAMA2 " to 0777, err=2
+[   30.144379][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /dev/dri/card1 " to 0666, err=2
+[   30.159744][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/dri/card1, err 2.
+[   30.183191][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /dev/xt_qtaguid " to 0640, err=2
+[   30.188013][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /proc/net/xt_qtaguid/ctrl " to 0660, err=2
+[   30.190028][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /proc/net/xt_qtaguid/stats " to 0440, err=2
+[   30.209909][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /dev/ion " to 0666, err=2
+[   30.212947][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/ion, err 2.
+[   30.217323][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /dev/sched_rtg_ctrl " to 0666, err=2
+[   30.224923][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/sched_rtg_ctrl, err 2.
+[   30.238784][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/block/mmcblk0p2, err 2.
+[   30.247015][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/block/mmcblk0p3, err 2.
+[   30.260946][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /dev/v4l-subdev0 " to 0666, err=2
+[   30.263931][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/v4l-subdev0, err 2.
+[   30.269080][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /dev/v4l-subdev0 " to 0666, err=2
+[   30.274712][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/v4l-subdev1, err 2.
+[   30.291475][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /dev/v4l-subdev0 " to 0666, err=2
+[   30.296635][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/v4l-subdev2, err 2.
+[   30.296635][    T1] [pid=1][Init][ERROR][init_common_cmds.c:410]failed change mode " /dev/v4l-subdev0 " to 0666, err=2
+[   30.320560][    T1] [pid=1][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/v4l-subdev3, err 2.
+[   30.355506][    T1] [pid=1][PARAM][ERROR][param_manager.c:618]Read-only param was already set const.security.developermode.state
+[   30.368214][    T1] [pid=1][PARAM][ERROR][param_manager.c:527]Invalid param value param: const.security.developermode.state=true
+[   30.370012][    T1] [pid=1][PARAM][ERROR][param_service.c:153]failed set param 107 name const.security.developermode.state true
+[   30.391255][    T1] [pid=1][Init][ERROR][init_common_service.c:683]ServiceStart pathArgs invalid, please check ispserver,/vendor/bin/ispserver
+[   30.391324][    T1] [pid=1][Init][ERROR][init_common_service.c:713]IsServiceInvalid falied: ispserver
+[   30.393750][    T1] [pid=1][Init][ERROR][init_service_manager.c:1348]Service ispserver start failed!
+[   30.626126][  T534] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:2147762457
+[   31.624045][  T576] [AUTH_CTRL] no auth data for this pid = 250782368
+[   31.624045][  T576] , tgid
+[   31.624071][  T576] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   31.682752][  T579] [AUTH_CTRL] no auth data for this pid = 250782368
+[   31.682752][  T579] , tgid
+[   31.682781][  T579] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   31.687974][  T580] [AUTH_CTRL] no auth data for this pid = 250782368
+[   31.687974][  T580] , tgid
+[   31.688046][  T580] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   31.701100][  T581] [AUTH_CTRL] no auth data for this pid = 250782368
+[   31.701100][  T581] , tgid
+[   31.701132][  T581] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   32.056778][    T1] [pid=1][Init][ERROR][init_common_cmds.c:589]Failed unlink /data/updater/rollback err=2.
+[   32.057281][    T1] [pid=1][Init][ERROR][init_common_cmds.c:540]DoRmdir: remove /data/updater/partitions failed: 2.
+[   32.137035][  T525] [pid=525][Init][ERROR][init_common_cmds.c:358]Create directory '/config/usb_gadget/g1/functions/mass_storage.usb' failed, err=2.
+[   32.156452][  T525] [pid=525][Init][ERROR][init_common_cmds.c:358]Create directory '/config/usb_gadget/g1/functions/fxfer.aoa' failed, err=2.
+[   32.607252][  T590] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   32.654645][  T590] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   32.670246][  T590] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   32.762018][  T610] [AUTH_CTRL] no auth data for this pid = 250782368
+[   32.762018][  T610] , tgid
+[   32.762055][  T610] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   32.777088][  T611] [AUTH_CTRL] no auth data for this pid = 250782368
+[   32.777088][  T611] , tgid
+[   32.777119][  T611] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   32.783265][  T612] [AUTH_CTRL] no auth data for this pid = 250782368
+[   32.783265][  T612] , tgid
+[   32.783290][  T612] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   32.786274][  T613] [AUTH_CTRL] no auth data for this pid = 250782368
+[   32.786274][  T613] , tgid
+[   32.786298][  T613] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   34.133828][  T630] [AUTH_CTRL] no auth data for this pid = 250782368
+[   34.133828][  T630] , tgid
+[   34.133876][  T630] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   34.160811][  T632] [AUTH_CTRL] no auth data for this pid = 250782368
+[   34.160811][  T632] , tgid
+[   34.160842][  T632] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   35.362808][  T648] [AUTH_CTRL] no auth data for this pid = 250782376
+[   35.362808][  T648] , tgid
+[   35.362877][  T648] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   37.093509][    T1] [pid=1][PLUGIN][ERROR][init_hisysevent.c:37]Failed to write event ret -5
+[   37.224607][  T678] [pid=678][Init][ERROR][init_common_cmds.c:337]failed change owner for /dev/ucollection, err 2.
+[   37.236179][  T678] [pid=678][Init][ERROR][init_common_cmds.c:337]failed change owner for /sys/kernel/hungtask/userlist, err 2.
+[   37.236424][  T678] [pid=678][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/kernel/hungtask/userlist " to 0662, err=2
+[   37.247809][  T678] [pid=678][Init][ERROR][init_common_cmds.c:337]failed change owner for /proc/sys/hguard/user_list, err 2.
+[   37.248526][  T678] [pid=678][Init][ERROR][init_common_cmds.c:337]failed change owner for /proc/devhost/root/ldk_buddy_tracker, err 2.
+[   37.260931][  T678] [pid=678][Init][ERROR][init_common_cmds.c:337]failed change owner for /proc/workqueue_statistics_switch, err 2.
+[   37.261168][  T678] [pid=678][Init][ERROR][init_common_cmds.c:410]failed change mode " /proc/workqueue_statistics_switch " to 0664, err=2
+[   37.269766][  T678] [pid=678][Init][ERROR][init_common_cmds.c:410]failed change mode " /proc/sys/hguard/user_list " to 0662, err=2
+[   37.270243][  T678] [pid=678][Init][ERROR][init_common_cmds.c:410]failed change mode " /dev/ucollection " to 0664, err=2
+[   37.501830][  T692] [AUTH_CTRL] no auth data for this pid = 250783216
+[   37.501830][  T692] , tgid
+[   37.501863][  T692] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   37.659235][    T1] [pid=1][PARAM][ERROR][param_service.c:144]Forbid to set parameter persist.booster.enable_wifi_delay_elevator
+[   37.660718][  T590] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   37.876140][  T590] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   37.951361][  T590] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   37.988797][  T590] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   38.170508][    T1] [pid=1][PARAM][ERROR][param_service.c:144]Forbid to set parameter persist.booster.enable_wifi_delay_weak_signal
+[   39.357378][  T754] [pid=754][Init][ERROR][init_common_service.c:334]failed open realPath: (null)  /dev/memcg/perf_critical/cgroup.procs errno:2.
+[   39.776507][  T613] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   39.793744][  T613] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   39.874270][  T613] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   39.933727][  T613] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   39.994114][  T613] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   40.028000][  T613] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   40.170730][  T601] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   40.363402][  T768] [pid=768][Init][ERROR][init_common_cmds.c:358]Create directory '/data/storage/el1/bundle' failed, err=2.
+[   40.363862][  T768] [pid=768][Init][ERROR][init_common_cmds.c:358]Create directory '/data/storage/el2/base' failed, err=2.
+[   40.457351][  T768] [pid=768][Init][ERROR][init_common_cmds.c:358]Create directory '/data/storage/el2/database' failed, err=2.
+[   40.538839][  T799] [AUTH_CTRL] no auth data for this pid = 250782384
+[   40.538839][  T799] , tgid
+[   40.538872][  T799] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   40.892514][  T808] [pid=808][Init][ERROR][init_common_service.c:334]failed open realPath: (null)  /dev/memcg/Camera/cgroup.procs errno:2.
+[   40.893959][  T805] [AUTH_CTRL] no auth data for this pid = 250782376
+[   40.893959][  T805] , tgid
+[   40.896165][  T805] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   41.239365][  T806] [pid=806][Init][ERROR][init_common_service.c:334]failed open realPath: (null)  /dev/stune/foreground/tasks errno:2.
+[   41.239684][  T806] [pid=806][Init][ERROR][init_common_service.c:334]failed open realPath: (null)  /dev/blkio/foreground/tasks errno:2.
+[   41.947459][  T831] [pid=831][Init][ERROR][init_common_service.c:334]failed open realPath: (null)  /dev/cpu/foreground/cgroup.procs errno:2.
+[   41.950902][  T836] [pid=836][Init][ERROR][init_common_service.c:334]failed open realPath: (null)  /dev/memcg/perf_sensitive/cgroup.procs errno:2.
+[   42.016214][    T1] [pid=1][Init][ERROR][init_common_service.c:673]ServiceStart invalid:ispserver
+[   42.016276][    T1] [pid=1][Init][ERROR][init_common_service.c:713]IsServiceInvalid falied: ispserver
+[   42.136893][    T1] [pid=1][Init][ERROR][init_service_manager.c:1348]Service ispserver start failed!
+[   42.612464][  T768] [pid=768][Init][ERROR][init_common_service.c:334]failed open realPath: (null)  /dev/memcg/perf_sensitive/cgroup.procs errno:2.
+[   42.973406][  T837] [pid=837][Init][ERROR][init_common_cmds.c:337]failed change owner for /sys/hibernate/resume, err 2.
+[   42.974182][  T837] [pid=837][Init][ERROR][init_common_cmds.c:410]failed change mode " /sys/hibernate/resume " to 0660, err=2
+[   43.120740][  T356] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   43.948731][  T356] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   44.096299][  T948] [AUTH_CTRL] no auth data for this pid = 250783176
+[   44.096299][  T948] , tgid
+[   44.096338][  T948] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   44.233009][  T356] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   44.325469][  T356] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   44.339048][  T484] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   44.367483][  T356] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   44.371998][  T356] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   44.384052][  T963] [AUTH_CTRL] no auth data for this pid = 250783176
+[   44.384052][  T963] , tgid
+[   44.384082][  T963] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   44.390120][  T965] [AUTH_CTRL] no auth data for this pid = 250783176
+[   44.390120][  T965] , tgid
+[   44.390146][  T965] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   45.604827][  T826] [pid=826][Init][ERROR][init_common_service.c:334]failed open realPath: (null)  /dev/stune/foreground/tasks errno:2.
+[   45.605041][  T826] [pid=826][Init][ERROR][init_common_service.c:334]failed open realPath: (null)  /dev/blkio/foreground/tasks errno:2.
+[   45.622049][ T1007] [AUTH_CTRL] no auth data for this pid = 250783024
+[   45.622049][ T1007] , tgid
+[   45.622619][ T1007] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   45.641065][ T1010] [AUTH_CTRL] no auth data for this pid = 250783024
+[   45.641065][ T1010] , tgid
+[   45.641097][ T1010] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   45.672276][ T1009] [AUTH_CTRL] no auth data for this pid = 250783024
+[   45.672276][ T1009] , tgid
+[   45.672312][ T1009] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   45.989826][ T1023] [AUTH_CTRL] no auth data for this pid = 250782392
+[   45.989826][ T1023] , tgid
+[   45.989863][ T1023] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   46.138504][  T805] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   46.263061][ T1030] [AUTH_CTRL] no auth data for this pid = 250782392
+[   46.263061][ T1030] , tgid
+[   46.263096][ T1030] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   46.282152][ T1031] [AUTH_CTRL] no auth data for this pid = 250782392
+[   46.282152][ T1031] , tgid
+[   46.282184][ T1031] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   46.312654][  T754] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   48.413422][ T1036] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   48.425634][ T1036] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   49.288105][ T1046] [AUTH_CTRL] no auth data for this pid = 250782392
+[   49.288105][ T1046] , tgid
+[   49.288154][ T1046] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   49.908295][ T1060] [AUTH_CTRL] no auth data for this pid = 250782408
+[   49.908295][ T1060] , tgid
+[   49.908355][ T1060] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   49.923853][ T1062] [AUTH_CTRL] no auth data for this pid = 250782408
+[   49.923853][ T1062] , tgid
+[   49.923895][ T1062] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   49.933490][ T1063] [AUTH_CTRL] no auth data for this pid = 250782408
+[   49.933490][ T1063] , tgid
+[   49.933526][ T1063] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   50.051244][ T1062] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   50.074237][ T1062] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   50.110441][ T1062] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   50.115825][ T1062] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   50.119174][ T1062] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   50.122188][ T1062] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   50.155368][ T1072] [AUTH_CTRL] no auth data for this pid = 250782408
+[   50.155368][ T1072] , tgid
+[   50.155401][ T1072] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   50.692673][  T805] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   51.380428][ T1087] [AUTH_CTRL] no auth data for this pid = 250782400
+[   51.380428][ T1087] , tgid
+[   51.380496][ T1087] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   51.480385][ T1062] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   52.579813][ T1106] [AUTH_CTRL] no auth data for this pid = 250782392
+[   52.579813][ T1106] , tgid
+[   52.579849][ T1106] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   52.600051][ T1108] [AUTH_CTRL] no auth data for this pid = 250782392
+[   52.600051][ T1108] , tgid
+[   52.600087][ T1108] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   52.618013][ T1107] [AUTH_CTRL] no auth data for this pid = 250782392
+[   52.618013][ T1107] , tgid
+[   52.618049][ T1107] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   52.660790][  T525] [pid=525][Init][ERROR][init_common_cmds.c:531]DoWrite: write to file /config/usb_gadget/g1/UDC failed: 16
+[   52.672872][  T525] [pid=525][Init][ERROR][init_common_cmds.c:589]Failed unlink /config/usb_gadget/g1/configs/b.1/f1 err=2.
+[   52.684057][  T525] [pid=525][Init][ERROR][init_common_cmds.c:589]Failed unlink /config/usb_gadget/g1/configs/b.1/f2 err=2.
+[   52.690972][  T525] [pid=525][Init][ERROR][init_common_cmds.c:589]Failed unlink /config/usb_gadget/g1/configs/b.1/f3 err=2.
+[   52.691598][  T525] [pid=525][Init][ERROR][init_common_cmds.c:589]Failed unlink /config/usb_gadget/g1/configs/b.1/f4 err=2.
+[   52.717255][  T525] [pid=525][Init][ERROR][init_common_cmds.c:589]Failed unlink /config/usb_gadget/g1/configs/b.1/f5 err=2.
+[   52.728228][  T525] [pid=525][Init][ERROR][init_common_cmds.c:589]Failed unlink /config/usb_gadget/g1/configs/b.1/f6 err=2.
+[   52.739264][  T525] [pid=525][Init][ERROR][init_common_cmds.c:589]Failed unlink /config/usb_gadget/g1/configs/b.1/f7 err=2.
+[   52.745995][  T525] [pid=525][Init][ERROR][init_common_cmds.c:589]Failed unlink /config/usb_gadget/g1/configs/b.1/f8 err=2.
+[   52.762698][  T525] [pid=525][Init][ERROR][init_common_cmds.c:589]Failed unlink /config/usb_gadget/g1/configs/b.1/f9 err=2.
+[   52.784610][  T525] [pid=525][Init][ERROR][init_common_cmds.c:589]Failed unlink /config/usb_gadget/g1/configs/b.1/f10 err=2.
+[   52.803204][  T525] [pid=525][Init][ERROR][init_common_cmds.c:589]Failed unlink /config/usb_gadget/g1/configs/b.1/f11 err=2.
+[   52.880409][ T1111] [AUTH_CTRL] no auth data for this pid = 250782400
+[   52.880409][ T1111] , tgid
+[   52.880452][ T1111] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   52.921232][  T525] [pid=525][Init][ERROR][init_common_cmds.c:531]DoWrite: write to file /config/usb_gadget/g1/UDC failed: 16
+[   52.935636][ T1113] [AUTH_CTRL] no auth data for this pid = 250782400
+[   52.935636][ T1113] , tgid
+[   52.935636][ T1113] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   52.943587][ T1114] [AUTH_CTRL] no auth data for this pid = 250782400
+[   52.943587][ T1114] , tgid
+[   52.943587][ T1114] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   52.954266][ T1115] [AUTH_CTRL] no auth data for this pid = 250782400
+[   52.954266][ T1115] , tgid
+[   52.954298][ T1115] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   53.376993][ T1129] [AUTH_CTRL] no auth data for this pid = 250782384
+[   53.376993][ T1129] , tgid
+[   53.377042][ T1129] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   53.491745][ T1133] [AUTH_CTRL] no auth data for this pid = 250782384
+[   53.491745][ T1133] , tgid
+[   53.491789][ T1133] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   53.502403][ T1134] [AUTH_CTRL] no auth data for this pid = 250783256
+[   53.502403][ T1134] , tgid
+[   53.502440][ T1134] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   54.045922][ T1142] [AUTH_CTRL] no auth data for this pid = 250782400
+[   54.045922][ T1142] , tgid
+[   54.045965][ T1142] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   54.182500][ T1151] [AUTH_CTRL] no auth data for this pid = 250782368
+[   54.182500][ T1151] , tgid
+[   54.182673][ T1151] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   54.323866][  T805] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   54.346049][ T1152] [AUTH_CTRL] no auth data for this pid = 250782384
+[   54.346049][ T1152] , tgid
+[   54.346089][ T1152] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   54.393250][ T1153] [AUTH_CTRL] no auth data for this pid = 250782368
+[   54.393250][ T1153] , tgid
+[   54.393287][ T1153] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   54.431765][ T1155] [AUTH_CTRL] no auth data for this pid = 250782400
+[   54.431765][ T1155] , tgid
+[   54.431795][ T1155] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   54.464949][ T1159] [AUTH_CTRL] no auth data for this pid = 250782400
+[   54.464949][ T1159] , tgid
+[   54.464982][ T1159] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   54.477325][ T1160] [AUTH_CTRL] no auth data for this pid = 250782400
+[   54.477325][ T1160] , tgid
+[   54.477355][ T1160] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   54.869468][ T1169] [AUTH_CTRL] no auth data for this pid = 250782392
+[   54.869468][ T1169] , tgid
+[   54.869499][ T1169] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   54.931811][ T1175] [AUTH_CTRL] no auth data for this pid = 250782392
+[   54.931811][ T1175] , tgid
+[   54.931845][ T1175] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   55.025794][ T1177] [AUTH_CTRL] no auth data for this pid = 250782392
+[   55.025794][ T1177] , tgid
+[   55.025832][ T1177] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   55.724729][    T1] [pid=1][PARAM][ERROR][param_manager.c:618]Read-only param was already set ohos.boot.time.renderservice.ready
+[   55.724729][    T1] [pid=1][PARAM][ERROR][param_manager.c:527]Invalid param value param: ohos.boot.time.renderservice.ready=55741205
+[   55.724729][    T1] [pid=1][PARAM][ERROR][param_service.c:153]failed set param 107 name ohos.boot.time.renderservice.ready 55741205
+[   55.777924][ T1186] [AUTH_CTRL] no auth data for this pid = 250782384
+[   55.777924][ T1186] , tgid
+[   55.777961][ T1186] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   56.063898][ T1178] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   56.351145][ T1197] [AUTH_CTRL] no auth data for this pid = 250782392
+[   56.351145][ T1197] , tgid
+[   56.351180][ T1197] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   56.355165][ T1198] [AUTH_CTRL] no auth data for this pid = 250782392
+[   56.355165][ T1198] , tgid
+[   56.356492][ T1198] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   56.358631][ T1199] [AUTH_CTRL] no auth data for this pid = 250782392
+[   56.358631][ T1199] , tgid
+[   56.361700][ T1199] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   56.603487][ T1044] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   57.549289][ T1178] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   57.638655][ T1178] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   57.903250][ T1178] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   57.986069][ T1178] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   58.074746][ T1227] [AUTH_CTRL] no auth data for this pid = 250782400
+[   58.074746][ T1227] , tgid
+[   58.074785][ T1227] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   58.384312][ T1044] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   58.599259][ T1044] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   58.639809][ T1252] [AUTH_CTRL] no auth data for this pid = 250782328
+[   58.639809][ T1252] , tgid
+[   58.639841][ T1252] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   58.657248][ T1254] [AUTH_CTRL] no auth data for this pid = 250782384
+[   58.657248][ T1254] , tgid
+[   58.657283][ T1254] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   58.792433][ T1096] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   58.831903][ T1260] [AUTH_CTRL] no auth data for this pid = 250782400
+[   58.831903][ T1260] , tgid
+[   58.831933][ T1260] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   58.867913][ T1096] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   58.879732][  T885] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   58.887987][ T1096] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   58.927961][  T884] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   58.945197][ T1263] [AUTH_CTRL] no auth data for this pid = 250782400
+[   58.945197][ T1263] , tgid
+[   58.945227][ T1263] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   58.968652][  T884] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   58.978245][ T1044] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   59.112329][ T1044] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   59.262798][  T805] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   59.292713][  T337] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   59.358451][  T337] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   59.500696][ T1052] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   59.554843][  T337] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   59.703396][  T337] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   59.738650][  T337] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   59.775907][  T337] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   59.862814][ T1294] [AUTH_CTRL] no auth data for this pid = 250782400
+[   59.862814][ T1294] , tgid
+[   59.862865][ T1294] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   60.068836][ T1295] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   60.082323][ T1295] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   60.086600][ T1295] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   60.086633][ T1295] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   60.173932][ T1300] [AUTH_CTRL] no auth data for this pid = 250782408
+[   60.173932][ T1300] , tgid
+[   60.173966][ T1300] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   60.252542][  T885] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   60.267367][  T885] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   60.382292][ T1302] [AUTH_CTRL] no auth data for this pid = 250782400
+[   60.382292][ T1302] , tgid
+[   60.382337][ T1302] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   60.462682][ T1263] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   60.606014][ T1057] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   60.615168][  T883] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   60.621586][  T883] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   60.649810][  T883] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   60.658848][  T883] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   60.955177][  T885] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   60.957879][  T885] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   60.976856][  T885] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   60.979987][  T885] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   60.984074][  T885] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   61.249834][ T1273] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   61.282378][  T884] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   61.287618][  T885] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   61.328471][  T884] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   61.356485][  T885] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   61.359780][  T884] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   61.695449][ T1315] [AUTH_CTRL] no auth data for this pid = 250782400
+[   61.695449][ T1315] , tgid
+[   61.695512][ T1315] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   61.996181][ T1251] [AUTH_CTRL] no auth data for this pid = 250782408
+[   61.996181][ T1251] , tgid
+[   61.996253][ T1251] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   62.392418][  T926] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   62.401964][ T1309] fs-verity: [E/xpm_kernel]xpm_report_security_info: 1011009112: { "event_type": "anon executed", "code_type": "ANON", "pid": 1309, "comm": "CompThread_0", "filename": "", "vm_prot": 5,"vm_pgoff": 34219509900, "vm_size": 147456, "p_id_type": 0, "p_ownerid": "0", "f_id_type": 1, "f_ownerid": "0", "timestamp": "1796538946" }
+[   62.429736][  T926] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   62.466752][ T1321] fs-verity: [E/xpm_kernel]xpm_report_security_info: 1011009112: { "event_type": "anon executed", "code_type": "ANON", "pid": 1321, "comm": "CompThread_0", "filename": "", "vm_prot": 5,"vm_pgoff": 34219489940, "vm_size": 180224, "p_id_type": 0, "p_ownerid": "0", "f_id_type": 1, "f_ownerid": "0", "timestamp": "1796538946" }
+[   62.485430][ T1052] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   62.496812][  T926] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   62.639908][ T1323] fs-verity: [E/xpm_kernel]xpm_report_security_info: 1011009112: { "event_type": "anon executed", "code_type": "ANON", "pid": 1323, "comm": "CompThread_0", "filename": "", "vm_prot": 5,"vm_pgoff": 34219489911, "vm_size": 36864, "p_id_type": 0, "p_ownerid": "0", "f_id_type": 1, "f_ownerid": "0", "timestamp": "1796538946" }
+[   63.365269][ T1052] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   64.030940][ T1325] [AUTH_CTRL] no auth data for this pid = 250782328
+[   64.030940][ T1325] , tgid
+[   64.030986][ T1325] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   64.168725][ T1257] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   64.187472][  T768] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   64.192170][  T805] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   64.277313][ T1257] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   64.282531][  T768] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   64.367387][ T1335] [AUTH_CTRL] no auth data for this pid = 250782392
+[   64.367387][ T1335] , tgid
+[   64.367427][ T1335] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   64.399370][ T1334] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   64.431659][ T1044] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   64.461842][  T805] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   64.572222][ T1130] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   64.609619][ T1342] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   64.921147][ T1346] [AUTH_CTRL] no auth data for this pid = 250782440
+[   64.921147][ T1346] , tgid
+[   64.921222][ T1346] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   65.393541][ T1354] [AUTH_CTRL] no auth data for this pid = 250782408
+[   65.393541][ T1354] , tgid
+[   65.393732][ T1354] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   65.523736][ T1290] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   65.546165][ T1290] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   65.577048][ T1356] [AUTH_CTRL] no auth data for this pid = 250782408
+[   65.577048][ T1356] , tgid
+[   65.577085][ T1356] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   65.683936][ T1360] [AUTH_CTRL] no auth data for this pid = 250782384
+[   65.683936][ T1360] , tgid
+[   65.683985][ T1360] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   65.718257][ T1361] [AUTH_CTRL] no auth data for this pid = 250782408
+[   65.718257][ T1361] , tgid
+[   65.718299][ T1361] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   65.781971][  T866] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   65.847611][  T481] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   66.037708][ T1044] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   66.060506][  T947] [AUTH_CTRL] no auth data for this pid = 250783176
+[   66.060506][  T947] , tgid
+[   66.060702][  T947] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   66.086199][ T1374] [AUTH_CTRL] no auth data for this pid = 250783176
+[   66.086199][ T1374] , tgid
+[   66.086234][ T1374] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   66.089165][  T805] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   66.446042][ T1130] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   66.473509][  T767] [AUTH_CTRL] no auth data for this pid = 250782392
+[   66.473509][  T767] , tgid
+[   66.473710][  T767] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   66.538535][  T767] [AUTH_CTRL] no auth data for this pid = 250782392
+[   66.538535][  T767] , tgid
+[   66.538576][  T767] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   66.558816][  T767] [AUTH_CTRL] no auth data for this pid = 250782392
+[   66.558816][  T767] , tgid
+[   66.558849][  T767] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   66.608224][  T767] [AUTH_CTRL] no auth data for this pid = 250782392
+[   66.608224][  T767] , tgid
+[   66.608257][  T767] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   66.874588][ T1251] [AUTH_CTRL] no auth data for this pid = 250782408
+[   66.874588][ T1251] , tgid
+[   66.874588][ T1251] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   66.897528][  T767] [AUTH_CTRL] no auth data for this pid = 250782392
+[   66.897528][  T767] , tgid
+[   66.897671][  T767] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   66.939537][  T519] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   66.991184][  T872] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   67.038764][ T1328] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   67.176790][ T1328] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   67.338412][  T841] [AUTH_CTRL] no auth data for this pid = 250782408
+[   67.338412][  T841] , tgid
+[   67.338457][  T841] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   67.348481][ T1081] [AUTH_CTRL] no auth data for this pid = 250782408
+[   67.348481][ T1081] , tgid
+[   67.348514][ T1081] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   67.362760][ T1081] [AUTH_CTRL] no auth data for this pid = 250782408
+[   67.362760][ T1081] , tgid
+[   67.362796][ T1081] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   67.378745][ T1081] [AUTH_CTRL] no auth data for this pid = 250782408
+[   67.378745][ T1081] , tgid
+[   67.378745][ T1081] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   67.387961][  T767] [AUTH_CTRL] no auth data for this pid = 250782392
+[   67.387961][  T767] , tgid
+[   67.387996][  T767] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   67.415989][ T1081] [AUTH_CTRL] no auth data for this pid = 250782408
+[   67.415989][ T1081] , tgid
+[   67.416038][ T1081] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   67.439382][ T1257] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   67.449622][ T1257] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   67.548447][  T767] [AUTH_CTRL] no auth data for this pid = 250782392
+[   67.548447][  T767] , tgid
+[   67.548504][  T767] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   67.666610][ T1263] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   67.746221][  T767] [AUTH_CTRL] no auth data for this pid = 250782392
+[   67.746221][  T767] , tgid
+[   67.746257][  T767] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   67.787526][  T767] [AUTH_CTRL] no auth data for this pid = 250782392
+[   67.787526][  T767] , tgid
+[   67.787635][  T767] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   67.792799][  T767] [AUTH_CTRL] no auth data for this pid = 250782392
+[   67.792799][  T767] , tgid
+[   67.792832][  T767] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   67.810644][  T767] [AUTH_CTRL] no auth data for this pid = 250782392
+[   67.810644][  T767] , tgid
+[   67.810676][  T767] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   67.818062][  T767] [AUTH_CTRL] no auth data for this pid = 250782392
+[   67.818062][  T767] , tgid
+[   67.818093][  T767] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   68.218219][ T1437] [AUTH_CTRL] no auth data for this pid = 250782336
+[   68.218219][ T1437] , tgid
+[   68.218312][ T1437] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   68.284137][  T575] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   68.296613][  T575] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   68.753405][ T1263] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   68.756841][ T1263] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   68.765500][ T1263] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   69.264529][ T1257] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   69.335930][ T1257] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   69.645111][  T805] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   69.762585][ T1442] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   69.762585][ T1442] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   70.547785][ T1257] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   70.568940][ T1257] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   70.925268][ T1458] [AUTH_CTRL] no auth data for this pid = 250783256
+[   70.925268][ T1458] , tgid
+[   70.925318][ T1458] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   70.927034][ T1002] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   71.006892][ T1002] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   71.027775][ T1328] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   71.218020][ T1328] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   71.238606][ T1002] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   71.777129][ T1440] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   71.983427][  T496] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   72.058777][ T1464] [AUTH_CTRL] no auth data for this pid = 250782352
+[   72.058777][ T1464] , tgid
+[   72.058830][ T1464] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   73.578493][  T805] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   73.677425][ T1257] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   73.829834][ T1257] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   74.821636][ T1440] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   75.222018][ T1476] [AUTH_CTRL] no auth data for this pid = 250782440
+[   75.222018][ T1476] , tgid
+[   75.222056][ T1476] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   75.232444][ T1328] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   75.292290][ T1328] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   75.624356][ T1302] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   75.949003][ T1481] [AUTH_CTRL] no auth data for this pid = 250782400
+[   75.949003][ T1481] , tgid
+[   75.949083][ T1481] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   76.018036][  T606] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   76.033977][  T606] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   76.974353][ T1257] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   76.993648][ T1257] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   77.631508][  T805] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   77.899720][ T1440] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   78.202805][  T255] fs-verity: [E/xpm_kernel]xpm_report_security_info: 1011009110: { "event_type": "dm-verity disable", "timestamp": 1796538962 }
+[   78.218192][  T255] fs-verity: [E/xpm_kernel]xpm_report_security_info: 1011009112: { "event_type": "data mmap code", "code_type": "ELF", "pid": 255, "comm": "appspawn", "filename": "/system/lib64/module/arkcompiler/stub.an", "vm_prot": 5,"vm_pgoff": 0, "vm_size": 21299200, "p_id_type": 0, "p_ownerid": "0", "f_id_type": 1, "f_ownerid": "0", "timestamp": "1796538962" }
+[   78.361454][ T1496] [AUTH_CTRL] no auth data for this pid = 250782392
+[   78.361454][ T1496] , tgid
+[   78.361512][ T1496] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   78.380179][  T341] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   78.422148][ T1502] [AUTH_CTRL] no auth data for this pid = 250783176
+[   78.422148][ T1502] , tgid
+[   78.422180][ T1502] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   78.476516][ T1328] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   78.493106][ T1328] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   78.698836][ T1260] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   80.031681][ T1518] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   80.060189][ T1328] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   80.113866][  T805] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   80.195214][ T1328] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   80.206070][  T805] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   80.209451][ T1272] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   80.217793][ T1227] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   80.218012][ T1272] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   80.233067][ T1044] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   80.290723][ T1044] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   80.352179][ T1521] [AUTH_CTRL] no auth data for this pid = 250782400
+[   80.352179][ T1521] , tgid
+[   80.352212][ T1521] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   80.379793][  T294] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   80.514456][  T294] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   80.680787][ T1052] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   81.225114][ T1440] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   81.388536][ T1527] [AUTH_CTRL] no auth data for this pid = 250782376
+[   81.388536][ T1527] , tgid
+[   81.388700][ T1527] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   81.676386][ T1528] [AUTH_CTRL] no auth data for this pid = 250782400
+[   81.676386][ T1528] , tgid
+[   81.676435][ T1528] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   82.532592][ T1052] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   83.623857][ T1555] [AUTH_CTRL] no auth data for this pid = 250782488
+[   83.623857][ T1555] , tgid
+[   83.623889][ T1555] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   83.659389][ T1556] [AUTH_CTRL] no auth data for this pid = 250782400
+[   83.659389][ T1556] , tgid
+[   83.659424][ T1556] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   83.664962][ T1227] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   83.765968][ T1227] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   84.370345][ T1440] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   84.677984][ T1052] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   84.692404][ T1052] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   84.761266][ T1263] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   84.985345][ T1568] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   85.413812][ T1052] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   85.530781][ T1052] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   85.559016][ T1052] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   85.589402][ T1052] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   85.654356][ T1052] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   85.780157][  T519] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   85.782491][  T341] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   85.822158][ T1047] [AUTH_CTRL] no auth data for this pid = 250782400
+[   85.822158][ T1047] , tgid
+[   85.822192][ T1047] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   85.836591][ T1047] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   85.844029][ T1543] [AUTH_CTRL] no auth data for this pid = 250782400
+[   85.844029][ T1543] , tgid
+[   85.844057][ T1543] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   85.846164][ T1326] [AUTH_CTRL] no auth data for this pid = 250782400
+[   85.846164][ T1326] , tgid
+[   85.846207][ T1326] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   85.850136][ T1049] [AUTH_CTRL] no auth data for this pid = 250782400
+[   85.850136][ T1049] , tgid
+[   85.850276][ T1049] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   85.890838][ T1578] [AUTH_CTRL] no auth data for this pid = 250782496
+[   85.890838][ T1578] , tgid
+[   85.890868][ T1578] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   85.909104][ T1542] [AUTH_CTRL] no auth data for this pid = 250782400
+[   85.909104][ T1542] , tgid
+[   85.909142][ T1542] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   85.913597][ T1579] [AUTH_CTRL] no auth data for this pid = 250782400
+[   85.913597][ T1579] , tgid
+[   85.913597][ T1579] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   85.920715][ T1541] [AUTH_CTRL] no auth data for this pid = 250782400
+[   85.920715][ T1541] , tgid
+[   85.920743][ T1541] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   85.920763][ T1581] [AUTH_CTRL] no auth data for this pid = 250782400
+[   85.920763][ T1581] , tgid
+[   85.924411][ T1581] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   85.925207][  T763] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   85.933609][ T1584] [AUTH_CTRL] no auth data for this pid = 250782400
+[   85.933609][ T1584] , tgid
+[   85.933609][ T1584] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   85.942986][ T1542] [AUTH_CTRL] no auth data for this pid = 250782400
+[   85.942986][ T1542] , tgid
+[   85.942986][ T1542] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   85.961235][ T1587] [AUTH_CTRL] no auth data for this pid = 250782400
+[   85.961235][ T1587] , tgid
+[   85.961235][ T1587] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   85.968191][ T1588] [AUTH_CTRL] no auth data for this pid = 250782400
+[   85.968191][ T1588] , tgid
+[   85.968191][ T1588] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.032398][ T1047] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.032398][ T1047] , tgid
+[   86.032455][ T1047] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.058785][ T1047] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   86.069504][ T1588] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.069504][ T1588] , tgid
+[   86.069666][ T1588] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.084244][ T1326] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.084244][ T1326] , tgid
+[   86.084274][ T1326] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.091885][ T1543] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.091885][ T1543] , tgid
+[   86.091914][ T1543] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.125682][ T1326] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.125682][ T1326] , tgid
+[   86.125714][ T1326] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.136185][ T1588] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.136185][ T1588] , tgid
+[   86.136239][ T1588] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.142434][ T1326] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.142434][ T1326] , tgid
+[   86.142897][ T1326] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.144098][ T1542] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.144098][ T1542] , tgid
+[   86.143616][ T1579] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.143616][ T1579] , tgid
+[   86.143616][ T1579] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.146660][  T826] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.146660][  T826] , tgid
+[   86.146679][  T826] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.147937][ T1543] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.147937][ T1543] , tgid
+[   86.147956][ T1543] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.149016][ T1584] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.149016][ T1584] , tgid
+[   86.149120][ T1542] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.156351][ T1587] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.156351][ T1587] , tgid
+[   86.156836][ T1584] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.160092][ T1047] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.160092][ T1047] , tgid
+[   86.160114][ T1047] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.164370][ T1049] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.164370][ T1049] , tgid
+[   86.166341][ T1579] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.166341][ T1579] , tgid
+[   86.166365][ T1579] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.167226][ T1587] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.180538][ T1581] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.180538][ T1581] , tgid
+[   86.181842][ T1049] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.183100][ T1543] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.183100][ T1543] , tgid
+[   86.183344][ T1589] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.183344][ T1589] , tgid
+[   86.183364][ T1589] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.185784][ T1581] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.187378][ T1543] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.190852][ T1589] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.190852][ T1589] , tgid
+[   86.192202][ T1587] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.192202][ T1587] , tgid
+[   86.192224][ T1587] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.198416][ T1541] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.198416][ T1541] , tgid
+[   86.198531][ T1589] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.203985][ T1587] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.203985][ T1587] , tgid
+[   86.205443][ T1541] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.205666][ T1587] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.209458][ T1326] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.209458][ T1326] , tgid
+[   86.214093][ T1589] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.214093][ T1589] , tgid
+[   86.215294][ T1326] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.215399][ T1589] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.216111][ T1543] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.216111][ T1543] , tgid
+[   86.217669][ T1587] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.217669][ T1587] , tgid
+[   86.219045][ T1541] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.219045][ T1541] , tgid
+[   86.219069][ T1541] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.219157][ T1591] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.219157][ T1591] , tgid
+[   86.219179][ T1591] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.219888][ T1543] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.220012][ T1587] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.277373][  T519] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   86.291310][  T519] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   86.302936][ T1541] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.302936][ T1541] , tgid
+[   86.302979][ T1541] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.312088][  T341] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   86.315025][ T1579] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.315025][ T1579] , tgid
+[   86.315052][ T1579] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.315051][ T1590] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.315051][ T1590] , tgid
+[   86.319042][ T1590] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.319760][ T1543] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.319760][ T1543] , tgid
+[   86.323712][ T1543] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.328011][ T1541] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.328011][ T1541] , tgid
+[   86.328038][ T1541] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.334355][ T1543] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.334355][ T1543] , tgid
+[   86.334382][ T1543] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.338032][ T1591] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.338032][ T1591] , tgid
+[   86.338619][ T1591] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.361269][ T1589] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.361269][ T1589] , tgid
+[   86.361269][ T1589] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.361269][ T1049] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.361269][ T1049] , tgid
+[   86.361269][ T1542] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.361269][ T1542] , tgid
+[   86.361269][ T1542] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.361269][ T1047] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.361269][ T1047] , tgid
+[   86.366540][ T1049] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.366803][ T1047] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.368998][ T1591] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.368998][ T1591] , tgid
+[   86.369919][ T1587] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.369919][ T1587] , tgid
+[   86.369940][ T1587] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.376051][ T1581] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.376051][ T1581] , tgid
+[   86.377836][ T1591] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.392614][ T1581] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.401236][  T826] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.401236][  T826] , tgid
+[   86.401264][  T826] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.417130][ T1590] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.417130][ T1590] , tgid
+[   86.417159][ T1590] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.433397][ T1591] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.433397][ T1591] , tgid
+[   86.433426][ T1591] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.448855][ T1542] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.448855][ T1542] , tgid
+[   86.448884][ T1542] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.453931][ T1589] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.453931][ T1589] , tgid
+[   86.453959][ T1589] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.471763][ T1589] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.471763][ T1589] , tgid
+[   86.471792][ T1589] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.507508][ T1589] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.507508][ T1589] , tgid
+[   86.507537][ T1589] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.514227][ T1590] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.514227][ T1590] , tgid
+[   86.514255][ T1590] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.519216][ T1587] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.519216][ T1587] , tgid
+[   86.519262][ T1587] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.560826][ T1047] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.560826][ T1047] , tgid
+[   86.560856][ T1047] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.583215][ T1591] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.583215][ T1591] , tgid
+[   86.583244][ T1591] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.609033][  T826] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.609033][  T826] , tgid
+[   86.609033][  T826] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.687035][ T1590] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.687035][ T1590] , tgid
+[   86.687035][ T1590] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.696214][ T1589] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.696214][ T1589] , tgid
+[   86.696242][ T1589] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.752519][ T1587] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.752519][ T1587] , tgid
+[   86.752666][ T1587] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.770151][  T826] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.770151][  T826] , tgid
+[   86.770180][  T826] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   86.864724][ T1568] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   86.952716][ T1047] [AUTH_CTRL] no auth data for this pid = 250782400
+[   86.952716][ T1047] , tgid
+[   86.952748][ T1047] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   87.224508][ T1568] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   87.230067][ T1257] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   87.453686][ T1591] [AUTH_CTRL] no auth data for this pid = 250782400
+[   87.453686][ T1591] , tgid
+[   87.454045][ T1591] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   87.811477][ T1587] [AUTH_CTRL] no auth data for this pid = 250782400
+[   87.811477][ T1587] , tgid
+[   87.811540][ T1587] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   88.865241][ T1600] [AUTH_CTRL] no auth data for this pid = 250782488
+[   88.865241][ T1600] , tgid
+[   88.865303][ T1600] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   90.912688][ T1272] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   91.074383][ T1603] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   91.124618][ T1257] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[   91.138726][ T1587] [AUTH_CTRL] no auth data for this pid = 250782400
+[   91.138726][ T1587] , tgid
+[   91.138764][ T1587] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[   91.174259][ T1272] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[  101.789948][ T1568] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[  101.936902][ T1611] [AUTH_CTRL] no auth data for this pid = 250782400
+[  101.936902][ T1611] , tgid
+[  101.936949][ T1611] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[  105.944929][ T1529] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[  106.758256][ T1529] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[  126.326274][    C1] rcu: INFO: rcu_preempt detected stalls on CPUs/tasks:
+[  126.326274][    C1] rcu: 	(detected by 1, t=22170 jiffies, g=66653, q=160 ncpus=4)
+[  126.326274][    C1] rcu: All QSes seen, last rcu_preempt kthread activity 22214 (4294794049-4294771835), jiffies_till_next_fqs=3, root ->qsmask 0x0
+[  126.763270][    C1] rcu: rcu_preempt kthread starved for 22239 jiffies! g66653 f0x2 RCU_GP_WAIT_FQS(5) ->state=0x0 ->cpu=2
+[  126.763270][    C1] rcu: 	Unless rcu_preempt kthread gets sufficient CPU time, OOM is now expected behavior.
+[  126.763270][    C1] rcu: RCU grace-period kthread stack dump:
+[  126.763270][    C1] rcu: Stack dump where RCU GP kthread last ran:
+[  127.387281][  T484] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[  133.118204][ T1614] [AUTH_CTRL] no auth data for this pid = 250782392
+[  133.118204][ T1614] , tgid
+[  133.118204][ T1614] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[  138.582174][ T1587] [AUTH_CTRL] no auth data for this pid = 250782400
+[  138.582174][ T1587] , tgid
+[  138.582206][ T1587] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[  138.631870][  T606] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[  138.813053][  T606] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[  138.835226][  T484] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[  138.844745][  T484] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[  138.863818][  T484] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[  138.871356][  T484] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[  138.887341][  T484] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[  138.916978][ T1626] [AUTH_CTRL] no auth data for this pid = 250783176
+[  138.916978][ T1626] , tgid
+[  138.917011][ T1626] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[  138.937863][ T1568] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[  162.240657][    C0] rcu: INFO: rcu_preempt detected stalls on CPUs/tasks:
+[  162.240657][    C0] rcu: 	(detected by 0, t=22044 jiffies, g=67509, q=75 ncpus=4)
+[  162.240657][    C0] rcu: All QSes seen, last rcu_preempt kthread activity 22044 (4294836241-4294814197), jiffies_till_next_fqs=3, root ->qsmask 0x0
+[  162.240657][    C0] rcu: rcu_preempt kthread starved for 22044 jiffies! g67509 f0x2 RCU_GP_WAIT_FQS(5) ->state=0x0 ->cpu=2
+[  162.240657][    C0] rcu: 	Unless rcu_preempt kthread gets sufficient CPU time, OOM is now expected behavior.
+[  162.240657][    C0] rcu: RCU grace-period kthread stack dump:
+[  162.240657][    C0] rcu: Stack dump where RCU GP kthread last ran:
+[  166.102644][ T1587] [AUTH_CTRL] no auth data for this pid = 250782400
+[  166.102644][ T1587] , tgid
+[  166.102644][ T1587] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[  169.389420][ T1263] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[  169.468510][ T1587] [AUTH_CTRL] no auth data for this pid = 250782400
+[  169.468510][ T1587] , tgid
+[  169.468674][ T1587] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[  169.730027][ T1587] [AUTH_CTRL] no auth data for this pid = 250782400
+[  169.730027][ T1587] , tgid
+[  169.730117][ T1587] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[  169.905443][ T1587] [AUTH_CTRL] no auth data for this pid = 250782400
+[  169.905443][ T1587] , tgid
+[  169.905515][ T1587] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[  170.040270][ T1591] [AUTH_CTRL] no auth data for this pid = 250782400
+[  170.040270][ T1591] , tgid
+[  170.040317][ T1591] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[  170.636474][ T1587] [AUTH_CTRL] no auth data for this pid = 250782400
+[  170.636474][ T1587] , tgid
+[  170.636616][ T1587] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[  170.792141][ T1587] [AUTH_CTRL] no auth data for this pid = 250782400
+[  170.792141][ T1587] , tgid
+[  170.792216][ T1587] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[  172.765724][ T1587] [AUTH_CTRL] no auth data for this pid = 250782400
+[  172.765724][ T1587] , tgid
+[  172.765724][ T1587] [QOS_CTRL] do_qos_ctrl_ioctl: pid not authorized
+[  195.248894][    C1] rcu: INFO: rcu_preempt detected stalls on CPUs/tasks:
+[  201.058903][    C1] rcu: 	0-...!: (1 GPs behind) idle=0a9c/1/0x4000000000000000 softirq=44922/44923 fqs=0
+[  201.083676][ T1624] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[  201.083676][ T1624] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[  201.058903][    C1] rcu: 	1-...!: (1 GPs behind) idle=6b7c/1/0x4000000000000000 softirq=40268/40269 fqs=0
+[  201.058903][    C1] rcu: 	2-...!: (1 GPs behind) idle=9fec/1/0x4000000000000000 softirq=48021/48022 fqs=0
+[  201.058903][    C1] rcu: 	(detected by 1, t=27039 jiffies, g=68913, q=227 ncpus=4)
+[  206.653585][  T606] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523
+[  206.697788][  T606] access_token_id: access_tokenid_ioctl: access tokenid cmd error, cmd:21523

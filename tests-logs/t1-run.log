@@ -1,0 +1,25 @@
+[ohos-iso] OpenHarmony x86_64 installer
+[ohos-iso] Install medium found on /dev/sr0
+[ohos-iso] Partitioning /dev/vda (system 2304M, vendor 334M)
+[ohos-iso] Writing system image (this takes a while)
+[ohos-iso] Writing vendor / sys_prod / chip_prod / updater
+[ohos-iso] Formatting userdata (f2fs)
+[ohos-iso] Installing boot files on ESP
+[ohos-iso] disk GUID (raw) 39c96b34f0e22c40abb5778b4be2ea5e
+[ohos-iso] grub-install (BIOS / i386-pc)
+[ohos-iso] grub-install (UEFI / x86_64-efi, removable path EFI/BOOT/BOOTX64.EFI)
+[ohos-iso] Installation finished on /dev/vda. Remove the install medium.
+bash: line 1: 565802 Killed                  <repo>/scripts/run-vm.sh t1-bios-virtio bios virtio disk std > <repo>/tests/t1-bios-virtio/qemu-disk.out 2>&1
+cp: cannot create regular file '<repo>/tests/t1-bios-virtio/serial-disk-bios-virtio-std.log': Permission denied
+== bios-virtio-std after 480s
+[ohos-iso] system: /dev/vda4 -> loop0
+[ohos-iso] system: /dev/vda4 -> loop0
+[ohos-iso] vendor: /dev/vda5 -> loop1
+[ohos-iso] vendor: /dev/vda5 -> loop1
+[ohos-iso] sys_prod: /dev/vda6 -> loop2
+[ohos-iso] sys_prod: /dev/vda6 -> loop2
+[ohos-iso] chip_prod: /dev/vda7 -> loop3
+[ohos-iso] chip_prod: /dev/vda7 -> loop3
+[ohos-iso] userdata: /dev/vda8 -> loop4
+[ohos-iso] userdata: /dev/vda8 -> loop4
+[ohos-iso] handoff to OpenHarmony init: /dev = console 

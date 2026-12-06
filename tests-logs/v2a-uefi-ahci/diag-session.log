@@ -1,0 +1,2 @@
+== diag-uefi-ahci-virtio stopped after 720s
+{'return': 'VM status: running\r\n'}

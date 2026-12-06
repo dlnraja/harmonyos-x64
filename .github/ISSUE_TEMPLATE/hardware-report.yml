@@ -1,0 +1,52 @@
+name: Hardware compatibility report / Rapport de compatibilité matérielle
+description: Dites-nous ce qui marche (ou pas) sur votre matériel ou votre VM
+labels: ["hardware"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci ! Testez uniquement en VM ou sur un disque dédié jetable (l'installateur efface le disque). Pas de numéro de série ni de donnée personnelle.
+  - type: input
+    id: machine
+    attributes:
+      label: Machine (marque/modèle) ou hyperviseur + version
+    validations: {required: true}
+  - type: input
+    id: cpu
+    attributes:
+      label: CPU (modèle)
+  - type: dropdown
+    id: firmware
+    attributes:
+      label: Firmware
+      options: [UEFI (Secure Boot désactivé), UEFI (Secure Boot activé), BIOS legacy/CSM]
+    validations: {required: true}
+  - type: input
+    id: storage
+    attributes:
+      label: Stockage (SATA AHCI / NVMe / eMMC / USB) et mode SATA du BIOS
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU (modèle, i915/amdgpu/autre)
+  - type: input
+    id: iso
+    attributes:
+      label: Version de l'ISO testée
+    validations: {required: true}
+  - type: checkboxes
+    id: results
+    attributes:
+      label: Résultats
+      options:
+        - label: GRUB s'affiche
+        - label: Noyau démarre
+        - label: Installation terminée
+        - label: Système installé démarre
+        - label: Bureau graphique affiché
+        - label: Clavier / souris / tactile fonctionnent
+        - label: Réseau (Ethernet/Wi-Fi) fonctionne
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes, captures, journaux
