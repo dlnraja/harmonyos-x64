@@ -3,8 +3,9 @@
 Les ISO ne sont pas dans git. Le miroir **primaire** est la release GitHub
 [`v2-preview`](https://github.com/dlnraja/harmonyos-x64/releases/tag/v2-preview).
 **Internet Archive est disponible** : https://archive.org/details/harmonyos-x64-v2-preview
-(`scripts/upload-ia.sh`). SourceForge est préparé (`scripts/upload-sf.sh`) mais pas encore
-alimenté. Aucun secret n'est stocké dans le dépôt.
+(`scripts/upload-ia.sh`). **SourceForge est disponible** :
+https://sourceforge.net/projects/harmonyos-x64/files/v2-preview/ (`scripts/upload-sf.sh`).
+Aucun secret n'est stocké dans le dépôt.
 
 ## Internet Archive
 
@@ -46,15 +47,21 @@ Le script refuse de demander un mot de passe : s'il n'est pas configuré, il s'a
 
 ## SourceForge
 
-- Nom UNIX de projet prévu : `harmonyos-x64`
-  → URL future : https://sourceforge.net/projects/harmonyos-x64/files/v2-preview/
+- Projet **harmonyos-x64** : https://sourceforge.net/projects/harmonyos-x64/
+  Fichiers v2-preview : https://sourceforge.net/projects/harmonyos-x64/files/v2-preview/
 - Dépôt FRS : `frs.sourceforge.net:/home/frs/project/harmonyos-x64/v2-preview/`
-- Transfert : `rsync` par SSH (repli SFTP implicite via rsync). `BatchMode=yes` : pas de saisie de mot de passe.
+- Transfert : `rsync` par SSH (`BatchMode=yes`, `StrictHostKeyChecking=accept-new`, `IdentitiesOnly=yes`).
+  Clé via `SF_SSH_KEY` (jamais dans git). Si le DNS local réécrit `frs.sourceforge.net` vers un
+  proxy `198.18.0.0/15` (SSH alors impossible), passer `SF_HOST_IP` (enregistrement A réel,
+  actuellement `216.105.38.21`) : le script utilise `HostName` + `HostKeyAlias`.
+- Tailles v2-preview vérifiées sur le FRS (identiques aux fichiers locaux) :
+  `openharmony-x86_64-installer-v2.iso.xz` 801 842 428, `.part-00` 1 992 294 400,
+  `.part-01` 444 522 496, `SHA256SUMS` 427 octets.
 
 ### Ce dont le propriétaire a besoin
 1. Un compte SourceForge (création manuelle).
-2. **Créer le projet** `harmonyos-x64` : https://sourceforge.net/directory/create
-   (si le nom est pris, choisir un nom proche et passer `SF_PROJECT=...`).
+2. Le projet `harmonyos-x64` existe déjà. Pour un autre projet : https://sourceforge.net/directory/create
+   puis `SF_PROJECT=...`.
 3. Droits **admin / File release** sur ce projet.
 4. Une **clé SSH** ajoutée sur https://sourceforge.net/auth/shell_services
    (l'agent SSH doit être chargé, ou `SF_SSH_KEY=/chemin/vers/clé` — jamais dans le dépôt).

@@ -1,37 +1,46 @@
 #!/bin/bash
-# Upload v2-preview assets to SourceForge File Release System via rsync/sftp.
-# Does NOT create a SourceForge account or a project, and does not prompt for a password.
+# Upload release assets to SourceForge File Release System via rsync over SSH.
+# Does not prompt for a password and never prints or copies the private key.
 #
-# Prerequisites (done by the project owner):
-#   1. A SourceForge account
-#   2. A project whose UNIX name is ${SF_PROJECT:-harmonyos-x64}
-#      Create it at https://sourceforge.net/directory/create (or request the name if taken)
-#   3. That account is admin/developer on the project (File release access)
-#   4. An SSH public key added at https://sourceforge.net/auth/shell_services
-#      (or an rsync over SSH setup that does not need an interactive password)
+# Prerequisites (project owner):
+#   1. SourceForge account with File release access on ${SF_PROJECT:-harmonyos-x64}
+#   2. SSH public key registered at https://sourceforge.net/auth/shell_services
+#   3. SF_USER, and SF_SSH_KEY=/path/to/private_key (chmod 600, outside git)
+#      or an already-loaded ssh-agent key
 #
 # Usage:
-#   SF_USER=youruser SF_PROJECT=harmonyos-x64 [SF_PATH=v2-preview] scripts/upload-sf.sh [directory]
+#   SF_USER=dlnraja SF_PROJECT=harmonyos-x64 SF_PATH=v2-preview \
+#     SF_SSH_KEY=/path/to/ed25519 scripts/upload-sf.sh [directory]
 #
 # Destination:
 #   ${SF_USER}@frs.sourceforge.net:/home/frs/project/${SF_PROJECT}/${SF_PATH}/
+#
+# If local DNS rewrites frs.sourceforge.net to a proxy in 198.18.0.0/15 (SSH will
+# fail), set SF_HOST_IP to the real A record (currently 216.105.38.21).
 set -euo pipefail
 DIR=$(readlink -f "${1:-${RELEASE_DIR:-./release-assets}}")
 [ -d "$DIR" ] || { echo "missing directory: $DIR"; exit 1; }
 : "${SF_USER:?Set SF_USER to your SourceForge user name}"
 SF_PROJECT=${SF_PROJECT:-harmonyos-x64}
 SF_PATH=${SF_PATH:-v2-preview}
-HOST=frs.sourceforge.net
+HOST=${SF_HOST:-frs.sourceforge.net}
+HOST_IP=${SF_HOST_IP:-}
 DEST="${SF_USER}@${HOST}:/home/frs/project/${SF_PROJECT}/${SF_PATH}/"
 
-# Refuse to run interactively waiting for a password: require a usable SSH key
-if [ -z "${SSH_AUTH_SOCK:-}" ] && [ ! -f "${HOME}/.ssh/id_ed25519" ] && [ ! -f "${HOME}/.ssh/id_rsa" ] && [ -z "${SF_SSH_KEY:-}" ]; then
-  echo "No SSH key or ssh-agent found. Add a key at https://sourceforge.net/auth/shell_services then retry."
-  echo "Optional: SF_SSH_KEY=/path/to/key (do not store the key in this repo)."
+SSH_OPTS="-o BatchMode=yes -o StrictHostKeyChecking=accept-new -o IdentitiesOnly=yes"
+if [ -n "${SF_SSH_KEY:-}" ]; then
+  [ -f "$SF_SSH_KEY" ] || { echo "SF_SSH_KEY is set but the file is missing"; exit 2; }
+  SSH_OPTS="$SSH_OPTS -i $SF_SSH_KEY"
+elif [ -z "${SSH_AUTH_SOCK:-}" ] && [ ! -f "${HOME}/.ssh/id_ed25519" ] && [ ! -f "${HOME}/.ssh/id_rsa" ]; then
+  echo "No SSH key or ssh-agent found. Set SF_SSH_KEY=/path/to/key (do not store the key in this repo)."
+  echo "Register the public key at https://sourceforge.net/auth/shell_services"
   exit 2
 fi
-RSYNC_RSH="ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new"
-[ -n "${SF_SSH_KEY:-}" ] && RSYNC_RSH="$RSYNC_RSH -i $SF_SSH_KEY"
+if [ -n "$HOST_IP" ]; then
+  SSH_OPTS="$SSH_OPTS -o HostName=$HOST_IP -o HostKeyAlias=$HOST"
+  echo "Using $HOST via $HOST_IP (HostKeyAlias=$HOST)"
+fi
+RSYNC_RSH="ssh $SSH_OPTS"
 
 shopt -s nullglob
 FILES=()
@@ -41,8 +50,11 @@ done
 [ ${#FILES[@]} -gt 0 ] || { echo "no assets in $DIR"; exit 1; }
 
 echo "rsync -> $DEST"
-# Create the remote folder (SFTP mkdir), then rsync. BatchMode: fail instead of asking for a password.
-ssh -o BatchMode=yes ${SF_SSH_KEY:+-i "$SF_SSH_KEY"} "${SF_USER}@${HOST}" "mkdir -p /home/frs/project/${SF_PROJECT}/${SF_PATH}" || \
-  echo "(mkdir via ssh may be rejected; rsync will try to create the path)"
-rsync -avP -e "$RSYNC_RSH" "${FILES[@]}" "$DEST"
+printf '  %s\n' "${FILES[@]##*/}"
+
+# FRS is a restricted shell: mkdir over ssh usually fails; rsync can still create the folder.
+ssh $SSH_OPTS "${SF_USER}@${HOST}" "mkdir -p /home/frs/project/${SF_PROJECT}/${SF_PATH}" || \
+  echo "(remote mkdir skipped or rejected; rsync will create the path if allowed)"
+
+rsync -avPL --chmod=Da+rx,Fa+r -e "$RSYNC_RSH" "${FILES[@]}" "$DEST"
 echo "Done: https://sourceforge.net/projects/${SF_PROJECT}/files/${SF_PATH}/"
