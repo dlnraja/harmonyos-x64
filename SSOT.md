@@ -1,6 +1,6 @@
 # SSOT — source unique de vérité (harmonyos-x64)
 
-**Dernière synchronisation du dépôt :** (mise à jour automatique par `scripts/sync-repo.sh`)
+**Dernière synchronisation du dépôt :** 2026-12-06 13:22 CET
 Heures en Europe/Paris (CET, UTC+1). Détails historiques : `docs/NOTES-STATUS.md`.
 
 ## 1. Objectif et périmètre
@@ -14,7 +14,8 @@ ISO **OpenHarmony 7.0 x86_64** installable, démarrant en **BIOS et UEFI**, d'ab
 | Correctif sécurité | formatage automatique des disques AHCI/NVMe désactivé (`scripts/patch-qemu-init-setup.sh`) |
 | Noyau « PC générique » | **non utilisable** (ABI `access_tokenid` ≠ userspace 7.0) ; à refaire avec le noyau exact de la release 7.0 via le build complet |
 | Test sur PC réel | **jamais fait** |
-| Workflows | `kernel-and-iso.yml` (runner GitHub, non validé en conditions réelles) ; `full-ohos-build-selfhosted.yml` (runner auto-hébergé **non enregistré**, TODO des patches remplacé par `apply-ohos-qemu-patches.sh`, non testé) |
+| Release | https://github.com/dlnraja/harmonyos-x64/releases/tag/v2-preview (pré-release, 2 parties + SHA256SUMS) |
+| Workflows | `kernel-and-iso.yml` (runner GitHub, non validé en conditions réelles ; se déclenche par `workflow_dispatch` ou par tag `build-v*` — le tag `v2-preview` a déclenché un run par erreur, annulé, déclencheur corrigé) ; `full-ohos-build-selfhosted.yml` (runner auto-hébergé **non enregistré**, TODO des patches remplacé par `apply-ohos-qemu-patches.sh`, non testé) |
 
 ## 3. Versions
 - OpenHarmony : 7.0-Release (tag `OpenHarmony-v7.0-Release`), manifeste `https://gitcode.com/openharmony/manifest.git` (le manifeste 7.0 n'existe pas sur gitee). Verrou ohos-qemu : manifeste `f079c4ad9848f9cc4a9a4b3a3613ad8fbb142549`, 519 projets.

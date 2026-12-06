@@ -11,7 +11,7 @@ on:
         description: harmony-contrib/ohos-qemu release tag
         default: v20261204
   push:
-    tags: ["v*"]
+    tags: ["build-v*"]
 permissions:
   contents: write
 concurrency:
