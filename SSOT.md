@@ -1,6 +1,6 @@
 # SSOT — source unique de vérité (harmonyos-x64)
 
-**Dernière synchronisation du dépôt :** 2026-12-06 17:50 CET
+**Dernière synchronisation du dépôt :** 2026-12-06 19:55 CET
 Heures en Europe/Paris (CET, UTC+1). Détails historiques : `docs/NOTES-STATUS.md`.
 
 ## 1. Objectif et périmètre
@@ -18,7 +18,7 @@ ISO **OpenHarmony 7.0 x86_64** installable, démarrant en **BIOS et UEFI**, d'ab
 | Miroir IA | https://archive.org/details/harmonyos-x64-v2-preview (disponible, 6/12/2026) |
 | Miroir SourceForge | https://sourceforge.net/projects/harmonyos-x64/files/v2-preview/ (disponible, 6/12/2026) |
 | Workflows | `kernel-and-iso.yml` (runner GitHub, non validé en conditions réelles ; se déclenche par `workflow_dispatch` ou par tag `build-v*` — le tag `v2-preview` a déclenché un run par erreur, annulé, déclencheur corrigé) ; `full-ohos-build-selfhosted.yml` (runner auto-hébergé **non enregistré**, TODO des patches remplacé par `apply-ohos-qemu-patches.sh`, non testé) |
-| Build complet 7.0 | **en cours** (relancé 17:07 CET, voir §7) ; SDK à 20 636 / 26 702 à 17:49 CET, au-delà de l'échec de 15:14 ; pas encore d'images |
+| Build complet 7.0 | **échec** à 19:53 CET (relance 17:07, voir §7) : SDK terminé (26 702 / 26 702), puis ninja du produit `x86_64_virt` arrêté à 12 200 / 117 096 sur `libtiff_configure` (`cmake` introuvable). Pas d'images. Journaux : `build-results/20261206-1954/` |
 
 ## 3. Versions
 - OpenHarmony : 7.0-Release (tag `OpenHarmony-v7.0-Release`), manifeste `https://gitcode.com/openharmony/manifest.git` (le manifeste 7.0 n'existe pas sur gitee). Verrou ohos-qemu : manifeste `f079c4ad9848f9cc4a9a4b3a3613ad8fbb142549`, 519 projets.
@@ -60,7 +60,7 @@ Preuves : `docs/img/`, `tests-logs/`.
 - Pas de runner auto-hébergé enregistré sans accord explicite du propriétaire.
 
 ## 7. Build complet sur le HP (WSL2)
-**Statut HP au 2026-12-06 17:49 Europe/Paris :** **en cours** (SDK à 20 636 / 26 702, au-delà du point d'échec de 15:14). Historique : Le build relancé à 13:46 s'est arrêté à **15:14 CET** (`BUILD_EXIT=1`, `BUILD_WRAPPER_EXIT=1`). Aucun processus `ninja` / `build.sh` en cours. Images absentes (`out/x86_64_virt/packages/phone/images/`). Arbre source ~121 Go. Espace disque WSL : ~14 % utilisés, ~825 Go libres.
+**Statut HP au 2026-12-06 19:54 Europe/Paris :** **échec** à 19:53 CET (`BUILD_EXIT=1`, `BUILD_WRAPPER_EXIT=1`). Le SDK 7.0 s'est terminé (26 702 / 26 702), puis le ninja du produit `x86_64_virt` a échoué à 12 200 / 117 096. Aucun processus `ninja` / `build.sh` en cours. Images absentes (`out/x86_64_virt/packages/phone/images/`). Arbre source ~121 Go. Espace disque WSL : 15 % utilisés, 817 Go libres sur 1 007 Go. Historique de l'échec de 15:14 ci-dessous.
 - Sync initiale le **6/12/2026 à 12:30** (tag `OpenHarmony-v7.0-Release`) ; succès avant 13:03 ; LFS 13:03–13:15 ; prébuilts OK, `SYNC_DONE` 13:24. Sync du groupe complémentaire : `GROUP_SYNC_DONE` 13:46.
 - **Échec 13:26** : `./build.sh --product-name x86_64_virt` (le nom de produit est **correct** : `vendor/ohemu/qemu_x86_64_linux_full/config.json` définit `product_name=x86_64_virt`). Erreur LOAD : `find component harfbuzz failed` (puis, pour le sous-build `ohos-sdk`, `ace_engine_lite`). Cause : `repo init -g ohos:standard` **exclut le groupe `default`**, donc `third_party/harfbuzz` et `foundation/arkui/ace_engine_lite` (groupes `default,ohos:mini,ohos:small` uniquement) n'avaient pas été synchronisés. `03-build.sh` avait en plus enregistré `BUILD_EXIT=0` alors que le journal contenait `=====build error=====` (`build.sh` renvoie 0 même en échec ; pas d'images).
 - **Correctifs** : `repo init -g default,ohos:standard` puis `repo sync` (harfbuzz et ace_engine_lite présents) ; `03-build.sh` écrit le vrai statut dans `~/ohos-logs/build.exit` (journal + présence de `system.img`) ; 04/05 ne publient d'images qu'en cas de succès.
@@ -71,10 +71,11 @@ Preuves : `docs/img/`, `tests-logs/`.
 - **Correctifs** : `hp-build/06-apply-fixes.sh` (idempotent, appelé par `03-build.sh`) ; patch audio `hp-build/patches/drivers_peripheral_audio-vendor_alsa_path.patch` ; `01-prereqs.sh` configure aussi `/bin/sh` → bash ; `03-build.sh` ne vide plus `out/sdk` à chaque relance (seulement une fois après passage de dash à bash, ou `CLEAN_SDK=1`) et supprime l'ancien `build.exit` dès son démarrage. Vérifié avant relance : `build.sh --build-only-gn` du produit `x86_64_virt` réussit (LOAD + GN, 136 408 cibles) ; `porting.sh` produit maintenant un `crtplus.c` Cortex-M vide.
 - **Relance 17:07:51 CET** (tmux `ohos`, keepalive WSL et anti-veille actifs). `05-wait-and-publish` démarré trop tôt a republié à 17:07 les journaux de l'échec de 15:14 (`build-results/20261206-1707`, supprimé ensuite car doublon) ; relancé à 17:22 CET, il attend le vrai résultat (images publiées seulement si succès). À 17:20 CET : SDK à 19 556 / 26 702, aucune erreur.
 - **Suivi 17:49 CET** : `ninja -C out/sdk build_ohos_sdk` toujours actif (environ 39 min), avec `./build.sh --product-name x86_64_virt --ccache` et `03-build.sh` dans tmux `ohos` (fenêtres keep / build / publish). Progression SDK **20 636 / 26 702** (~77 %), au-delà des 20 560 cibles où le build de 15:14 avait échoué. clang++ actif ; pas de `build.exit` ; pas d'images ; pas de nouvelle erreur `FAILED` / `[OHOS ERROR]` depuis la relance (les erreurs encore présentes dans le journal datent de 15:14). Disque WSL : 15 % utilisés, 822 Go libres sur 1 007 Go.
+- **Échec 19:53 CET** : le sous-build SDK a réussi (`[26702/26702] STAMP …/build_ohos_sdk.stamp`). Le ninja du produit `x86_64_virt` (117 096 cibles) a ensuite échoué à **12 200 / 117 096** sur `ACTION //third_party/libtiff:libtiff_configure` : `FAILED: [code=127]`, `third_party/libtiff/install.sh` ligne 19 : `cmake: command not found`. Détail : `out/x86_64_virt/error.log`. Pas d'images. Le waiter de publication a déposé les journaux dans `build-results/20261206-1954/` (19:54 CET) puis s'est arrêté.
 - Arrêt keepalive WSL : créer `C:\Users\HP\ohos-build-logs\STOP-WSL`.
 
 ## 8. Prochaines étapes
-1. Suivre le build complet 7.0 relancé le 6/12 à 17:07 CET (correctifs `06-apply-fixes.sh`), récupérer les images et le noyau exact, regarder si `renderD128` est possible avec vgem/i915/amdgpu.
+1. Relancer le build complet 7.0 après installation de `cmake` sur l'hôte WSL (échec 19:53 CET : `libtiff_configure`, `cmake: command not found`), récupérer les images et le noyau exact, regarder si `renderD128` est possible avec vgem/i915/amdgpu.
 2. Reconstruire l'ISO avec ce noyau (+ correctif anti-formatage, à reporter dans le `vendor` si le build l'embarque), retester la matrice.
 3. Authentifier `gh` sur le HP pour publier journaux et images ; **accord du propriétaire requis** avant d'enregistrer un runner auto-hébergé (`full-ohos-build-selfhosted.yml`).
 4. Valider `kernel-and-iso.yml` en exécution réelle sur GitHub Actions.
