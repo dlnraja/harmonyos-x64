@@ -1,6 +1,6 @@
 # SSOT — source unique de vérité (harmonyos-x64)
 
-**Dernière synchronisation du dépôt :** 2026-12-06 13:54 CET
+**Dernière synchronisation du dépôt :** 2026-12-06 14:03 CET
 Heures en Europe/Paris (CET, UTC+1). Détails historiques : `docs/NOTES-STATUS.md`.
 
 ## 1. Objectif et périmètre
@@ -14,7 +14,8 @@ ISO **OpenHarmony 7.0 x86_64** installable, démarrant en **BIOS et UEFI**, d'ab
 | Correctif sécurité | formatage automatique des disques AHCI/NVMe désactivé (`scripts/patch-qemu-init-setup.sh`) |
 | Noyau « PC générique » | **non utilisable** (ABI `access_tokenid` ≠ userspace 7.0) ; à refaire avec le noyau exact de la release 7.0 via le build complet |
 | Test sur PC réel | **jamais fait** |
-| Release | https://github.com/dlnraja/harmonyos-x64/releases/tag/v2-preview (pré-release, 2 parties + SHA256SUMS) |
+| Release | https://github.com/dlnraja/harmonyos-x64/releases/tag/v2-preview (pré-release, `.xz` recommandé + parties + SHA256SUMS) |
+| Miroir IA | https://archive.org/details/harmonyos-x64-v2-preview (disponible, 6/12/2026) |
 | Workflows | `kernel-and-iso.yml` (runner GitHub, non validé en conditions réelles ; se déclenche par `workflow_dispatch` ou par tag `build-v*` — le tag `v2-preview` a déclenché un run par erreur, annulé, déclencheur corrigé) ; `full-ohos-build-selfhosted.yml` (runner auto-hébergé **non enregistré**, TODO des patches remplacé par `apply-ohos-qemu-patches.sh`, non testé) |
 
 ## 3. Versions
@@ -51,7 +52,8 @@ Preuves : `docs/img/`, `tests-logs/`.
 - **2026-12-06 12:20** : build complet sur PC HP sous WSL2 Ubuntu-22.04 (distro séparée), sources dans le disque Linux, manifeste gitcode.
 - **2026-12-06 13:xx** : dépôt **public**, licence Apache-2.0 (cohérent avec OpenHarmony), ISO en pré-release découpée en parties < 2 GiB.
 - **2026-12-06 13:41** : relance du build après sync `default,ohos:standard` ; keepalive WSL+tmux ; publication auto à la fin si succès.
-- **2026-12-06 13:43** : ISO v2 aussi publiée en un seul `.xz` < 2 GiB (recommandé) ; les `.part-*` restent en repli. Miroirs IA/SourceForge préparés, comptes à créer par le propriétaire.
+- **2026-12-06 13:43** : ISO v2 aussi publiée en un seul `.xz` < 2 GiB (recommandé) ; les `.part-*` restent en repli.
+- **2026-12-06 14:01** : miroir Internet Archive en ligne (item `harmonyos-x64-v2-preview`). SourceForge toujours en attente de création du projet. Les workflows/04-publish poussent vers IA si les secrets `IA_ACCESS_KEY` / `IA_SECRET_KEY` sont définis (à créer à la main, voir `docs/mirrors.md`).
 - Pas de runner auto-hébergé enregistré sans accord explicite du propriétaire.
 
 ## 7. Build complet sur le HP (WSL2)

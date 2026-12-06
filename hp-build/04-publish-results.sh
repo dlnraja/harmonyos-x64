@@ -77,3 +77,17 @@ if [ "$PUBLISH" = 1 ]; then
 else
   echo "Pas d'ISO ni d'images à publier."
 fi
+
+# 5) Optional Internet Archive mirror (no secrets in the repo).
+#    Auth: IA_CONFIG_FILE=/path/to/ia.ini  or  IA_ACCESS_KEY + IA_SECRET_KEY
+#    (GitHub Actions: repository secrets of those names; see docs/mirrors.md).
+if [ -n "${IA_CONFIG_FILE:-}" ] || { [ -n "${IA_ACCESS_KEY:-}" ] && [ -n "${IA_SECRET_KEY:-}" ]; }; then
+  if command -v ia >/dev/null || [ -n "${IA_BIN:-}" ]; then
+    export IA_ITEM="${IA_ITEM:-harmonyos-x64-hp-build-$STAMP}"
+    bash "$D/scripts/upload-ia.sh" "$P" || echo "IA upload failed (GitHub release already published)"
+  else
+    echo "ia CLI absent: skip IA mirror (pipx install internetarchive, see docs/mirrors.md)"
+  fi
+else
+  echo "Pas de IA_CONFIG_FILE / IA_ACCESS_KEY : miroir Internet Archive ignoré."
+fi

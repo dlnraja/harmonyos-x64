@@ -2,16 +2,33 @@
 
 Les ISO ne sont pas dans git. Le miroir **primaire** est la release GitHub
 [`v2-preview`](https://github.com/dlnraja/harmonyos-x64/releases/tag/v2-preview).
-Les miroirs Internet Archive et SourceForge sont **préparés** (`scripts/upload-ia.sh`,
-`scripts/upload-sf.sh`) mais **pas encore alimentés** : les comptes et identifiants
-sont gérés par le propriétaire du projet, pas par les scripts (aucun secret dans le dépôt).
+**Internet Archive est disponible** : https://archive.org/details/harmonyos-x64-v2-preview
+(`scripts/upload-ia.sh`). SourceForge est préparé (`scripts/upload-sf.sh`) mais pas encore
+alimenté. Aucun secret n'est stocké dans le dépôt.
 
 ## Internet Archive
 
-- Identifiant d'item prévu : `harmonyos-x64-v2-preview`
-  → URL future : https://archive.org/details/harmonyos-x64-v2-preview
-- `mediatype=software`, licence Apache-2.0 (`licenseurl` vers apache.org).
-- Collection proposée : `open_source_software` (ajustable si IA la refuse).
+- Item **v2-preview** : https://archive.org/details/harmonyos-x64-v2-preview
+  (`mediatype=software`, licence Apache-2.0, collection attribuée par IA : `opensource`).
+- Téléchargement du `.xz` : https://archive.org/download/harmonyos-x64-v2-preview/openharmony-x86_64-installer-v2.iso.xz
+  (la page item en HTTP 200 suffit ; le lien de téléchargement peut rester en 403 le temps du traitement IA).
+
+### Secrets GitHub (pour les releases futures)
+Ne jamais les commiter. Le propriétaire du dépôt doit les créer **à la main**
+(Settings → Secrets and variables → Actions), on ne les crée pas depuis les scripts :
+
+| Secret | Contenu |
+|---|---|
+| `IA_ACCESS_KEY` | clé Access S3 (https://archive.org/account/s3.php) |
+| `IA_SECRET_KEY` | clé Secret S3 |
+
+Si les deux secrets sont présents, les workflows `kernel-and-iso.yml` et
+`full-ohos-build-selfhosted.yml` (tags uniquement) et `hp-build/04-publish-results.sh`
+appellent `scripts/upload-ia.sh` (l'item sera `harmonyos-x64-<tag>`).
+Sans ces secrets, l'étape est simplement ignorée.
+
+En local / sur le PC de build : `export IA_CONFIG_FILE=/chemin/vers/ia.ini`
+(chmod 600, hors dépôt) ou les mêmes variables d'environnement.
 
 ### Ce dont le propriétaire a besoin
 1. Un compte https://archive.org (création manuelle dans le navigateur).

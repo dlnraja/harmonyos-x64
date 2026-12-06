@@ -68,7 +68,7 @@ Les ISO ne sont **pas** dans git. Pré-version **v2-preview**, **machines virtue
 | Source | État | Lien |
 |---|---|---|
 | GitHub Releases | disponible | [v2-preview](https://github.com/dlnraja/harmonyos-x64/releases/tag/v2-preview) |
-| Internet Archive | bientôt | item prévu `harmonyos-x64-v2-preview` — voir `docs/mirrors.md` |
+| Internet Archive | disponible | [harmonyos-x64-v2-preview](https://archive.org/details/harmonyos-x64-v2-preview) (fichier recommandé : [`.iso.xz`](https://archive.org/download/harmonyos-x64-v2-preview/openharmony-x86_64-installer-v2.iso.xz)) |
 | SourceForge | bientôt | projet prévu `harmonyos-x64` — voir `docs/mirrors.md` |
 
 **Fichier recommandé :** [`openharmony-x86_64-installer-v2.iso.xz`](https://github.com/dlnraja/harmonyos-x64/releases/download/v2-preview/openharmony-x86_64-installer-v2.iso.xz) — 801 842 428 octets (765 Mio), SHA256 `36abb64748f8471dcd6ac1329624fdd1cfee0cb064b6dd35b95ff4395e8a32e8`.
