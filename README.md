@@ -61,14 +61,36 @@ Pour contribuer : voir [`CONTRIBUTING.md`](CONTRIBUTING.md).
 | `docs/` | architecture, installateur, partitionnement, diagnostics, build HP |
 | `tests-logs/` | journaux texte des tests (les captures choisies sont dans `docs/img/`) |
 
-## ISO (Releases)
+## Téléchargements
 
-Les ISO ne sont **pas** dans git. Voir la release [`v2-preview`](../../releases/tag/v2-preview) : l'ISO est découpée en parties < 2 GiB ; reconstitution :
+Les ISO ne sont **pas** dans git. Pré-version **v2-preview**, **machines virtuelles uniquement** (ne pas installer sur un PC réel).
+
+| Source | État | Lien |
+|---|---|---|
+| GitHub Releases | disponible | [v2-preview](https://github.com/dlnraja/harmonyos-x64/releases/tag/v2-preview) |
+| Internet Archive | bientôt | item prévu `harmonyos-x64-v2-preview` — voir `docs/mirrors.md` |
+| SourceForge | bientôt | projet prévu `harmonyos-x64` — voir `docs/mirrors.md` |
+
+**Fichier recommandé :** [`openharmony-x86_64-installer-v2.iso.xz`](https://github.com/dlnraja/harmonyos-x64/releases/download/v2-preview/openharmony-x86_64-installer-v2.iso.xz) — 801 842 428 octets (765 Mio), SHA256 `36abb64748f8471dcd6ac1329624fdd1cfee0cb064b6dd35b95ff4395e8a32e8`.
+
+```bash
+# Linux
+unxz openharmony-x86_64-installer-v2.iso.xz          # ou : xz -d …
+sha256sum -c SHA256SUMS
+```
+
+- **balenaEtcher** peut écrire un `.xz` directement sur une clé, sans décompression manuelle.
+- **Windows :** 7-Zip (ou PeaZip) décompresse le `.xz` ou le `.zst` ; ensuite Rufus ou Ventoy sur le `.iso`.
+- **Linux :** `unxz` / `xz -d` pour le `.xz`, `zstd -d` pour le `.zst`.
+
+**Repli** (si vous ne pouvez pas décompresser) : les parties `.part-00` + `.part-01`.
 
 ```bash
 cat openharmony-x86_64-installer-v2.iso.part-* > openharmony-x86_64-installer-v2.iso
 sha256sum -c SHA256SUMS
 ```
+
+SHA256 de l'ISO reconstituée : `7c2033bd6797321a5590def4880d7ed795ed86d3a60beeecff3b7ea97b6ed05d` (2 436 816 896 octets).
 
 Test en VM (exemple UEFI + virtio-gpu) : voir `scripts/run-vm.sh`.
 

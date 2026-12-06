@@ -42,7 +42,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential bc flex bison libssl-dev libelf-dev dwarves cpio kmod rsync \
-            python3 git curl zstd xorriso mtools grub-pc-bin grub-efi-amd64-bin grub-common grub2-common \
+            python3 git curl zstd xz-utils xorriso mtools grub-pc-bin grub-efi-amd64-bin grub-common grub2-common \
             busybox-static gdisk dosfstools f2fs-tools e2fsprogs
       - name: Download OpenHarmony x86_64_virt prebuilt (community ohos-qemu)
         working-directory: /mnt
@@ -86,14 +86,20 @@ jobs:
             /mnt/iso-out/SHA256SUMS
             fragment-unmet.txt
           compression-level: 0
-      - name: Split for release (2 GiB asset limit)
+      - name: Package release assets (.xz if < 2 GiB, plus split parts if needed)
         if: startsWith(github.ref, 'refs/tags/')
-        run: cd /mnt/iso-out && split -b 1900M -d openharmony-x86_64-installer.iso openharmony-x86_64-installer.iso.part && rm *.iso && ls -la
+        run: |
+          mkdir -p /mnt/rel
+          bash scripts/prepare-release-assets.sh /mnt/iso-out/openharmony-x86_64-installer.iso /mnt/rel
+          # do not upload the raw ISO (exceeds the 2 GiB GitHub asset limit)
+          ls -la /mnt/rel
       - name: Release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: /mnt/iso-out/*
+          files: /mnt/rel/*
           body: |
-            Hybrid BIOS+UEFI OpenHarmony x86_64 installer ISO (community build, not HarmonyOS).
-            Reassemble: `cat openharmony-x86_64-installer.iso.part* > openharmony-x86_64-installer.iso && sha256sum -c SHA256SUMS`
+            Hybrid BIOS+UEFI OpenHarmony x86_64 installer ISO (community build, not commercial HarmonyOS). **Preview, VM only. Do not boot on a real PC.**
+            Preferred download: the `.xz` (if present, it is under 2 GiB).
+            Decompress: `unxz openharmony-x86_64-installer.iso.xz` (Linux), 7-Zip (Windows). balenaEtcher can write a `.xz` directly.
+            Fallback (split parts): `cat openharmony-x86_64-installer.iso.part-* > openharmony-x86_64-installer.iso && sha256sum -c SHA256SUMS`

@@ -1,25 +1,76 @@
 #!/bin/bash
-# Waits for 02-sync.sh to finish, applies generic-PC kernel config (vgem, i915/amdgpu/DRM, AMD CPUs on), then builds.
-# Logs: ~/ohos-logs/build.log (driver) and ~/ohos/out/x86_64_virt/build.log (OHOS)
+# Waits for 02-sync.sh, ensures default+standard groups (harfbuzz etc.), applies PC kernel config, then builds.
+# Records the REAL status in ~/ohos-logs/build.exit and BUILD_EXIT= in the log (OpenHarmony build.sh often exits 0 on error).
+# Product: x86_64_virt (vendor/ohemu/qemu_x86_64_linux_full). Logs: ~/ohos-logs/build.log
 set -u
-ROOT=$HOME/ohos; LOG=$HOME/ohos-logs; cd $ROOT
-echo "[$(date)] waiting for SYNC_DONE" >> $LOG/build.log
+ROOT=$HOME/ohos
+LOG=$HOME/ohos-logs
+mkdir -p "$LOG"
+cd "$ROOT"
+URL=${URL:-https://gitcode.com/openharmony/manifest.git}
+TAG=${TAG:-OpenHarmony-v7.0-Release}
+
+echo "[$(date)] 03-build waiting for SYNC_DONE" >> $LOG/build.log
 until grep -q SYNC_DONE $LOG/sync.log 2>/dev/null; do sleep 120; done
-grep -q PREBUILTS_OK $LOG/sync.log || { echo "[$(date)] prebuilts not OK, not building (see prebuilts.log)" >> $LOG/build.log; exit 1; }
+if ! grep -q PREBUILTS_OK $LOG/sync.log; then
+  echo "[$(date)] prebuilts not OK, not building" >> $LOG/build.log
+  echo 1 > $LOG/build.exit
+  exit 1
+fi
+
+# repo init -g ohos:standard alone dropped the default group, so components
+# listed by the standard product (e.g. third_party/harfbuzz, ace_engine_lite) were missing.
+if [ ! -d third_party/harfbuzz ] || [ ! -d foundation/arkui/ace_engine_lite ]; then
+  echo "[$(date)] syncing default+standard groups (harfbuzz / ace_engine_lite missing)" >> $LOG/build.log
+  repo init -u "$URL" -b "refs/tags/$TAG" --no-repo-verify -g default,ohos:standard >> $LOG/sync.log 2>&1
+  repo sync -c -j8 --no-tags --optimized-fetch --force-sync >> $LOG/sync.log 2>&1
+  repo forall -c 'git lfs pull' >> $LOG/lfs.log 2>&1 || true
+  echo "[$(date)] GROUP_SYNC_DONE" >> $LOG/sync.log
+fi
+if [ ! -d third_party/harfbuzz ]; then
+  echo "[$(date)] still missing third_party/harfbuzz after sync, aborting" >> $LOG/build.log
+  echo 1 > $LOG/build.exit
+  exit 1
+fi
+
 K=device/qemu/common/virt_full/kernel
 [ -f $K/x86_64_virt_defconfig.orig ] || cp $K/x86_64_virt_defconfig $K/x86_64_virt_defconfig.orig
 [ -f $K/build_kernel.sh.orig ] || cp $K/build_kernel.sh $K/build_kernel.sh.orig
 cp $K/x86_64_virt_defconfig.orig $K/x86_64_virt_defconfig
-{ echo; echo "# ---- generic PC additions (harmony-iso pc_x86_64.fragment.config) ----"
+{ echo
+  echo "# ---- generic PC additions (harmony-iso pc_x86_64.fragment.config) ----"
   cat $HOME/hp-build/pc_x86_64.fragment.config
-  echo "CONFIG_DRM_VGEM=y"; } >> $K/x86_64_virt_defconfig
+  echo "CONFIG_DRM_VGEM=y"
+} >> $K/x86_64_virt_defconfig
 cp $K/build_kernel.sh.orig $K/build_kernel.sh
-# keep AMD/Hygon CPU support (upstream script forces it off)
 sed -i -e '/CPU_SUP_AMD\$/s/^/true #pc# /' -e '/CPU_SUP_HYGON\$/s/^/true #pc# /' -e '/obj-\\\$(CONFIG_CPU_SUP_AMD)/s/^/true #pc# /' $K/build_kernel.sh
 sed -i -e 's/--disable CPU_SUP_HYGON/--enable CPU_SUP_HYGON/' -e 's/--disable CPU_SUP_AMD/--enable CPU_SUP_AMD --enable DRM_VGEM/' $K/build_kernel.sh
-diff -u $K/build_kernel.sh.orig $K/build_kernel.sh >> $LOG/build.log
+diff -u $K/build_kernel.sh.orig $K/build_kernel.sh >> $LOG/build.log || true
+
+# leftover LOAD output from the failed run; compile never started
+rm -rf out/preloader out/sdk out/x86_64_virt/build_configs || true
+
 echo "[$(date)] build start" >> $LOG/build.log
+rm -f $LOG/build.exit
 ulimit -n 4096 || true
+set +e
 ./build.sh --product-name x86_64_virt --ccache >> $LOG/build.log 2>&1
-echo "[$(date)] BUILD_EXIT=$?" >> $LOG/build.log
-ls -la out/*/packages/phone/images/ >> $LOG/build.log 2>&1
+ec=$?
+set -e
+# build.sh often returns 0 even on failure: believe the log and the images.
+if grep -E "=====build[[:space:]]+error=====" $LOG/build.log | tail -1 | grep -q error; then
+  # only count an error AFTER this run's "build start"
+  last_start=$(grep -n "build start" $LOG/build.log | tail -1 | cut -d: -f1)
+  if tail -n +$last_start $LOG/build.log | grep -qE "=====build[[:space:]]+error====="; then
+    echo "[$(date)] build.sh exit=$ec but log contains build error" >> $LOG/build.log
+    ec=1
+  fi
+fi
+if [ "$ec" -eq 0 ] && ! ls out/*/packages/phone/images/system.img >/dev/null 2>&1; then
+  echo "[$(date)] build.sh exit=0 but no system.img" >> $LOG/build.log
+  ec=1
+fi
+echo "[$(date)] BUILD_EXIT=$ec" >> $LOG/build.log
+ls -la out/*/packages/phone/images/ >> $LOG/build.log 2>&1 || true
+echo "$ec" > $LOG/build.exit
+exit $ec

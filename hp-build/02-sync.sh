@@ -7,9 +7,9 @@ git config --global color.ui false; git config --global http.postBuffer 10485760
 TAG=${TAG:-OpenHarmony-v7.0-Release}
 URL=${URL:-https://gitee.com/openharmony/manifest.git}
 echo "[$(date)] repo init $URL -b refs/tags/$TAG" | tee -a $LOG/sync.log
-[ -d .repo ] || repo init -u "$URL" -b "refs/tags/$TAG" --no-repo-verify -g ohos:standard >> $LOG/sync.log 2>&1 || {
+[ -d .repo ] || repo init -u "$URL" -b "refs/tags/$TAG" --no-repo-verify -g default,ohos:standard >> $LOG/sync.log 2>&1 || {
   echo "tag init failed, trying branch OpenHarmony-7.0-Release" | tee -a $LOG/sync.log
-  rm -rf .repo; repo init -u "$URL" -b OpenHarmony-7.0-Release --no-repo-verify -g ohos:standard >> $LOG/sync.log 2>&1 || { echo SYNC_FAILED_INIT | tee -a $LOG/sync.log; exit 1; }; }
+  rm -rf .repo; repo init -u "$URL" -b OpenHarmony-7.0-Release --no-repo-verify -g default,ohos:standard >> $LOG/sync.log 2>&1 || { echo SYNC_FAILED_INIT | tee -a $LOG/sync.log; exit 1; }; }
 for i in 1 2 3; do
   echo "[$(date)] repo sync attempt $i" | tee -a $LOG/sync.log
   repo sync -c -j8 --no-tags --optimized-fetch --force-sync >> $LOG/sync.log 2>&1 && break

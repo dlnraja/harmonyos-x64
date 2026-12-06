@@ -1,6 +1,6 @@
 # SSOT — source unique de vérité (harmonyos-x64)
 
-**Dernière synchronisation du dépôt :** 2026-12-06 13:22 CET
+**Dernière synchronisation du dépôt :** 2026-12-06 13:54 CET
 Heures en Europe/Paris (CET, UTC+1). Détails historiques : `docs/NOTES-STATUS.md`.
 
 ## 1. Objectif et périmètre
@@ -9,7 +9,7 @@ ISO **OpenHarmony 7.0 x86_64** installable, démarrant en **BIOS et UEFI**, d'ab
 ## 2. État actuel (6 décembre 2026)
 | Élément | État |
 |---|---|
-| ISO publiée | `v2-preview` (pré-release, **VM uniquement**) : `openharmony-x86_64-installer-v2.iso`, 2 436 816 896 octets, SHA256 `7c2033bd6797321a5590def4880d7ed795ed86d3a60beeecff3b7ea97b6ed05d` |
+| ISO publiée | `v2-preview` (pré-release, **VM uniquement**) : ISO 2 436 816 896 octets, SHA256 `7c2033bd6797321a5590def4880d7ed795ed86d3a60beeecff3b7ea97b6ed05d`. Fichier recommandé : `.iso.xz` 801 842 428 octets, SHA256 `36abb64748f8471dcd6ac1329624fdd1cfee0cb064b6dd35b95ff4395e8a32e8`. Parties `.part-00/01` conservées en repli. |
 | Contenu ISO | images `x86_64_virt` de `harmony-contrib/ohos-qemu v20261204` (SHA256 de l'archive `036366455a1818cf88615aea8edcc8acaeb897d8c4c5cdbbd802c9a0af90e2e9`), noyau Linux 6.6.101 d'origine, GRUB 2 hybride, installateur busybox |
 | Correctif sécurité | formatage automatique des disques AHCI/NVMe désactivé (`scripts/patch-qemu-init-setup.sh`) |
 | Noyau « PC générique » | **non utilisable** (ABI `access_tokenid` ≠ userspace 7.0) ; à refaire avec le noyau exact de la release 7.0 via le build complet |
@@ -50,14 +50,19 @@ Preuves : `docs/img/`, `tests-logs/`.
 - **2026-12-06** : abandon du noyau gitee master 6.6.101 (ABI) ; noyau exact 7.0 via build complet.
 - **2026-12-06 12:20** : build complet sur PC HP sous WSL2 Ubuntu-22.04 (distro séparée), sources dans le disque Linux, manifeste gitcode.
 - **2026-12-06 13:xx** : dépôt **public**, licence Apache-2.0 (cohérent avec OpenHarmony), ISO en pré-release découpée en parties < 2 GiB.
+- **2026-12-06 13:41** : relance du build après sync `default,ohos:standard` ; keepalive WSL+tmux ; publication auto à la fin si succès.
+- **2026-12-06 13:43** : ISO v2 aussi publiée en un seul `.xz` < 2 GiB (recommandé) ; les `.part-*` restent en repli. Miroirs IA/SourceForge préparés, comptes à créer par le propriétaire.
 - Pas de runner auto-hébergé enregistré sans accord explicite du propriétaire.
 
 ## 7. Build complet sur le HP (WSL2)
-- Sync démarrée le **6/12/2026 à 12:30** (`repo sync -c -j8`, tag `OpenHarmony-v7.0-Release`) ; **terminée avec succès** avant 13:03 ; `git lfs pull` 13:03 → 13:15 ; téléchargement des prébuilts démarré à 13:15.
-- `03-build.sh` attend `SYNC_DONE` + `PREBUILTS_OK` puis : ajoute `kernel/pc_x86_64.fragment.config` + `CONFIG_DRM_VGEM=y` à `x86_64_virt_defconfig`, réactive le support CPU AMD/Hygon, lance `./build.sh --product-name x86_64_virt --ccache` (journal `~/ohos-logs/build.log`).
-- Estimation : build 4–8 h sur 12 threads (soit fin entre ~18 h et ~23 h CET si lancé vers 14 h–15 h).
-- Publication des résultats : `hp-build/04-publish-results.sh` (préparé, non lancé) ; nécessite une authentification GitHub **sur le HP** (voir `docs/hp-wsl2-build.md`).
-- Mise à jour de cette section : à chaque `sync-repo.sh`.
+- Sync initiale le **6/12/2026 à 12:30** (tag `OpenHarmony-v7.0-Release`) ; succès avant 13:03 ; LFS 13:03–13:15 ; prébuilts OK, `SYNC_DONE` 13:24.
+- **Échec 13:26** : `./build.sh --product-name x86_64_virt` (le nom de produit est **correct** : `vendor/ohemu/qemu_x86_64_linux_full/config.json` définit `product_name=x86_64_virt`). Erreur LOAD : `find component harfbuzz failed` (puis, pour le sous-build `ohos-sdk`, `ace_engine_lite`). Cause : `repo init -g ohos:standard` **exclut le groupe `default`**, donc `third_party/harfbuzz` et `foundation/arkui/ace_engine_lite` (groupes `default,ohos:mini,ohos:small` uniquement) n'avaient pas été synchronisés. `03-build.sh` avait en plus enregistré `BUILD_EXIT=0` alors que le journal contenait `=====build error=====` (`build.sh` renvoie 0 même en échec ; pas d'images).
+- **Correctifs** : `repo init -g default,ohos:standard` puis `repo sync` (harfbuzz et ace_engine_lite présents) ; `03-build.sh` écrit le vrai statut dans `~/ohos-logs/build.exit` (journal + présence de `system.img`) ; 04/05 ne publient d'images qu'en cas de succès.
+- **Relance 13:41–13:46 CET** dans une session `tmux` `ohos` (fenêtres keep / build / publish), plus `wsl.exe … sleep infinity` (`ohos-keepalive`) et `wsl-keepalive.ps1` pour que la distro ne s'arrête plus sans session. Nouveau `build start` 13:46:43.
+- **Compilation en cours** (constaté 13:51) : `ninja -C out/sdk build_ohos_sdk` (d'abord le SDK, ~26702 cibles, ~4400 déjà faites à 13:51), nombreux `clang++` / ccache, charge ~14 sur 12 threads. Le produit `x86_64_virt` suivra. Journal : `~/ohos-logs/build.log`.
+- `05-wait-and-publish.sh` tourne dans `tmux ohos:publish` depuis 13:51:49 (attend `build.exit` de cette run, ignore le `BUILD_EXIT=0` périmé de 13:26). `gh` est authentifié sur le HP en `dlnraja`.
+- Estimation restante : encore plusieurs heures (SDK + produit), fin possible en soirée CET.
+- Arrêt keepalive WSL : créer `C:\Users\HP\ohos-build-logs\STOP-WSL`.
 
 ## 8. Prochaines étapes
 1. Terminer le build complet 7.0 sur le HP, récupérer les images et le noyau exact, regarder si `renderD128` est possible avec vgem/i915/amdgpu.

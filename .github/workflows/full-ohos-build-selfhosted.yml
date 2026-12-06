@@ -39,7 +39,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y git git-lfs curl python3 python3-pip ccache bc bison flex gperf zip unzip libssl-dev libelf-dev \
             build-essential cpio kmod rsync dwarves xorriso mtools grub-pc-bin grub-efi-amd64-bin busybox-static gdisk dosfstools f2fs-tools \
-            ruby default-jdk-headless libncurses5 libxml2-dev genext2fs
+            ruby default-jdk-headless libncurses5 libxml2-dev genext2fs zstd xz-utils
           command -v repo || { sudo curl -fsSL https://gitee.com/oschina/repo/raw/fork_flow/repo-py3 -o /usr/local/bin/repo; sudo chmod +x /usr/local/bin/repo; }
           git config --global user.name ci; git config --global user.email ci@localhost; git config --global credential.helper store
       - name: repo init / sync
@@ -76,18 +76,19 @@ jobs:
           BZ=$(find $OHOS_ROOT/out -name bzImage -path '*x86/boot*' | head -1)
           mkdir -p $RUNNER_TEMP/iso
           WORK=$RUNNER_TEMP/isostage sudo -E bash scripts/build-iso.sh "$IMG" $RUNNER_TEMP/iso/openharmony-x86_64-installer.iso "$BZ"
-          cd $RUNNER_TEMP/iso && sha256sum *.iso > SHA256SUMS
-          split -b 1900M -d openharmony-x86_64-installer.iso openharmony-x86_64-installer.iso.part
+          mkdir -p $RUNNER_TEMP/rel
+          bash $GITHUB_WORKSPACE/scripts/prepare-release-assets.sh $RUNNER_TEMP/iso/openharmony-x86_64-installer.iso $RUNNER_TEMP/rel
       - uses: actions/upload-artifact@v4
         with:
           name: ohos-full-iso
           path: ${{ runner.temp }}/iso/*.iso
           compression-level: 0
           retention-days: 7
-      - name: Release (tags only; split parts because of the 2 GiB per-asset limit)
+      - name: Release (tags only; .xz if < 2 GiB, plus split parts if needed)
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: |
-            ${{ runner.temp }}/iso/*.part*
-            ${{ runner.temp }}/iso/SHA256SUMS
+          files: ${{ runner.temp }}/rel/*
+          body: |
+            Full OpenHarmony 7.0 x86_64_virt build, hybrid BIOS+UEFI ISO. **Preview / experimental. VM only. Do not boot on a real PC.**
+            Preferred: the `.xz` (under 2 GiB). Fallback: `cat *.iso.part-* > *.iso && sha256sum -c SHA256SUMS`.

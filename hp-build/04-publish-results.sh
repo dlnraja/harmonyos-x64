@@ -36,15 +36,44 @@ cp "$SUM" build-results/$STAMP/summary.md
 for f in sync build; do tail -n 3000 "$LOG/$f.log" | sed -E 's/(ghp|gho|github_pat)_[A-Za-z0-9_]+/[REDACTED]/g' | gzip -9 > build-results/$STAMP/$f.log.tail.gz; done
 git add build-results && git -c user.name="${GIT_AUTHOR_NAME:-ohos-build}" -c user.email="${GIT_AUTHOR_EMAIL:-ohos-build@users.noreply.github.com}" commit -qm "build-results: $STAMP" && git push -q && echo "journaux poussés"
 
-# 4) Images -> pré-release (parties < 2 GiB + SHA256SUMS)
-IMG=$OUT/packages/phone/images
-if [ -d "$IMG" ] && [ -n "$(ls "$IMG" 2>/dev/null)" ]; then
-  P=$W/release-$STAMP; mkdir -p "$P"
-  tar -cf - -C "$IMG" . | zstd -T0 -3 | split -b 1900M -d - "$P/ohos-x86_64_virt-images.tar.zst.part-"
-  (cd "$P" && sha256sum * > SHA256SUMS)
+# 4a) Never upload images when the build failed (logs + summary only).
+if [ -z "${BUILD_EXIT_CODE:-}" ] && [ -f "$LOG/build.exit" ]; then
+  BUILD_EXIT_CODE=$(tr -dc 0-9 < "$LOG/build.exit")
+fi
+if [ -n "${BUILD_EXIT_CODE:-}" ] && [ "$BUILD_EXIT_CODE" != 0 ]; then
+  echo "BUILD_EXIT_CODE=$BUILD_EXIT_CODE : journaux seulement, pas de release d images."
+  # still push the summary + tails (section 3 already ran)
+  exit 0
+fi
+
+# 4) Images et/ou ISO -> pré-release (.xz si < 2 GiB, parties en repli)
+#    Utilise scripts/prepare-release-assets.sh du clone local (pas de jeton dans le dépôt).
+HELPER=$D/scripts/prepare-release-assets.sh
+P=$W/release-$STAMP; mkdir -p "$P"
+PUBLISH=0
+ISO=${ISO_FILE:-}
+if [ -z "$ISO" ]; then
+  ISO=$(find "$HOME/ohos-logs" "$W" "$HOME/ohos" -maxdepth 4 -type f -name 'openharmony-x86_64-installer*.iso' 2>/dev/null | head -1)
+fi
+if [ -n "$ISO" ] && [ -f "$ISO" ]; then
+  echo "ISO trouvée : $ISO"
+  bash "$HELPER" "$ISO" "$P" || { echo "prepare-release-assets a échoué pour l'ISO"; exit 1; }
+  PUBLISH=1
+else
+  IMG=$OUT/packages/phone/images
+  if [ -d "$IMG" ] && [ -n "$(ls "$IMG" 2>/dev/null)" ]; then
+    TAR=$W/ohos-x86_64_virt-images-$STAMP.tar
+    echo "Empaquetage des images -> $TAR"
+    tar -cf "$TAR" -C "$IMG" .
+    bash "$HELPER" "$TAR" "$P" || { echo "prepare-release-assets a échoué pour le tar d'images"; exit 1; }
+    rm -f "$TAR"
+    PUBLISH=1
+  fi
+fi
+if [ "$PUBLISH" = 1 ]; then
   gh release create "hp-build-$STAMP" "$P"/* --repo "$REPO" --prerelease \
      --title "Build complet HP $STAMP (x86_64_virt, expérimental)" \
      --notes-file "$SUM" && echo "release hp-build-$STAMP créée"
 else
-  echo "Pas d'images trouvées dans $IMG : pas de release."
+  echo "Pas d'ISO ni d'images à publier."
 fi
