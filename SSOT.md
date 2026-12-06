@@ -1,6 +1,6 @@
 # SSOT — source unique de vérité (harmonyos-x64)
 
-**Dernière synchronisation du dépôt :** 2026-12-06 14:10 CET
+**Dernière synchronisation du dépôt :** 2026-12-06 14:52 CET
 Heures en Europe/Paris (CET, UTC+1). Détails historiques : `docs/NOTES-STATUS.md`.
 
 ## 1. Objectif et périmètre
@@ -58,11 +58,12 @@ Preuves : `docs/img/`, `tests-logs/`.
 - Pas de runner auto-hébergé enregistré sans accord explicite du propriétaire.
 
 ## 7. Build complet sur le HP (WSL2)
-- Sync initiale le **6/12/2026 à 12:30** (tag `OpenHarmony-v7.0-Release`) ; succès avant 13:03 ; LFS 13:03–13:15 ; prébuilts OK, `SYNC_DONE` 13:24.
+**Statut HP au 2026-12-06 14:51 Europe/Paris :** phase **build** (ninja `build_ohos_sdk`, le produit `x86_64_virt` suivra). Arbre source ~109 Go. Espace disque WSL : ~13 % utilisés, ~837 Go libres. Aucune erreur en cours. Images pas encore présentes. Avancement ninja : environ 8 430 / 26 702 cibles (~32 %).
+- Sync initiale le **6/12/2026 à 12:30** (tag `OpenHarmony-v7.0-Release`) ; succès avant 13:03 ; LFS 13:03–13:15 ; prébuilts OK, `SYNC_DONE` 13:24. Sync du groupe complémentaire : `GROUP_SYNC_DONE` 13:46.
 - **Échec 13:26** : `./build.sh --product-name x86_64_virt` (le nom de produit est **correct** : `vendor/ohemu/qemu_x86_64_linux_full/config.json` définit `product_name=x86_64_virt`). Erreur LOAD : `find component harfbuzz failed` (puis, pour le sous-build `ohos-sdk`, `ace_engine_lite`). Cause : `repo init -g ohos:standard` **exclut le groupe `default`**, donc `third_party/harfbuzz` et `foundation/arkui/ace_engine_lite` (groupes `default,ohos:mini,ohos:small` uniquement) n'avaient pas été synchronisés. `03-build.sh` avait en plus enregistré `BUILD_EXIT=0` alors que le journal contenait `=====build error=====` (`build.sh` renvoie 0 même en échec ; pas d'images).
 - **Correctifs** : `repo init -g default,ohos:standard` puis `repo sync` (harfbuzz et ace_engine_lite présents) ; `03-build.sh` écrit le vrai statut dans `~/ohos-logs/build.exit` (journal + présence de `system.img`) ; 04/05 ne publient d'images qu'en cas de succès.
 - **Relance 13:41–13:46 CET** dans une session `tmux` `ohos` (fenêtres keep / build / publish), plus `wsl.exe … sleep infinity` (`ohos-keepalive`) et `wsl-keepalive.ps1` pour que la distro ne s'arrête plus sans session. Nouveau `build start` 13:46:43.
-- **Compilation en cours** (constaté 13:51) : `ninja -C out/sdk build_ohos_sdk` (d'abord le SDK, ~26702 cibles, ~4400 déjà faites à 13:51), nombreux `clang++` / ccache, charge ~14 sur 12 threads. Le produit `x86_64_virt` suivra. Journal : `~/ohos-logs/build.log`.
+- **Compilation en cours** (constaté 14:51) : `ninja -C out/sdk build_ohos_sdk` (d'abord le SDK, 26 702 cibles, ~8 430 déjà faites à 14:51, contre ~4 400 à 13:51), nombreux `clang++` / ccache. Le produit `x86_64_virt` suivra. Journal : `~/ohos-logs/build.log`.
 - `05-wait-and-publish.sh` tourne dans `tmux ohos:publish` depuis 13:51:49 (attend `build.exit` de cette run, ignore le `BUILD_EXIT=0` périmé de 13:26). `gh` est authentifié sur le HP en `dlnraja`.
 - Estimation restante : encore plusieurs heures (SDK + produit), fin possible en soirée CET.
 - Arrêt keepalive WSL : créer `C:\Users\HP\ohos-build-logs\STOP-WSL`.
