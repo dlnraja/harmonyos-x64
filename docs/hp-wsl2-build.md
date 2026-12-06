@@ -22,7 +22,7 @@ Lecture depuis Windows : `wsl -d Ubuntu-22.04 -u ohos -- tail ~/ohos-logs/sync.l
 Le HP n'a **aucune authentification GitHub** (pas de `gh`, pas de jeton ; git configuré avec une identité locale seulement). Il faut, au choix :
 - installer `gh` dans Ubuntu-22.04 et lancer `gh auth login` (ou `gh auth login --with-token` depuis un fichier **hors dépôt**), ou
 - créer un *fine-grained PAT* limité à ce seul dépôt (Contents: read/write) et l'exporter dans `GH_TOKEN` avant `04-publish-results.sh`.
-Aucun jeton ne doit être commité.
+Prérequis pour la publication : `sudo apt install gh zstd` dans Ubuntu-22.04 (non installés au 6/12 13:20). Aucun jeton ne doit être commité.
 
 ## Précautions
 Laisser le HP sur secteur, empêcher la veille (un script keep-awake est utilisé), ≥ 300 Go libres dans le VHD, ne jamais écrire d'image sur le disque physique.
