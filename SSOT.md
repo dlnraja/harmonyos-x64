@@ -1,6 +1,6 @@
 # SSOT — source unique de vérité (harmonyos-x64)
 
-**Dernière synchronisation du dépôt :** 2026-12-06 19:55 CET
+**Dernière synchronisation du dépôt :** 2026-12-06 23:33 CET
 Heures en Europe/Paris (CET, UTC+1). Détails historiques : `docs/NOTES-STATUS.md`.
 
 ## 1. Objectif et périmètre
@@ -18,7 +18,7 @@ ISO **OpenHarmony 7.0 x86_64** installable, démarrant en **BIOS et UEFI**, d'ab
 | Miroir IA | https://archive.org/details/harmonyos-x64-v2-preview (disponible, 6/12/2026) |
 | Miroir SourceForge | https://sourceforge.net/projects/harmonyos-x64/files/v2-preview/ (disponible, 6/12/2026) |
 | Workflows | `kernel-and-iso.yml` (runner GitHub, non validé en conditions réelles ; se déclenche par `workflow_dispatch` ou par tag `build-v*` — le tag `v2-preview` a déclenché un run par erreur, annulé, déclencheur corrigé) ; `full-ohos-build-selfhosted.yml` (runner auto-hébergé **non enregistré**, TODO des patches remplacé par `apply-ohos-qemu-patches.sh`, non testé) |
-| Build complet 7.0 | **échec** à 19:53 CET (relance 17:07, voir §7) : SDK terminé (26 702 / 26 702), puis ninja du produit `x86_64_virt` arrêté à 12 200 / 117 096 sur `libtiff_configure` (`cmake` introuvable). Pas d'images. Journaux : `build-results/20261206-1954/` |
+| Build complet 7.0 | **en cours** — relancé le 2026-12-06 à 23:23 CET (incrémental, SDK conservé) après installation de `cmake` et des outils hôte manquants (échec précédent 19:53 CET : `libtiff_configure`, `cmake` introuvable, journaux `build-results/20261206-1954/`). À 23:33 CET : ninja du produit 898 / 104 941 (reste à faire), aucune erreur. |
 
 ## 3. Versions
 - OpenHarmony : 7.0-Release (tag `OpenHarmony-v7.0-Release`), manifeste `https://gitcode.com/openharmony/manifest.git` (le manifeste 7.0 n'existe pas sur gitee). Verrou ohos-qemu : manifeste `f079c4ad9848f9cc4a9a4b3a3613ad8fbb142549`, 519 projets.
@@ -56,11 +56,12 @@ Preuves : `docs/img/`, `tests-logs/`.
 - **2026-12-06 13:41** : relance du build après sync `default,ohos:standard` ; keepalive WSL+tmux ; publication auto à la fin si succès.
 - **2026-12-06 13:43** : ISO v2 aussi publiée en un seul `.xz` < 2 GiB (recommandé) ; les `.part-*` restent en repli.
 - **2026-12-06 14:01** : miroir Internet Archive en ligne (item `harmonyos-x64-v2-preview`). SourceForge en ligne (projet `harmonyos-x64`, dossier `v2-preview`). Les workflows/04-publish poussent vers IA si les secrets `IA_ACCESS_KEY` / `IA_SECRET_KEY` sont définis (à créer à la main, voir `docs/mirrors.md`).
+- **2026-12-06 23:20** : outils hôte ajoutés (`cmake`, `ninja-build`, `meson`, `libtool-bin`, `texinfo`, `nasm`, `yasm`, `gettext`/`autopoint`, `help2man`, `re2c`, `swig`, `device-tree-compiler`, `xxd`, `default-jdk`… + liste officielle Ubuntu 22.04 d'OpenHarmony) dans `01-prereqs.sh` ; contrôle/installation automatique des outils manquants dans `06-apply-fixes.sh` (F3).
 - **2026-12-06 17:05** : correctifs build 7.0 (`hp-build/06-apply-fixes.sh`) : `/bin/sh` → bash (cause de l'échec musl Cortex-M) et rétroportage de la feature audio `drivers_peripheral_audio_vendor_alsa_path` depuis `drivers_peripheral` master (audio ALSA conservé, pas désactivé). `out/sdk` nettoyé une fois, ccache conservé.
 - Pas de runner auto-hébergé enregistré sans accord explicite du propriétaire.
 
 ## 7. Build complet sur le HP (WSL2)
-**Statut HP au 2026-12-06 19:54 Europe/Paris :** **échec** à 19:53 CET (`BUILD_EXIT=1`, `BUILD_WRAPPER_EXIT=1`). Le SDK 7.0 s'est terminé (26 702 / 26 702), puis le ninja du produit `x86_64_virt` a échoué à 12 200 / 117 096. Aucun processus `ninja` / `build.sh` en cours. Images absentes (`out/x86_64_virt/packages/phone/images/`). Arbre source ~121 Go. Espace disque WSL : 15 % utilisés, 817 Go libres sur 1 007 Go. Historique de l'échec de 15:14 ci-dessous.
+**Statut HP au 2026-12-06 23:33 Europe/Paris :** **build en cours** (relance 23:23:07 CET). Le SDK, déjà terminé, n'est pas refait ; le ninja du produit `x86_64_virt` compte 104 941 cibles restantes (build incrémental) et en est à 898, sans erreur. `05-wait-and-publish` (une seule instance) attend le résultat. Précédent : échec 19:53 CET (`cmake` absent). Historique de l'échec de 15:14 ci-dessous.
 - Sync initiale le **6/12/2026 à 12:30** (tag `OpenHarmony-v7.0-Release`) ; succès avant 13:03 ; LFS 13:03–13:15 ; prébuilts OK, `SYNC_DONE` 13:24. Sync du groupe complémentaire : `GROUP_SYNC_DONE` 13:46.
 - **Échec 13:26** : `./build.sh --product-name x86_64_virt` (le nom de produit est **correct** : `vendor/ohemu/qemu_x86_64_linux_full/config.json` définit `product_name=x86_64_virt`). Erreur LOAD : `find component harfbuzz failed` (puis, pour le sous-build `ohos-sdk`, `ace_engine_lite`). Cause : `repo init -g ohos:standard` **exclut le groupe `default`**, donc `third_party/harfbuzz` et `foundation/arkui/ace_engine_lite` (groupes `default,ohos:mini,ohos:small` uniquement) n'avaient pas été synchronisés. `03-build.sh` avait en plus enregistré `BUILD_EXIT=0` alors que le journal contenait `=====build error=====` (`build.sh` renvoie 0 même en échec ; pas d'images).
 - **Correctifs** : `repo init -g default,ohos:standard` puis `repo sync` (harfbuzz et ace_engine_lite présents) ; `03-build.sh` écrit le vrai statut dans `~/ohos-logs/build.exit` (journal + présence de `system.img`) ; 04/05 ne publient d'images qu'en cas de succès.
@@ -72,10 +73,12 @@ Preuves : `docs/img/`, `tests-logs/`.
 - **Relance 17:07:51 CET** (tmux `ohos`, keepalive WSL et anti-veille actifs). `05-wait-and-publish` démarré trop tôt a republié à 17:07 les journaux de l'échec de 15:14 (`build-results/20261206-1707`, supprimé ensuite car doublon) ; relancé à 17:22 CET, il attend le vrai résultat (images publiées seulement si succès). À 17:20 CET : SDK à 19 556 / 26 702, aucune erreur.
 - **Suivi 17:49 CET** : `ninja -C out/sdk build_ohos_sdk` toujours actif (environ 39 min), avec `./build.sh --product-name x86_64_virt --ccache` et `03-build.sh` dans tmux `ohos` (fenêtres keep / build / publish). Progression SDK **20 636 / 26 702** (~77 %), au-delà des 20 560 cibles où le build de 15:14 avait échoué. clang++ actif ; pas de `build.exit` ; pas d'images ; pas de nouvelle erreur `FAILED` / `[OHOS ERROR]` depuis la relance (les erreurs encore présentes dans le journal datent de 15:14). Disque WSL : 15 % utilisés, 822 Go libres sur 1 007 Go.
 - **Échec 19:53 CET** : le sous-build SDK a réussi (`[26702/26702] STAMP …/build_ohos_sdk.stamp`). Le ninja du produit `x86_64_virt` (117 096 cibles) a ensuite échoué à **12 200 / 117 096** sur `ACTION //third_party/libtiff:libtiff_configure` : `FAILED: [code=127]`, `third_party/libtiff/install.sh` ligne 19 : `cmake: command not found`. Détail : `out/x86_64_virt/error.log`. Pas d'images. Le waiter de publication a déposé les journaux dans `build-results/20261206-1954/` (19:54 CET) puis s'est arrêté.
+- **Correctif 23:20 CET** : `cmake` absent de l'hôte (OpenHarmony livre `prebuilts/cmake/linux-x86/bin/cmake` 3.28.2, mais hors `PATH`, et `third_party/libtiff/install.sh` appelle `cmake` du `PATH`). Installé via apt (`cmake` 3.22.1) avec les autres outils hôte manquants (`ninja`, `meson`, `libtool`, `makeinfo`, `nasm`, `yasm`, `msgfmt`, `autopoint`, `help2man`, `re2c`, `swig`, `dtc`, `xxd`) et la liste officielle de paquets Ubuntu 22.04. Vérifié : `ninja … obj/third_party/libtiff/libtiff_configure.stamp` seul réussit (autogen + configure + cmake). Scan des scripts `.sh` appelés par le graphe ninja du produit : plus aucun outil hôte manquant identifié.
+- **Relance 23:23:07 CET** via `start-persistent-build.sh` (`START_PUBLISH=1`) : tmux `ohos` (keep / build / publish), un seul `05-wait-and-publish`, keepalive WSL et anti-veille actifs. À 23:33 CET : ninja produit 898 / 104 941, aucune ligne `FAILED`.
 - Arrêt keepalive WSL : créer `C:\Users\HP\ohos-build-logs\STOP-WSL`.
 
 ## 8. Prochaines étapes
-1. Relancer le build complet 7.0 après installation de `cmake` sur l'hôte WSL (échec 19:53 CET : `libtiff_configure`, `cmake: command not found`), récupérer les images et le noyau exact, regarder si `renderD128` est possible avec vgem/i915/amdgpu.
+1. Suivre le build relancé à 23:23 CET (après installation de `cmake`), récupérer les images et le noyau exact, regarder si `renderD128` est possible avec vgem/i915/amdgpu.
 2. Reconstruire l'ISO avec ce noyau (+ correctif anti-formatage, à reporter dans le `vendor` si le build l'embarque), retester la matrice.
 3. Authentifier `gh` sur le HP pour publier journaux et images ; **accord du propriétaire requis** avant d'enregistrer un runner auto-hébergé (`full-ohos-build-selfhosted.yml`).
 4. Valider `kernel-and-iso.yml` en exécution réelle sur GitHub Actions.

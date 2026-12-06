@@ -8,6 +8,8 @@
 #      (ALSA vendor glue in //device/qemu/common/virt_full/audio_alsa) but the 7.0
 #      drivers_peripheral_audio part does not declare it -> hb LOAD error 2006.
 #      Backport from drivers_peripheral master: declare the feature and use it.
+#  F3: host tools needed by product-build actions (third_party/libtiff/install.sh calls cmake:
+#      'cmake: command not found' at [12200/117096] on 2026-12-06). Install any missing one.
 set -eu
 ROOT=${ROOT:-$HOME/ohos}
 cd "$ROOT"
@@ -22,6 +24,22 @@ if [ "$(readlink -f /bin/sh)" != "/usr/bin/bash" ] && [ "$(readlink -f /bin/sh)"
   mkdir -p "$HOME/ohos-logs"; touch "$HOME/ohos-logs/.clean-sdk-once"
 else
   echo "F1: /bin/sh already bash"
+fi
+
+# ---- F3 ----
+declare -A PKG=([cmake]=cmake [ninja]=ninja-build [meson]=meson [libtool]=libtool-bin [makeinfo]=texinfo
+  [nasm]=nasm [yasm]=yasm [msgfmt]=gettext [autopoint]=autopoint [help2man]=help2man [re2c]=re2c [swig]=swig
+  [dtc]=device-tree-compiler [xxd]=xxd [mksquashfs]=squashfs-tools [xorriso]=xorriso [mcopy]=mtools
+  [mkfs.vfat]=dosfstools [genext2fs]=genext2fs [autoreconf]=autoconf [automake]=automake [pkg-config]=pkg-config
+  [gperf]=gperf [bison]=bison [flex]=flex [m4]=m4 [ruby]=ruby [javac]=default-jdk [perl]=perl [patch]=patch)
+missing=""
+for t in "${!PKG[@]}"; do command -v "$t" >/dev/null 2>&1 || missing="$missing ${PKG[$t]}"; done
+if [ -n "$missing" ]; then
+  echo "F3: installing missing host tools:$missing"
+  sudo DEBIAN_FRONTEND=noninteractive apt-get update -q >/dev/null
+  sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends $missing
+else
+  echo "F3: host tools ok"
 fi
 
 # ---- F2 ----
