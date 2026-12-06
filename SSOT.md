@@ -1,6 +1,6 @@
 # SSOT — source unique de vérité (harmonyos-x64)
 
-**Dernière synchronisation du dépôt :** 2026-12-06 23:33 CET
+**Dernière synchronisation du dépôt :** 2026-12-07 00:01 CET
 Heures en Europe/Paris (CET, UTC+1). Détails historiques : `docs/NOTES-STATUS.md`.
 
 ## 1. Objectif et périmètre
@@ -18,7 +18,7 @@ ISO **OpenHarmony 7.0 x86_64** installable, démarrant en **BIOS et UEFI**, d'ab
 | Miroir IA | https://archive.org/details/harmonyos-x64-v2-preview (disponible, 6/12/2026) |
 | Miroir SourceForge | https://sourceforge.net/projects/harmonyos-x64/files/v2-preview/ (disponible, 6/12/2026) |
 | Workflows | `kernel-and-iso.yml` (runner GitHub, non validé en conditions réelles ; se déclenche par `workflow_dispatch` ou par tag `build-v*` — le tag `v2-preview` a déclenché un run par erreur, annulé, déclencheur corrigé) ; `full-ohos-build-selfhosted.yml` (runner auto-hébergé **non enregistré**, TODO des patches remplacé par `apply-ohos-qemu-patches.sh`, non testé) |
-| Build complet 7.0 | **en cours** — relancé le 2026-12-06 à 23:23 CET (incrémental, SDK conservé) après installation de `cmake` et des outils hôte manquants (échec précédent 19:53 CET : `libtiff_configure`, `cmake` introuvable, journaux `build-results/20261206-1954/`). À 23:33 CET : ninja du produit 898 / 104 941 (reste à faire), aucune erreur. |
+| Build complet 7.0 | **en cours** — relancé le 2026-12-06 à 23:23 CET (incrémental, SDK conservé) après installation de `cmake` et des outils hôte manquants (échec précédent 19:53 CET : `libtiff_configure`, `cmake` introuvable, journaux `build-results/20261206-1954/`). À 00:00 CET le 7/12 : ninja du produit 2 418 / 104 941 (~2 %), aucune erreur. |
 
 ## 3. Versions
 - OpenHarmony : 7.0-Release (tag `OpenHarmony-v7.0-Release`), manifeste `https://gitcode.com/openharmony/manifest.git` (le manifeste 7.0 n'existe pas sur gitee). Verrou ohos-qemu : manifeste `f079c4ad9848f9cc4a9a4b3a3613ad8fbb142549`, 519 projets.
@@ -61,7 +61,7 @@ Preuves : `docs/img/`, `tests-logs/`.
 - Pas de runner auto-hébergé enregistré sans accord explicite du propriétaire.
 
 ## 7. Build complet sur le HP (WSL2)
-**Statut HP au 2026-12-06 23:33 Europe/Paris :** **build en cours** (relance 23:23:07 CET). Le SDK, déjà terminé, n'est pas refait ; le ninja du produit `x86_64_virt` compte 104 941 cibles restantes (build incrémental) et en est à 898, sans erreur. `05-wait-and-publish` (une seule instance) attend le résultat. Précédent : échec 19:53 CET (`cmake` absent). Historique de l'échec de 15:14 ci-dessous.
+**Statut HP au 2026-12-07 00:00 Europe/Paris :** **build en cours** (relance 23:23:07 CET le 6/12). Le SDK, déjà terminé, n'est pas refait ; le ninja du produit `x86_64_virt` compte 104 941 cibles restantes (build incrémental) et en est à 2 418, sans erreur. `05-wait-and-publish` (une seule instance) attend le résultat. Précédent : échec 19:53 CET (`cmake` absent). Historique de l'échec de 15:14 ci-dessous.
 - Sync initiale le **6/12/2026 à 12:30** (tag `OpenHarmony-v7.0-Release`) ; succès avant 13:03 ; LFS 13:03–13:15 ; prébuilts OK, `SYNC_DONE` 13:24. Sync du groupe complémentaire : `GROUP_SYNC_DONE` 13:46.
 - **Échec 13:26** : `./build.sh --product-name x86_64_virt` (le nom de produit est **correct** : `vendor/ohemu/qemu_x86_64_linux_full/config.json` définit `product_name=x86_64_virt`). Erreur LOAD : `find component harfbuzz failed` (puis, pour le sous-build `ohos-sdk`, `ace_engine_lite`). Cause : `repo init -g ohos:standard` **exclut le groupe `default`**, donc `third_party/harfbuzz` et `foundation/arkui/ace_engine_lite` (groupes `default,ohos:mini,ohos:small` uniquement) n'avaient pas été synchronisés. `03-build.sh` avait en plus enregistré `BUILD_EXIT=0` alors que le journal contenait `=====build error=====` (`build.sh` renvoie 0 même en échec ; pas d'images).
 - **Correctifs** : `repo init -g default,ohos:standard` puis `repo sync` (harfbuzz et ace_engine_lite présents) ; `03-build.sh` écrit le vrai statut dans `~/ohos-logs/build.exit` (journal + présence de `system.img`) ; 04/05 ne publient d'images qu'en cas de succès.
@@ -75,6 +75,7 @@ Preuves : `docs/img/`, `tests-logs/`.
 - **Échec 19:53 CET** : le sous-build SDK a réussi (`[26702/26702] STAMP …/build_ohos_sdk.stamp`). Le ninja du produit `x86_64_virt` (117 096 cibles) a ensuite échoué à **12 200 / 117 096** sur `ACTION //third_party/libtiff:libtiff_configure` : `FAILED: [code=127]`, `third_party/libtiff/install.sh` ligne 19 : `cmake: command not found`. Détail : `out/x86_64_virt/error.log`. Pas d'images. Le waiter de publication a déposé les journaux dans `build-results/20261206-1954/` (19:54 CET) puis s'est arrêté.
 - **Correctif 23:20 CET** : `cmake` absent de l'hôte (OpenHarmony livre `prebuilts/cmake/linux-x86/bin/cmake` 3.28.2, mais hors `PATH`, et `third_party/libtiff/install.sh` appelle `cmake` du `PATH`). Installé via apt (`cmake` 3.22.1) avec les autres outils hôte manquants (`ninja`, `meson`, `libtool`, `makeinfo`, `nasm`, `yasm`, `msgfmt`, `autopoint`, `help2man`, `re2c`, `swig`, `dtc`, `xxd`) et la liste officielle de paquets Ubuntu 22.04. Vérifié : `ninja … obj/third_party/libtiff/libtiff_configure.stamp` seul réussit (autogen + configure + cmake). Scan des scripts `.sh` appelés par le graphe ninja du produit : plus aucun outil hôte manquant identifié.
 - **Relance 23:23:07 CET** via `start-persistent-build.sh` (`START_PUBLISH=1`) : tmux `ohos` (keep / build / publish), un seul `05-wait-and-publish`, keepalive WSL et anti-veille actifs. À 23:33 CET : ninja produit 898 / 104 941, aucune ligne `FAILED`.
+- **Suivi 00:00 CET le 7/12** : ninja produit toujours actif (~37 min), avec `./build.sh --product-name x86_64_virt --ccache` (PID 269875) et ninja PID 275939 (`ninja -C out/x86_64_virt images`). Progression **2 418 / 104 941** (~2,3 %), contre 898 à 23:33. Compilation en cours dans `arkcompiler/runtime_core`. Pas de `build.exit` ; pas d'images (répertoire `out/x86_64_virt/packages/phone/images/` encore absent) ; 0 ligne `FAILED` / `[OHOS ERROR]` depuis la relance. Disque WSL : 15 % utilisés, 814 Go libres sur 1 007 Go. `cmake` est présent dans le PATH (`/usr/bin/cmake`). tmux `ohos` : keep / build / publish.
 - Arrêt keepalive WSL : créer `C:\Users\HP\ohos-build-logs\STOP-WSL`.
 
 ## 8. Prochaines étapes
