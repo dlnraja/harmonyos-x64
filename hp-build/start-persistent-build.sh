@@ -21,6 +21,7 @@ if pgrep -f '/hp-build/05-wait-and-publish.sh' >/dev/null; then
 else
   # only start 05 after the caller asks (env START_PUBLISH=1) so we can wait until ninja is up
   if [ "${START_PUBLISH:-0}" = 1 ]; then
+    sleep 15  # let 03 remove the previous build.exit first
     tmux kill-window -t ohos:publish 2>/dev/null || true
     tmux new-window -t ohos -n publish "bash /home/ohos/hp-build/05-wait-and-publish.sh >> /home/ohos/ohos-logs/publish-wait.log 2>&1; exec bash"
     echo "started 05-wait-and-publish.sh in tmux session ohos:publish"

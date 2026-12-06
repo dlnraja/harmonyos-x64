@@ -1,0 +1,86 @@
+diff --git a/audio/audio.gni b/audio/audio.gni
+index a9ac71ffc..48f62ed02 100644
+--- a/audio/audio.gni
++++ b/audio/audio.gni
+@@ -26,6 +26,7 @@ declare_args() {
+   drivers_peripheral_audio_feature_hisysevent_enable = true
+   drivers_peripheral_audio_feature_frame_ec = false
+   drivers_peripheral_audio_feature_reclaim_memory = false
++  drivers_peripheral_audio_vendor_alsa_path = ""
+ }
+ 
+ if (defined(ohos_lite)) {
+diff --git a/audio/bundle.json b/audio/bundle.json
+index 4645f244e..d2f18d741 100755
+--- a/audio/bundle.json
++++ b/audio/bundle.json
+@@ -31,7 +31,8 @@
+             "drivers_peripheral_audio_feature_hitrace_enable",
+             "drivers_peripheral_audio_feature_hisysevent_enable",
+ 			"drivers_peripheral_audio_feature_frame_ec",
+-            "drivers_peripheral_audio_feature_reclaim_memory"
++            "drivers_peripheral_audio_feature_reclaim_memory",
++            "drivers_peripheral_audio_vendor_alsa_path"
+         ],
+         "adapted_system_type": ["standard", "small"],
+         "rom": "1035KB",
+diff --git a/audio/hdi_service/supportlibs/BUILD.gn b/audio/hdi_service/supportlibs/BUILD.gn
+index 896a29815..f6ab05b10 100644
+--- a/audio/hdi_service/supportlibs/BUILD.gn
++++ b/audio/hdi_service/supportlibs/BUILD.gn
+@@ -82,7 +82,11 @@ if (defined(ohos_lite)) {
+         sources +=
+             [ "$hdf_audio_path/supportlibs/alsa_adapter/src/vendor_capture.c" ]
+       } else {
+-        sources += [ "//device/board/${product_company}/${device_name}/audio_alsa/vendor_capture.c" ]
++        if (drivers_peripheral_audio_vendor_alsa_path != "") {
++          sources += [ "${drivers_peripheral_audio_vendor_alsa_path}/vendor_capture.c" ]
++        } else {
++          sources += [ "//device/board/${product_company}/${device_name}/audio_alsa/vendor_capture.c" ]
++        }
+       }
+     } else {
+       sources += [
+@@ -100,8 +104,12 @@ if (defined(ohos_lite)) {
+     if (drivers_peripheral_audio_feature_alsa_lib) {
+       include_dirs += [ "$hdf_audio_path/supportlibs/alsa_adapter/include" ]
+       if (!defined(is_emulator) || !is_emulator) {
+-        include_dirs +=
+-            [ "//device/board/${product_company}/${device_name}/audio_alsa" ]
++        if (drivers_peripheral_audio_vendor_alsa_path != "") {
++          include_dirs += [ drivers_peripheral_audio_vendor_alsa_path ]
++        } else {
++          include_dirs +=
++              [ "//device/board/${product_company}/${device_name}/audio_alsa" ]
++        }
+       }
+     } else {
+       include_dirs += [ "$hdf_audio_path/supportlibs/adm_adapter/include" ]
+@@ -160,7 +168,11 @@ if (defined(ohos_lite)) {
+         sources +=
+             [ "$hdf_audio_path/supportlibs/alsa_adapter/src/vendor_render.c" ]
+       } else {
+-        sources += [ "//device/board/${product_company}/${device_name}/audio_alsa/vendor_render.c" ]
++        if (drivers_peripheral_audio_vendor_alsa_path != "") {
++          sources += [ "${drivers_peripheral_audio_vendor_alsa_path}/vendor_render.c" ]
++        } else {
++          sources += [ "//device/board/${product_company}/${device_name}/audio_alsa/vendor_render.c" ]
++        }
+       }
+     } else {
+       sources += [
+@@ -179,8 +191,12 @@ if (defined(ohos_lite)) {
+     if (drivers_peripheral_audio_feature_alsa_lib) {
+       include_dirs += [ "$hdf_audio_path/supportlibs/alsa_adapter/include" ]
+       if (!defined(is_emulator) || !is_emulator) {
+-        include_dirs +=
+-            [ "//device/board/${product_company}/${device_name}/audio_alsa" ]
++        if (drivers_peripheral_audio_vendor_alsa_path != "") {
++          include_dirs += [ drivers_peripheral_audio_vendor_alsa_path ]
++        } else {
++          include_dirs +=
++              [ "//device/board/${product_company}/${device_name}/audio_alsa" ]
++        }
+       }
+     } else {
+       include_dirs += [ "$hdf_audio_path/supportlibs/adm_adapter/include" ]

@@ -10,6 +10,8 @@ cd "$ROOT"
 URL=${URL:-https://gitcode.com/openharmony/manifest.git}
 TAG=${TAG:-OpenHarmony-v7.0-Release}
 
+# drop the previous result at once so 05-wait-and-publish cannot pick up a stale build.exit
+rm -f $LOG/build.exit
 echo "[$(date)] 03-build waiting for SYNC_DONE" >> $LOG/build.log
 until grep -q SYNC_DONE $LOG/sync.log 2>/dev/null; do sleep 120; done
 if ! grep -q PREBUILTS_OK $LOG/sync.log; then
@@ -47,8 +49,16 @@ sed -i -e '/CPU_SUP_AMD\$/s/^/true #pc# /' -e '/CPU_SUP_HYGON\$/s/^/true #pc# /'
 sed -i -e 's/--disable CPU_SUP_HYGON/--enable CPU_SUP_HYGON/' -e 's/--disable CPU_SUP_AMD/--enable CPU_SUP_AMD --enable DRM_VGEM/' $K/build_kernel.sh
 diff -u $K/build_kernel.sh.orig $K/build_kernel.sh >> $LOG/build.log || true
 
-# leftover LOAD output from the failed run; compile never started
-rm -rf out/preloader out/sdk out/x86_64_virt/build_configs || true
+# 7.0 fixes: /bin/sh=bash (musl porting.sh) + drivers_peripheral_audio vendor_alsa_path feature
+bash $HOME/hp-build/06-apply-fixes.sh >> $LOG/build.log 2>&1 || { echo "[$(date)] 06-apply-fixes failed" >> $LOG/build.log; echo 1 > $LOG/build.exit; exit 1; }
+
+# preloader/build_configs are regenerated at each LOAD. out/sdk is kept (ccache + ninja incremental)
+# unless 06 switched /bin/sh away from dash (outputs made under dash are suspect) or CLEAN_SDK=1.
+rm -rf out/preloader out/x86_64_virt/build_configs || true
+if [ -f $LOG/.clean-sdk-once ] || [ "${CLEAN_SDK:-0}" = 1 ]; then
+  echo "[$(date)] cleaning out/sdk (generated with /bin/sh=dash)" >> $LOG/build.log
+  rm -rf out/sdk && rm -f $LOG/.clean-sdk-once
+fi
 
 echo "[$(date)] build start" >> $LOG/build.log
 rm -f $LOG/build.exit

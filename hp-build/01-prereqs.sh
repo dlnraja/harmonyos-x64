@@ -14,4 +14,9 @@ curl -fsSL https://gitee.com/oschina/repo/raw/fork_flow/repo-py3 -o /usr/local/b
   curl -fsSL https://storage.googleapis.com/git-repo-downloads/repo -o /usr/local/bin/repo
 chmod +x /usr/local/bin/repo
 pip3 install -q requests 'setuptools<70' kconfiglib pycryptodome ecdsa || true
+# OpenHarmony exige /bin/sh = bash (porting.sh de musl sans shebang : sous dash, l'override cortex_m
+# de crtplus.c est sauté et le SDK échoue sur __aeabi_unwind_cpp_pr0).
+echo "dash dash/sh boolean false" | debconf-set-selections
+dpkg-reconfigure dash || true
+[ "$(readlink -f /bin/sh)" = /usr/bin/bash ] || ln -sf bash /bin/sh
 echo PREREQS_OK

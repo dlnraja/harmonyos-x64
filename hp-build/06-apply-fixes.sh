@@ -1,0 +1,73 @@
+#!/bin/bash
+# Idempotent fixes for OpenHarmony-v7.0-Release x86_64_virt builds (harmonyos-x64).
+#  F1: /bin/sh must be bash (official OpenHarmony prerequisite). With dash,
+#      third_party/musl/scripts/porting.sh (no shebang, uses `[ == ]`) silently
+#      skips the cortex_m crtplus.c override -> SDK libc.so (ohos_clang_cortex_m)
+#      fails: undefined symbol __aeabi_unwind_cpp_pr0 (from crtn.o/crtplus.c).
+#  F2: vendor/ohemu/virt/virt_common*.json sets drivers_peripheral_audio_vendor_alsa_path
+#      (ALSA vendor glue in //device/qemu/common/virt_full/audio_alsa) but the 7.0
+#      drivers_peripheral_audio part does not declare it -> hb LOAD error 2006.
+#      Backport from drivers_peripheral master: declare the feature and use it.
+set -eu
+ROOT=${ROOT:-$HOME/ohos}
+cd "$ROOT"
+
+# ---- F1 ----
+if [ "$(readlink -f /bin/sh)" != "/usr/bin/bash" ] && [ "$(readlink -f /bin/sh)" != "/bin/bash" ]; then
+  echo "dash dash/sh boolean false" | sudo debconf-set-selections || true
+  sudo DEBIAN_FRONTEND=noninteractive dpkg-reconfigure dash >/dev/null 2>&1 || true
+  [ "$(readlink -f /bin/sh)" = "/usr/bin/bash" ] || sudo ln -sf bash /bin/sh
+  echo "F1: /bin/sh -> $(readlink -f /bin/sh)"
+  # outputs generated while /bin/sh was dash are suspect: ask 03-build to clean out/sdk once
+  mkdir -p "$HOME/ohos-logs"; touch "$HOME/ohos-logs/.clean-sdk-once"
+else
+  echo "F1: /bin/sh already bash"
+fi
+
+# ---- F2 ----
+A=drivers/peripheral/audio
+python3 - "$A" <<'PY'
+import sys, re, json, io
+a = sys.argv[1]
+feat = "drivers_peripheral_audio_vendor_alsa_path"
+# bundle.json: add feature
+p = f"{a}/bundle.json"; s = open(p, encoding="utf-8").read()
+if feat not in s:
+    s = s.replace('"drivers_peripheral_audio_feature_reclaim_memory"',
+                  '"drivers_peripheral_audio_feature_reclaim_memory",\n            "%s"' % feat, 1)
+    assert feat in s, "bundle.json anchor not found"
+    json.loads(s)
+    open(p, "w", encoding="utf-8").write(s); print("F2: bundle.json patched")
+# audio.gni: declare arg
+p = f"{a}/audio.gni"; s = open(p, encoding="utf-8").read()
+if feat not in s:
+    s = s.replace("  drivers_peripheral_audio_feature_reclaim_memory = false\n",
+                  "  drivers_peripheral_audio_feature_reclaim_memory = false\n  %s = \"\"\n" % feat, 1)
+    assert feat in s, "audio.gni anchor not found"
+    open(p, "w", encoding="utf-8").write(s); print("F2: audio.gni patched")
+# BUILD.gn: use vendor path for sources + include dir (as drivers_peripheral master)
+p = f"{a}/hdi_service/supportlibs/BUILD.gn"; s = open(p, encoding="utf-8").read()
+if feat not in s:
+    n = 0
+    for kind in ("capture", "render"):
+        old = ('        sources += [ "//device/board/${product_company}/${device_name}/audio_alsa/vendor_%s.c" ]\n' % kind)
+        new = ('        if (%s != "") {\n'
+               '          sources += [ "${%s}/vendor_%s.c" ]\n'
+               '        } else {\n'
+               '          sources += [ "//device/board/${product_company}/${device_name}/audio_alsa/vendor_%s.c" ]\n'
+               '        }\n') % (feat, feat, kind, kind)
+        if old in s:
+            s = s.replace(old, new, 1); n += 1
+    old_inc = ('        include_dirs +=\n'
+               '            [ "//device/board/${product_company}/${device_name}/audio_alsa" ]\n')
+    new_inc = ('        if (%s != "") {\n'
+               '          include_dirs += [ %s ]\n'
+               '        } else {\n'
+               '          include_dirs +=\n'
+               '              [ "//device/board/${product_company}/${device_name}/audio_alsa" ]\n'
+               '        }\n') % (feat, feat)
+    m = s.count(old_inc); s = s.replace(old_inc, new_inc)
+    assert n == 2 and m == 2, "BUILD.gn anchors not found (%d,%d)" % (n, m)
+    open(p, "w", encoding="utf-8").write(s); print("F2: supportlibs/BUILD.gn patched")
+print("F2: ok")
+PY

@@ -1,6 +1,6 @@
 # SSOT — source unique de vérité (harmonyos-x64)
 
-**Dernière synchronisation du dépôt :** 2026-12-06 16:54 CET
+**Dernière synchronisation du dépôt :** 2026-12-06 17:22 CET
 Heures en Europe/Paris (CET, UTC+1). Détails historiques : `docs/NOTES-STATUS.md`.
 
 ## 1. Objectif et périmètre
@@ -18,7 +18,7 @@ ISO **OpenHarmony 7.0 x86_64** installable, démarrant en **BIOS et UEFI**, d'ab
 | Miroir IA | https://archive.org/details/harmonyos-x64-v2-preview (disponible, 6/12/2026) |
 | Miroir SourceForge | https://sourceforge.net/projects/harmonyos-x64/files/v2-preview/ (disponible, 6/12/2026) |
 | Workflows | `kernel-and-iso.yml` (runner GitHub, non validé en conditions réelles ; se déclenche par `workflow_dispatch` ou par tag `build-v*` — le tag `v2-preview` a déclenché un run par erreur, annulé, déclencheur corrigé) ; `full-ohos-build-selfhosted.yml` (runner auto-hébergé **non enregistré**, TODO des patches remplacé par `apply-ohos-qemu-patches.sh`, non testé) |
-| Build complet 7.0 | **échec** le 6/12/2026 à 15:14 CET (voir §7) ; pas d'images produites |
+| Build complet 7.0 | échec le 6/12/2026 à 15:14 CET ; causes trouvées et corrigées ; **relancé à 17:07 CET** (voir §7) ; pas encore d'images |
 
 ## 3. Versions
 - OpenHarmony : 7.0-Release (tag `OpenHarmony-v7.0-Release`), manifeste `https://gitcode.com/openharmony/manifest.git` (le manifeste 7.0 n'existe pas sur gitee). Verrou ohos-qemu : manifeste `f079c4ad9848f9cc4a9a4b3a3613ad8fbb142549`, 519 projets.
@@ -56,20 +56,24 @@ Preuves : `docs/img/`, `tests-logs/`.
 - **2026-12-06 13:41** : relance du build après sync `default,ohos:standard` ; keepalive WSL+tmux ; publication auto à la fin si succès.
 - **2026-12-06 13:43** : ISO v2 aussi publiée en un seul `.xz` < 2 GiB (recommandé) ; les `.part-*` restent en repli.
 - **2026-12-06 14:01** : miroir Internet Archive en ligne (item `harmonyos-x64-v2-preview`). SourceForge en ligne (projet `harmonyos-x64`, dossier `v2-preview`). Les workflows/04-publish poussent vers IA si les secrets `IA_ACCESS_KEY` / `IA_SECRET_KEY` sont définis (à créer à la main, voir `docs/mirrors.md`).
+- **2026-12-06 17:05** : correctifs build 7.0 (`hp-build/06-apply-fixes.sh`) : `/bin/sh` → bash (cause de l'échec musl Cortex-M) et rétroportage de la feature audio `drivers_peripheral_audio_vendor_alsa_path` depuis `drivers_peripheral` master (audio ALSA conservé, pas désactivé). `out/sdk` nettoyé une fois, ccache conservé.
 - Pas de runner auto-hébergé enregistré sans accord explicite du propriétaire.
 
 ## 7. Build complet sur le HP (WSL2)
-**Statut HP au 2026-12-06 16:51 Europe/Paris :** phase **échec**. Le build relancé à 13:46 s'est arrêté à **15:14 CET** (`BUILD_EXIT=1`, `BUILD_WRAPPER_EXIT=1`). Aucun processus `ninja` / `build.sh` en cours. Images absentes (`out/x86_64_virt/packages/phone/images/`). Arbre source ~121 Go. Espace disque WSL : ~14 % utilisés, ~825 Go libres.
+**Statut HP au 2026-12-06 17:20 Europe/Paris :** **relancé** (SDK en cours). Historique : Le build relancé à 13:46 s'est arrêté à **15:14 CET** (`BUILD_EXIT=1`, `BUILD_WRAPPER_EXIT=1`). Aucun processus `ninja` / `build.sh` en cours. Images absentes (`out/x86_64_virt/packages/phone/images/`). Arbre source ~121 Go. Espace disque WSL : ~14 % utilisés, ~825 Go libres.
 - Sync initiale le **6/12/2026 à 12:30** (tag `OpenHarmony-v7.0-Release`) ; succès avant 13:03 ; LFS 13:03–13:15 ; prébuilts OK, `SYNC_DONE` 13:24. Sync du groupe complémentaire : `GROUP_SYNC_DONE` 13:46.
 - **Échec 13:26** : `./build.sh --product-name x86_64_virt` (le nom de produit est **correct** : `vendor/ohemu/qemu_x86_64_linux_full/config.json` définit `product_name=x86_64_virt`). Erreur LOAD : `find component harfbuzz failed` (puis, pour le sous-build `ohos-sdk`, `ace_engine_lite`). Cause : `repo init -g ohos:standard` **exclut le groupe `default`**, donc `third_party/harfbuzz` et `foundation/arkui/ace_engine_lite` (groupes `default,ohos:mini,ohos:small` uniquement) n'avaient pas été synchronisés. `03-build.sh` avait en plus enregistré `BUILD_EXIT=0` alors que le journal contenait `=====build error=====` (`build.sh` renvoie 0 même en échec ; pas d'images).
 - **Correctifs** : `repo init -g default,ohos:standard` puis `repo sync` (harfbuzz et ace_engine_lite présents) ; `03-build.sh` écrit le vrai statut dans `~/ohos-logs/build.exit` (journal + présence de `system.img`) ; 04/05 ne publient d'images qu'en cas de succès.
 - **Relance 13:41–13:46 CET** dans une session `tmux` `ohos` (fenêtres keep / build / publish), plus `wsl.exe … sleep infinity` (`ohos-keepalive`) et `wsl-keepalive.ps1` pour que la distro ne s'arrête plus sans session. Nouveau `build start` 13:46:43.
 - **Compilation constatée 14:51** : `ninja -C out/sdk build_ohos_sdk` en cours (26 702 cibles, ~8 430 déjà faites à 14:51, contre ~4 400 à 13:51). Le produit `x86_64_virt` devait suivre. Journal : `~/ohos-logs/build.log`.
 - **Échec 15:14 CET** : le sous-build SDK a échoué à 20 560 / 26 702 cibles (~77 %) lors du `SOLINK` de `libc.so` pour la cible `ohos_clang_cortex_m` (ARM Cortex-M33 / LiteOS) : `ld.lld: error: undefined symbol: __aeabi_unwind_cpp_pr0` (référencé depuis `crtn.o` / `crtplus.c` de musl). Détail : `out/sdk/error.log`. Le chargement du produit `x86_64_virt` a ensuite échoué (code 2006) : la feature `drivers_peripheral_audio_vendor_alsa_path` n'est pas supportée par la part `drivers_peripheral_audio`. Pas d'images produites. Le waiter de publication a déposé les journaux dans `build-results/20261206-1515/` (15:16 CET) puis s'est arrêté.
+- **Causes (analyse 17:00 CET)** : (1) `/bin/sh` était **dash** ; `third_party/musl/scripts/porting.sh` (sans shebang) teste `[ "$ARCH" == "cortex_m" ]`, ce qui échoue sous dash : le `crtplus.c` vide prévu pour Cortex-M n'était pas copié et la version Linux (avec tables `.ARM.exidx` → `__aeabi_unwind_cpp_pr0`) finissait dans `crtn.o`. (2) `vendor/ohemu/virt/virt_common*.json` utilise `drivers_peripheral_audio_vendor_alsa_path` (code vendeur ALSA dans `device/qemu/common/virt_full/audio_alsa`), feature présente sur `drivers_peripheral` master mais absente de la part 7.0.
+- **Correctifs** : `hp-build/06-apply-fixes.sh` (idempotent, appelé par `03-build.sh`) ; patch audio `hp-build/patches/drivers_peripheral_audio-vendor_alsa_path.patch` ; `01-prereqs.sh` configure aussi `/bin/sh` → bash ; `03-build.sh` ne vide plus `out/sdk` à chaque relance (seulement une fois après passage de dash à bash, ou `CLEAN_SDK=1`) et supprime l'ancien `build.exit` dès son démarrage. Vérifié avant relance : `build.sh --build-only-gn` du produit `x86_64_virt` réussit (LOAD + GN, 136 408 cibles) ; `porting.sh` produit maintenant un `crtplus.c` Cortex-M vide.
+- **Relance 17:07:51 CET** (tmux `ohos`, keepalive WSL et anti-veille actifs). `05-wait-and-publish` démarré trop tôt a republié à 17:07 les journaux de l'échec de 15:14 (`build-results/20261206-1707`, supprimé ensuite car doublon) ; relancé à 17:22 CET, il attend le vrai résultat (images publiées seulement si succès). À 17:20 CET : SDK à 19 556 / 26 702, aucune erreur.
 - Arrêt keepalive WSL : créer `C:\Users\HP\ohos-build-logs\STOP-WSL`.
 
 ## 8. Prochaines étapes
-1. Corriger l'échec du build complet 7.0 sur le HP (symbole `__aeabi_unwind_cpp_pr0` sur musl `ohos_clang_cortex_m` ; feature ALSA du produit `x86_64_virt`), relancer, récupérer les images et le noyau exact, regarder si `renderD128` est possible avec vgem/i915/amdgpu.
+1. Suivre le build complet 7.0 relancé le 6/12 à 17:07 CET (correctifs `06-apply-fixes.sh`), récupérer les images et le noyau exact, regarder si `renderD128` est possible avec vgem/i915/amdgpu.
 2. Reconstruire l'ISO avec ce noyau (+ correctif anti-formatage, à reporter dans le `vendor` si le build l'embarque), retester la matrice.
 3. Authentifier `gh` sur le HP pour publier journaux et images ; **accord du propriétaire requis** avant d'enregistrer un runner auto-hébergé (`full-ohos-build-selfhosted.yml`).
 4. Valider `kernel-and-iso.yml` en exécution réelle sur GitHub Actions.
