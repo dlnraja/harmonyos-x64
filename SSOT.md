@@ -1,6 +1,6 @@
 # SSOT — source unique de vérité (harmonyos-x64)
 
-**Dernière synchronisation du dépôt :** 2026-12-06 16:53 CET
+**Dernière synchronisation du dépôt :** 2026-12-06 16:54 CET
 Heures en Europe/Paris (CET, UTC+1). Détails historiques : `docs/NOTES-STATUS.md`.
 
 ## 1. Objectif et périmètre
