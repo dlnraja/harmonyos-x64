@@ -15,7 +15,7 @@ while :; do
   "$@" 2>"$err"
   rc=$?
   if [ "$rc" -ne 0 ] && [ "$n" -lt "$max" ] && { [ "$rc" -ge 128 ] || \
-     grep -qE "PLEASE submit a bug report|frontend command failed with exit code (13[0-9]|1[4-9][0-9])|Segmentation fault|Bus error|general protection|Illegal instruction" "$err"; }; then
+     grep -qE "PLEASE submit a bug report|frontend command failed with exit code (13[0-9]|1[4-9][0-9])|Segmentation fault|Bus error|general protection|Illegal instruction|failed due to signal" "$err"; }; then
     n=$((n+1))
     out=$(printf '%s\n' "$@" | grep -A1 -x -- '-o' | tail -1)
     echo "[$(date '+%F %T')] tool crash rc=$rc, retry $n/$max: ${out:-$1}" >> "$HOME/ohos-logs/clang-retry.log" 2>/dev/null

@@ -68,8 +68,12 @@ HP_JOBS=${HP_JOBS:-6}
 export NINJA_NESTED_JOBS=${NINJA_NESTED_JOBS:-4}
 export CMAKE_C_COMPILER_LAUNCHER=$HOME/hp-build/clang-retry.sh
 export CMAKE_CXX_COMPILER_LAUNCHER=$HOME/hp-build/clang-retry.sh
-HP_BUILD_RETRIES=${HP_BUILD_RETRIES:-3}
-CRASH_RE='PLEASE submit a bug report|frontend command failed with exit code 1[3-9][0-9]|Segmentation fault|Bus error|general protection|SyntaxError: Invalid or unexpected token'
+HP_BUILD_RETRIES=${HP_BUILD_RETRIES:-6}
+# F8: ninja/hb report a child killed by a signal as 256-N (SIGSEGV 11 -> 245, SIGBUS 249, SIGABRT 250,
+# SIGILL 252, SIGFPE 248, SIGKILL 247) or 128+N (139/135/134/132/136/137), often with no LLVM backtrace
+# (e.g. gcc_solink_wrapper.py / ld.lld GPF at 17:12 on 7/12 -> "FAILED: [code=245]", "ret_code: 245").
+SIG_CODES='245|247|248|249|250|252|132|134|135|136|137|139'
+CRASH_RE="PLEASE submit a bug report|frontend command failed with exit code 1[3-9][0-9]|Segmentation fault|Bus error|general protection|SyntaxError: Invalid or unexpected token|FAILED: \\[code=($SIG_CODES)\\]|ret_code: ($SIG_CODES)\\b|Killed signal|terminated by signal|failed due to signal|unable to execute command: (Segmentation|Bus|Aborted|Illegal)"
 echo "[$(date)] build start (HP_JOBS=$HP_JOBS NINJA_NESTED_JOBS=$NINJA_NESTED_JOBS retries=$HP_BUILD_RETRIES)" >> $LOG/build.log
 rm -f $LOG/build.exit
 ulimit -n 4096 || true
