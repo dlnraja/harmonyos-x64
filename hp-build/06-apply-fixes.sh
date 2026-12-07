@@ -20,6 +20,12 @@
 #      same command and the crash reproducer compile fine 4/4 alone, no OOM in dmesg. Workaround:
 #      ccache prefix_command -> ~/hp-build/clang-retry.sh retries a compile up to 2x only when the
 #      compiler crashes (set in /etc/ccache.conf, read whatever CCACHE_DIR hb uses).
+#  F6: crashes kept coming under load (clang SIGSEGV/SIGBUS in the nested LumeShaderCompiler /
+#      SPIRV-Tools-opt cmake build, lld GPF, node reading a corrupted typescript.js that is intact on
+#      disk) -> nested cmake compiles don't use ccache, so F5 never ran. 03-build.sh now exports
+#      CMAKE_C/CXX_COMPILER_LAUNCHER=clang-retry.sh, runs ninja with -j$HP_JOBS (6) and retries
+#      crashed passes. Here: patch LumeShaderCompiler/build.sh nested `ninja` to -j$NINJA_NESTED_JOBS
+#      and drop its CMakeCache once so the launcher is picked up (CMake reads it on first configure).
 set -eu
 ROOT=${ROOT:-$HOME/ohos}
 cd "$ROOT"
@@ -85,6 +91,30 @@ if [ -x "$W" ]; then
   fi
 else
   echo "F5: WARNING $W missing (copy hp-build/clang-retry.sh)"
+fi
+
+# ---- F6 ----
+LB=foundation/graphic/graphic_3d/lume/LumeBinaryCompile/LumeShaderCompiler/build.sh
+if [ -f "$LB" ] && ! grep -q 'harmonyos-x64 F6' "$LB"; then
+  python3 - "$LB" <<'PY'
+import sys
+p = sys.argv[1]; s = open(p, encoding="utf-8").read()
+old = "    ninja -C $PROJECT_DIR  -f build.ninja\n"
+new = ("    # harmonyos-x64 F6: bounded nested parallelism (default 4)\n"
+       "    ninja -j ${NINJA_NESTED_JOBS:-4} -C $PROJECT_DIR  -f build.ninja\n")
+assert old in s, "LumeShaderCompiler/build.sh anchor not found"
+open(p, "w", encoding="utf-8").write(s.replace(old, new, 1))
+PY
+  echo "F6: LumeShaderCompiler nested ninja -> -j\${NINJA_NESTED_JOBS:-4}"
+else
+  echo "F6: LumeShaderCompiler build.sh ok"
+fi
+LC=out/x86_64_virt/gen/foundation/graphic/graphic_3d/lume/LumeBinaryCompile/LumeShaderCompiler
+if [ -f "$LC/CMakeCache.txt" ] && ! grep -qs clang-retry "$LC/build.ninja"; then
+  rm -rf "$LC/CMakeCache.txt" "$LC/CMakeFiles"
+  echo "F6: LumeShaderCompiler CMake cache dropped (reconfigure with CMAKE_CXX_COMPILER_LAUNCHER)"
+else
+  echo "F6: LumeShaderCompiler CMake cache ok"
 fi
 
 # ---- F2 ----

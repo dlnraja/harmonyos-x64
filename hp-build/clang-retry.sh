@@ -1,20 +1,25 @@
 #!/bin/bash
-# harmonyos-x64 F5: ccache prefix_command wrapper. Re-runs a compiler invocation when the compiler
-# itself crashes (clang "PLEASE submit a bug report" / "frontend command failed ... exit code 13x").
-# Real compile errors are passed through unchanged (no retry). Max retries: CLANG_RETRY_MAX (default 2).
-# Log: ~/ohos-logs/clang-retry.log
-max=${CLANG_RETRY_MAX:-2}
+# harmonyos-x64 F5/F6: compiler retry wrapper. Used as
+#   - ccache prefix_command (/etc/ccache.conf)                      -> GN/ninja compiles via ccache
+#   - CMAKE_C/CXX_COMPILER_LAUNCHER (exported by 03-build.sh)       -> nested cmake sub-builds
+#     (LumeShaderCompiler / SPIRV-Tools-opt, libtiff, flatbuffers...) that call the prebuilt clang directly
+# Re-runs a compiler invocation only when the tool itself crashes (SIGSEGV/SIGBUS/GPF, clang
+# "PLEASE submit a bug report", "frontend command failed with exit code 13x"). Real compile errors
+# pass through unchanged. Max retries: CLANG_RETRY_MAX (default 3). Log: ~/ohos-logs/clang-retry.log
+if [ -n "${CLANG_RETRY_ACTIVE:-}" ]; then exec "$@"; fi   # never stack two retry layers
+export CLANG_RETRY_ACTIVE=1
+max=${CLANG_RETRY_MAX:-3}
 n=0
 err=$(mktemp "${TMPDIR:-/tmp}/clang-retry.XXXXXX")
 while :; do
   "$@" 2>"$err"
   rc=$?
-  if [ "$rc" -ne 0 ] && [ "$n" -lt "$max" ] && \
-     grep -qE "PLEASE submit a bug report|frontend command failed with exit code (13[0-9]|1[4-9][0-9])|Segmentation fault|Bus error" "$err"; then
+  if [ "$rc" -ne 0 ] && [ "$n" -lt "$max" ] && { [ "$rc" -ge 128 ] || \
+     grep -qE "PLEASE submit a bug report|frontend command failed with exit code (13[0-9]|1[4-9][0-9])|Segmentation fault|Bus error|general protection|Illegal instruction" "$err"; }; then
     n=$((n+1))
     out=$(printf '%s\n' "$@" | grep -A1 -x -- '-o' | tail -1)
-    echo "[$(date '+%F %T')] compiler crash rc=$rc, retry $n/$max: ${out:-?}" >> "$HOME/ohos-logs/clang-retry.log" 2>/dev/null
-    sleep 2
+    echo "[$(date '+%F %T')] tool crash rc=$rc, retry $n/$max: ${out:-$1}" >> "$HOME/ohos-logs/clang-retry.log" 2>/dev/null
+    sleep $((2*n))
     continue
   fi
   cat "$err" >&2

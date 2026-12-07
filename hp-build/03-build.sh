@@ -60,25 +60,39 @@ if [ -f $LOG/.clean-sdk-once ] || [ "${CLEAN_SDK:-0}" = 1 ]; then
   rm -rf out/sdk && rm -f $LOG/.clean-sdk-once
 fi
 
-echo "[$(date)] build start" >> $LOG/build.log
+# F6: reliability under load (repeated clang/lld SIGSEGV/SIGBUS + one in-memory corrupted read on 7/12).
+#  - HP_JOBS: product ninja parallelism (default 6; hb default is nproc+2 = 14). Change with HP_JOBS=N.
+#  - NINJA_NESTED_JOBS: -j of nested ninja in LumeShaderCompiler/build.sh (patched by 06 F6, default 4).
+#  - every nested cmake compile goes through clang-retry.sh (CMAKE_*_COMPILER_LAUNCHER).
+HP_JOBS=${HP_JOBS:-6}
+export NINJA_NESTED_JOBS=${NINJA_NESTED_JOBS:-4}
+export CMAKE_C_COMPILER_LAUNCHER=$HOME/hp-build/clang-retry.sh
+export CMAKE_CXX_COMPILER_LAUNCHER=$HOME/hp-build/clang-retry.sh
+HP_BUILD_RETRIES=${HP_BUILD_RETRIES:-3}
+CRASH_RE='PLEASE submit a bug report|frontend command failed with exit code 1[3-9][0-9]|Segmentation fault|Bus error|general protection|SyntaxError: Invalid or unexpected token'
+echo "[$(date)] build start (HP_JOBS=$HP_JOBS NINJA_NESTED_JOBS=$NINJA_NESTED_JOBS retries=$HP_BUILD_RETRIES)" >> $LOG/build.log
 rm -f $LOG/build.exit
 ulimit -n 4096 || true
 set +e
-./build.sh --product-name x86_64_virt --ccache >> $LOG/build.log 2>&1
+./build.sh --product-name x86_64_virt --ccache --ninja-args=-j$HP_JOBS >> $LOG/build.log 2>&1
 ec=$?
-# F5 (2nd layer): a tool crash not caught by clang-retry.sh (e.g. lld) -> one incremental re-run.
+# F5/F6 (2nd layer): when a pass fails with a tool crash signature, re-run build.sh incrementally,
+# up to HP_BUILD_RETRIES times. Errors of a retried pass are renamed so only the last pass counts.
 last_start=$(grep -n "build start" $LOG/build.log | tail -1 | cut -d: -f1)
-if tail -n +$last_start $LOG/build.log | grep -qE "=====build[[:space:]]+error=====" && \
-   tail -n +$last_start $LOG/build.log | grep -q "PLEASE submit a bug report"; then
-  echo "[$(date)] tool crash detected (PLEASE submit a bug report): one incremental re-run of build.sh" >> $LOG/build.log
-  echo "[$(date)] build retry" >> $LOG/build.log
-  ./build.sh --product-name x86_64_virt --ccache >> $LOG/build.log 2>&1
+pass_start=$last_start
+try=0
+while [ "$try" -lt "$HP_BUILD_RETRIES" ] && \
+      tail -n +$pass_start $LOG/build.log | grep -qE "=====build[[:space:]]+error=====" && \
+      tail -n +$pass_start $LOG/build.log | grep -qE "$CRASH_RE"; do
+  try=$((try+1))
+  sed -i "${pass_start},\$ s/=====build[[:space:]]\+error=====/=====build error (retried)=====/" $LOG/build.log
+  echo "[$(date)] tool crash detected: incremental re-run $try/$HP_BUILD_RETRIES of build.sh" >> $LOG/build.log
+  echo "[$(date)] build retry $try" >> $LOG/build.log
+  pass_start=$(grep -n "build retry $try" $LOG/build.log | tail -1 | cut -d: -f1)
+  sleep 30
+  ./build.sh --product-name x86_64_virt --ccache --ninja-args=-j$HP_JOBS >> $LOG/build.log 2>&1
   ec=$?
-  # count errors only after the retry marker
-  if ! tail -n +$(grep -n "build retry" $LOG/build.log | tail -1 | cut -d: -f1) $LOG/build.log | grep -qE "=====build[[:space:]]+error====="; then
-    sed -i "${last_start},\$ s/=====build[[:space:]]\+error=====/=====build error (retried)=====/" $LOG/build.log
-  fi
-fi
+done
 set -e
 # build.sh often returns 0 even on failure: believe the log and the images.
 if grep -E "=====build[[:space:]]+error=====" $LOG/build.log | tail -1 | grep -q error; then
