@@ -46,7 +46,8 @@ cp $K/x86_64_virt_defconfig.orig $K/x86_64_virt_defconfig
 } >> $K/x86_64_virt_defconfig
 cp $K/build_kernel.sh.orig $K/build_kernel.sh
 sed -i -e '/CPU_SUP_AMD\$/s/^/true #pc# /' -e '/CPU_SUP_HYGON\$/s/^/true #pc# /' -e '/obj-\\\$(CONFIG_CPU_SUP_AMD)/s/^/true #pc# /' $K/build_kernel.sh
-sed -i -e 's/--disable CPU_SUP_HYGON/--enable CPU_SUP_HYGON/' -e 's/--disable CPU_SUP_AMD/--enable CPU_SUP_AMD --enable DRM_VGEM/' $K/build_kernel.sh
+# F10: also force DEBUG_INFO off after olddefconfig (huge DWARF4 vmlinux.o broke ld/objcopy .debug_info relocs).
+sed -i -e 's/--disable CPU_SUP_HYGON/--enable CPU_SUP_HYGON/' -e 's/--disable CPU_SUP_AMD/--enable CPU_SUP_AMD --enable DRM_VGEM --disable DEBUG_INFO_DWARF4 --disable DEBUG_INFO_DWARF5 --disable DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT --enable DEBUG_INFO_NONE --disable DEBUG_INFO/' $K/build_kernel.sh
 diff -u $K/build_kernel.sh.orig $K/build_kernel.sh >> $LOG/build.log || true
 
 # 7.0 fixes: /bin/sh=bash (musl porting.sh) + drivers_peripheral_audio vendor_alsa_path feature
