@@ -15,6 +15,11 @@
 #      release tag 'OpenHarmony-v7.0-Release' -> 'v7.0-Release' -> packaging.InvalidVersion (2026-12-07 00:53).
 #      Fix (no retag): scripts/build sets SETUPTOOLS_SCM_PRETEND_VERSION (default 7.0.0, override with
 #      TAIHE_PRETEND_VERSION) for itself and its `uv build --wheel` child only.
+#  F5: prebuilt OHOS clang 15.0.4 segfaulted once (exit 139, Sema template instantiation) on
+#      ace_engine text_field_modifier.cpp at [12655/98247] (2026-12-07 04:33). Not reproducible:
+#      same command and the crash reproducer compile fine 4/4 alone, no OOM in dmesg. Workaround:
+#      ccache prefix_command -> ~/hp-build/clang-retry.sh retries a compile up to 2x only when the
+#      compiler crashes (set in /etc/ccache.conf, read whatever CCACHE_DIR hb uses).
 set -eu
 ROOT=${ROOT:-$HOME/ohos}
 cd "$ROOT"
@@ -65,6 +70,21 @@ PY
   echo "F4: taihe_ffi_gen scripts/build patched (SETUPTOOLS_SCM_PRETEND_VERSION)"
 else
   echo "F4: taihe_ffi_gen ok"
+fi
+
+# ---- F5 ----
+W=$HOME/hp-build/clang-retry.sh
+if [ -x "$W" ]; then
+  if ! grep -qs "^prefix_command = $W\$" /etc/ccache.conf; then
+    sudo touch /etc/ccache.conf
+    sudo sed -i '/^prefix_command *=/d' /etc/ccache.conf
+    echo "prefix_command = $W" | sudo tee -a /etc/ccache.conf >/dev/null
+    echo "F5: ccache prefix_command -> $W"
+  else
+    echo "F5: ccache retry wrapper ok"
+  fi
+else
+  echo "F5: WARNING $W missing (copy hp-build/clang-retry.sh)"
 fi
 
 # ---- F2 ----

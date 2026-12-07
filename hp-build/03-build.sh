@@ -66,6 +66,19 @@ ulimit -n 4096 || true
 set +e
 ./build.sh --product-name x86_64_virt --ccache >> $LOG/build.log 2>&1
 ec=$?
+# F5 (2nd layer): a tool crash not caught by clang-retry.sh (e.g. lld) -> one incremental re-run.
+last_start=$(grep -n "build start" $LOG/build.log | tail -1 | cut -d: -f1)
+if tail -n +$last_start $LOG/build.log | grep -qE "=====build[[:space:]]+error=====" && \
+   tail -n +$last_start $LOG/build.log | grep -q "PLEASE submit a bug report"; then
+  echo "[$(date)] tool crash detected (PLEASE submit a bug report): one incremental re-run of build.sh" >> $LOG/build.log
+  echo "[$(date)] build retry" >> $LOG/build.log
+  ./build.sh --product-name x86_64_virt --ccache >> $LOG/build.log 2>&1
+  ec=$?
+  # count errors only after the retry marker
+  if ! tail -n +$(grep -n "build retry" $LOG/build.log | tail -1 | cut -d: -f1) $LOG/build.log | grep -qE "=====build[[:space:]]+error====="; then
+    sed -i "${last_start},\$ s/=====build[[:space:]]\+error=====/=====build error (retried)=====/" $LOG/build.log
+  fi
+fi
 set -e
 # build.sh often returns 0 even on failure: believe the log and the images.
 if grep -E "=====build[[:space:]]+error=====" $LOG/build.log | tail -1 | grep -q error; then
