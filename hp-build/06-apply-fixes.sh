@@ -26,6 +26,8 @@
 #      CMAKE_C/CXX_COMPILER_LAUNCHER=clang-retry.sh, runs ninja with -j$HP_JOBS (6) and retries
 #      crashed passes. Here: patch LumeShaderCompiler/build.sh nested `ninja` to -j$NINJA_NESTED_JOBS
 #      and drop its CMakeCache once so the launcher is picked up (CMake reads it on first configure).
+#  F7: //base/update/updater/services/script:gen_yacc (generate_yacc.py) copies /usr/include/FlexLexer.h
+#      -> needs libfl-dev (flex alone does not ship it). FileNotFoundError at [3105/84827] on 2026-12-07.
 set -eu
 ROOT=${ROOT:-$HOME/ohos}
 cd "$ROOT"
@@ -50,8 +52,11 @@ declare -A PKG=([cmake]=cmake [ninja]=ninja-build [meson]=meson [libtool]=libtoo
   [gperf]=gperf [bison]=bison [flex]=flex [m4]=m4 [ruby]=ruby [javac]=default-jdk [perl]=perl [patch]=patch)
 missing=""
 for t in "${!PKG[@]}"; do command -v "$t" >/dev/null 2>&1 || missing="$missing ${PKG[$t]}"; done
+# F7: host headers/files (not commands) needed by GN actions
+declare -A FILEPKG=([/usr/include/FlexLexer.h]=libfl-dev)
+for f in "${!FILEPKG[@]}"; do [ -e "$f" ] || missing="$missing ${FILEPKG[$f]}"; done
 if [ -n "$missing" ]; then
-  echo "F3: installing missing host tools:$missing"
+  echo "F3/F7: installing missing host tools:$missing"
   sudo DEBIAN_FRONTEND=noninteractive apt-get update -q >/dev/null
   sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends $missing
 else

@@ -8,3 +8,4 @@ Scripts exécutés dans Ubuntu-22.04 (WSL2), voir `../docs/hp-wsl2-build.md`.
 
 - `clang-retry.sh` : wrapper F5 (voir ci-dessus). `03-build.sh` relance aussi `build.sh` une fois en incrémental après un crash d'outil.
 - F6 (fiabilité sous charge) : `03-build.sh` utilise `HP_JOBS` (défaut 6) comme `-j` du ninja produit, exporte `CMAKE_C/CXX_COMPILER_LAUNCHER=clang-retry.sh` pour les cmake imbriqués, et relance `build.sh` jusqu'à `HP_BUILD_RETRIES` (3) fois après un crash d'outil. `06-apply-fixes.sh` F6 limite le ninja imbriqué de LumeShaderCompiler à `NINJA_NESTED_JOBS` (4) et supprime une fois son cache CMake.
+- F7 : `libfl-dev` (pour `/usr/include/FlexLexer.h`, utilisé par `gen_yacc` de l'updater) dans `01-prereqs.sh` et dans le contrôle F3/F7 de `06-apply-fixes.sh`.

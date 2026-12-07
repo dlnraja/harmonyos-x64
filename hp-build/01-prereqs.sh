@@ -15,7 +15,7 @@ apt-get install -y --no-install-recommends cmake ninja-build meson libtool-bin t
   help2man re2c swig device-tree-compiler xxd squashfs-tools default-jdk default-jre python3-distutils python3-venv \
   apt-utils binutils binutils-dev gnutls-bin lib32ncurses5-dev libffi-dev libx11-dev libgl1-mesa-dev lib32z1-dev \
   xsltproc x11proto-core-dev libc6-dev-i386 libdwarf-dev jfsutils reiserfsprogs xfsprogs libtinfo-dev libncursesw5 \
-  doxygen libxinerama-dev libxcursor-dev libxrandr-dev libxi-dev m4 perl tar
+  doxygen libxinerama-dev libxcursor-dev libxrandr-dev libxi-dev m4 perl tar libfl-dev
 locale-gen en_US.UTF-8 || true
 curl -fsSL https://gitee.com/oschina/repo/raw/fork_flow/repo-py3 -o /usr/local/bin/repo || \
   curl -fsSL https://storage.googleapis.com/git-repo-downloads/repo -o /usr/local/bin/repo
