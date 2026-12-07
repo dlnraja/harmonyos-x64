@@ -1,6 +1,6 @@
 # SSOT — source unique de vérité (harmonyos-x64)
 
-**Dernière synchronisation du dépôt :** 2026-12-07 20:20 CET
+**Dernière synchronisation du dépôt :** 2026-12-07 20:29 CET
 Heures en Europe/Paris (CET, UTC+1). Détails historiques : `docs/NOTES-STATUS.md`.
 
 ## 1. Objectif et périmètre
@@ -56,6 +56,7 @@ Preuves : `docs/img/`, `tests-logs/`.
 - **2026-12-06 13:41** : relance du build après sync `default,ohos:standard` ; keepalive WSL+tmux ; publication auto à la fin si succès.
 - **2026-12-06 13:43** : ISO v2 aussi publiée en un seul `.xz` < 2 GiB (recommandé) ; les `.part-*` restent en repli.
 - **2026-12-06 14:01** : miroir Internet Archive en ligne (item `harmonyos-x64-v2-preview`). SourceForge en ligne (projet `harmonyos-x64`, dossier `v2-preview`). Les workflows/04-publish poussent vers IA si les secrets `IA_ACCESS_KEY` / `IA_SECRET_KEY` sont définis (à créer à la main, voir `docs/mirrors.md`).
+- **2026-12-07 20:3x** : F9b/F9c. F9b : la relance de 20:10 échoue à 20:18 (587/66 025), car le patch officiel `x86_pfnmap_tracking.patch` attend la ligne `amd-fch.h` dans `amd.c`. Elle est ajoutée à la copie upstream. F9c : la relance de 20:21 meurt à 20:22:48 sur un GPF de `gn` (`dmesg`) sans message dans le journal. `03-build.sh` relance désormais aussi quand `dmesg` montre un nouveau GPF ou segfault. Build relancé.
 - **2026-12-07 20:10** : F9 : le tree `kernel/linux/linux-6.6` (6.6.101) de la 7.0 contient des fichiers AMD plus récents que 6.6 (`amd.c`, `amd/pmc/pmc.c`, amdgpu `aqua_vanjaram.c` et `gfx_v9_4_3.c`, DC `link_dp_cts.c`). Ils sont cachés par le build officiel (CPU AMD désactivé) mais compilés par notre config PC. `06-apply-fixes.sh` les remplace par la version upstream v6.6.101 (`hp-build/kernel-6.6.101-amd/`, original en `*.ohos7`). Le `make` complet du noyau est validé sur le HP (181 s, rc=0). Build relancé en incrémental à 20:10:19.
 - **2026-12-07 18:01** : F8 : `03-build.sh` reconnaît comme crash les codes de signal de ninja (256−N : 245 SIGSEGV, 249 SIGBUS, 250 SIGABRT, 252 SIGILL, 248 SIGFPE, 247 SIGKILL ; et 128+N) ainsi que « linker failed due to signal » ; `HP_BUILD_RETRIES` passe de 3 à 6 ; build relancé.
 - **2026-12-07 11:57** : F7 : `libfl-dev` (fournit `/usr/include/FlexLexer.h`) ajouté à `01-prereqs.sh` et au contrôle F3/F7 de `06-apply-fixes.sh` ; build relancé en incrémental.

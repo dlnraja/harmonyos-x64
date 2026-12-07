@@ -77,7 +77,11 @@ CRASH_RE="PLEASE submit a bug report|frontend command failed with exit code 1[3-
 echo "[$(date)] build start (HP_JOBS=$HP_JOBS NINJA_NESTED_JOBS=$NINJA_NESTED_JOBS retries=$HP_BUILD_RETRIES)" >> $LOG/build.log
 rm -f $LOG/build.exit
 ulimit -n 4096 || true
+# F9c: some tools die without any message in the log (gn GPF at 20:22 on 7/12: "[GN] command failed",
+# nothing else). Count new user-space GPF/segfault lines in the kernel log during a pass as a crash too.
+dm_crashes() { sudo -n dmesg 2>/dev/null | grep -cE 'traps: .*general protection|segfault at' || true; }
 set +e
+dm0=$(dm_crashes)
 ./build.sh --product-name x86_64_virt --ccache --ninja-args=-j$HP_JOBS >> $LOG/build.log 2>&1
 ec=$?
 # F5/F6 (2nd layer): when a pass fails with a tool crash signature, re-run build.sh incrementally,
@@ -87,13 +91,14 @@ pass_start=$last_start
 try=0
 while [ "$try" -lt "$HP_BUILD_RETRIES" ] && \
       tail -n +$pass_start $LOG/build.log | grep -qE "=====build[[:space:]]+error=====" && \
-      tail -n +$pass_start $LOG/build.log | grep -qE "$CRASH_RE"; do
+      { tail -n +$pass_start $LOG/build.log | grep -qE "$CRASH_RE" || [ "$(dm_crashes)" -gt "${dm0:-0}" ]; }; do
   try=$((try+1))
   sed -i "${pass_start},\$ s/=====build[[:space:]]\+error=====/=====build error (retried)=====/" $LOG/build.log
   echo "[$(date)] tool crash detected: incremental re-run $try/$HP_BUILD_RETRIES of build.sh" >> $LOG/build.log
   echo "[$(date)] build retry $try" >> $LOG/build.log
   pass_start=$(grep -n "build retry $try" $LOG/build.log | tail -1 | cut -d: -f1)
   sleep 30
+  dm0=$(dm_crashes)
   ./build.sh --product-name x86_64_virt --ccache --ninja-args=-j$HP_JOBS >> $LOG/build.log 2>&1
   ec=$?
 done
