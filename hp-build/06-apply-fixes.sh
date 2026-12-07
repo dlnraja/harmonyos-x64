@@ -10,6 +10,11 @@
 #      Backport from drivers_peripheral master: declare the feature and use it.
 #  F3: host tools needed by product-build actions (third_party/libtiff/install.sh calls cmake:
 #      'cmake: command not found' at [12200/117096] on 2026-12-06). Install any missing one.
+#  F4: arkcompiler/taihe_ffi_gen (action //arkcompiler/taihe_ffi_gen:build_taihe) gets its version from
+#      setuptools_scm (pyproject dynamic version + compiler/build.py get_version). The checkout sits on the
+#      release tag 'OpenHarmony-v7.0-Release' -> 'v7.0-Release' -> packaging.InvalidVersion (2026-12-07 00:53).
+#      Fix (no retag): scripts/build sets SETUPTOOLS_SCM_PRETEND_VERSION (default 7.0.0, override with
+#      TAIHE_PRETEND_VERSION) for itself and its `uv build --wheel` child only.
 set -eu
 ROOT=${ROOT:-$HOME/ohos}
 cd "$ROOT"
@@ -40,6 +45,26 @@ if [ -n "$missing" ]; then
   sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends $missing
 else
   echo "F3: host tools ok"
+fi
+
+# ---- F4 ----
+T=arkcompiler/taihe_ffi_gen/scripts/build
+if [ -f "$T" ] && ! grep -q 'harmonyos-x64 F4' "$T"; then
+  python3 - "$T" <<'PY'
+import sys
+p = sys.argv[1]; s = open(p, encoding="utf-8").read()
+anchor = "import os\n"
+add = ('import os\n'
+       '# harmonyos-x64 F4: release tag "OpenHarmony-v7.0-Release" is not PEP 440 -> setuptools_scm\n'
+       '# InvalidVersion. Pretend a valid version for this build (wheel + _version.py stay consistent).\n'
+       'os.environ.setdefault("SETUPTOOLS_SCM_PRETEND_VERSION", os.environ.get("TAIHE_PRETEND_VERSION", "7.0.0"))\n')
+assert anchor in s, "scripts/build anchor not found"
+s = s.replace(anchor, add, 1)
+open(p, "w", encoding="utf-8").write(s)
+PY
+  echo "F4: taihe_ffi_gen scripts/build patched (SETUPTOOLS_SCM_PRETEND_VERSION)"
+else
+  echo "F4: taihe_ffi_gen ok"
 fi
 
 # ---- F2 ----
