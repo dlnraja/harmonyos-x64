@@ -14,3 +14,5 @@ harmonyos-x64 enables AMD for real PCs, so `hp-build/06-apply-fixes.sh` (F9) put
 - drivers/platform/x86/amd/pmc/pmc.c
 - drivers/gpu/drm/amd/amdgpu/gfx_v9_4_3.c (newer one includes `gfx_v9_4_3_cleaner_shader.h`)
 - drivers/gpu/drm/amd/display/dc/link/accessories/link_dp_cts.c (newer DC API)
+
+Local change: `arch/x86/kernel/cpu/amd.c` has one extra line, `#include <linux/platform_data/x86/amd-fch.h>` after `<linux/topology.h>`. It is the pre-image of the official OHOS hunk in `device/qemu/common/virt_full/kernel/patch/x86_pfnmap_tracking.patch`, which rewrites it to `<linux/platform_data/gpio/gpio-amd-fch.h>` (present in 6.6). Without it the patch fails and `build_kernel.sh` (set -e) aborts.
