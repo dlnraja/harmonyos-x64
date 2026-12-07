@@ -28,6 +28,11 @@
 #      and drop its CMakeCache once so the launcher is picked up (CMake reads it on first configure).
 #  F7: //base/update/updater/services/script:gen_yacc (generate_yacc.py) copies /usr/include/FlexLexer.h
 #      -> needs libfl-dev (flex alone does not ship it). FileNotFoundError at [3105/84827] on 2026-12-07.
+#  F9: the OHOS 7.0 linux-6.6 tree carries newer (post-6.6) amd.c / aqua_vanjaram.c / amd pmc.c that do
+#      not compile on 6.6 (c->topo, X86_MATCH_VFM_STEPS, ZEN5/6, rdmsrq, amdgpu_reg_state.h,
+#      linux/array_size.h). Official build hides this by disabling CPU_SUP_AMD; we enable AMD for real
+#      PCs, so put back the upstream v6.6.101 versions of every file in hp-build/kernel-6.6.101-amd/
+#      (amd.c, amd pmc.c, amdgpu aqua_vanjaram.c, gfx_v9_4_3.c, dc link_dp_cts.c; original -> *.ohos7).
 set -eu
 ROOT=${ROOT:-$HOME/ohos}
 cd "$ROOT"
@@ -120,6 +125,23 @@ if [ -f "$LC/CMakeCache.txt" ] && ! grep -qs clang-retry "$LC/build.ninja"; then
   echo "F6: LumeShaderCompiler CMake cache dropped (reconfigure with CMAKE_CXX_COMPILER_LAUNCHER)"
 else
   echo "F6: LumeShaderCompiler CMake cache ok"
+fi
+
+# ---- F9 ----
+F9SRC=${F9SRC:-$(cd "$(dirname "$0")" && pwd)/kernel-6.6.101-amd}
+[ -d "$F9SRC" ] || F9SRC=$HOME/harmonyos-x64-publish/hp-build/kernel-6.6.101-amd
+KSRC=kernel/linux/linux-6.6
+if [ -d "$F9SRC" ] && [ -d "$KSRC" ]; then
+  for f in $(cd "$F9SRC" && find . -name '*.[ch]' | sed 's#^\./##' | sort); do
+    if ! cmp -s "$F9SRC/$f" "$KSRC/$f"; then
+      [ -f "$KSRC/$f.ohos7" ] || cp "$KSRC/$f" "$KSRC/$f.ohos7"
+      cp "$F9SRC/$f" "$KSRC/$f"
+      echo "F9: $f -> upstream v6.6.101"
+    fi
+  done
+  echo "F9: kernel AMD files ok"
+else
+  echo "F9: WARNING $F9SRC or $KSRC missing"
 fi
 
 # ---- F2 ----
