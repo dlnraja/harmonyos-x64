@@ -1,6 +1,6 @@
 # SSOT — source unique de vérité (harmonyos-x64)
 
-**Dernière synchronisation du dépôt :** 2026-12-07 20:29 CET
+**Dernière synchronisation du dépôt :** 2026-12-07 20:47 CET
 Heures en Europe/Paris (CET, UTC+1). Détails historiques : `docs/NOTES-STATUS.md`.
 
 ## 1. Objectif et périmètre
@@ -18,7 +18,7 @@ ISO **OpenHarmony 7.0 x86_64** installable, démarrant en **BIOS et UEFI**, d'ab
 | Miroir IA | https://archive.org/details/harmonyos-x64-v2-preview (disponible, 6/12/2026) |
 | Miroir SourceForge | https://sourceforge.net/projects/harmonyos-x64/files/v2-preview/ (disponible, 6/12/2026) |
 | Workflows | `kernel-and-iso.yml` (runner GitHub, non validé en conditions réelles ; se déclenche par `workflow_dispatch` ou par tag `build-v*` — le tag `v2-preview` a déclenché un run par erreur, annulé, déclencheur corrigé) ; `full-ohos-build-selfhosted.yml` (runner auto-hébergé **non enregistré**, TODO des patches remplacé par `apply-ohos-qemu-patches.sh`, non testé) |
-| Build complet 7.0 | **en cours** : relance F9 le 2026-12-07 à 20:10:19 CET (incrémentale, `HP_JOBS=6`, 6 relances max). L'échec de 18:57:49 (noyau, `amd.c` incompatible avec linux-6.6) est corrigé par F9 ; le `make` complet du noyau passe sur le HP (`bzImage`, rc=0). Journaux de l'échec : `build-results/20261207-1858/`. Voir §7. |
+| Build complet 7.0 | **en cours** : relance F9c le 2026-12-07 à 20:29:55 CET (incrémentale, `HP_JOBS=6`, 6 relances max). Le noyau est en compilation dans `build_kernel` : `arch/x86/kernel/cpu/amd.o` compilé à 20:44:28 (F9), patchs OHOS appliqués sans échec. Échecs précédents : 18:57:49 (`amd.c` contre linux-6.6), 20:18 (hunk `x86_pfnmap_tracking.patch`, F9b), 20:22:48 (GPF de `gn`, F9c). Voir §7. |
 
 ## 3. Versions
 - OpenHarmony : 7.0-Release (tag `OpenHarmony-v7.0-Release`), manifeste `https://gitcode.com/openharmony/manifest.git` (le manifeste 7.0 n'existe pas sur gitee). Verrou ohos-qemu : manifeste `f079c4ad9848f9cc4a9a4b3a3613ad8fbb142549`, 519 projets.
@@ -56,7 +56,7 @@ Preuves : `docs/img/`, `tests-logs/`.
 - **2026-12-06 13:41** : relance du build après sync `default,ohos:standard` ; keepalive WSL+tmux ; publication auto à la fin si succès.
 - **2026-12-06 13:43** : ISO v2 aussi publiée en un seul `.xz` < 2 GiB (recommandé) ; les `.part-*` restent en repli.
 - **2026-12-06 14:01** : miroir Internet Archive en ligne (item `harmonyos-x64-v2-preview`). SourceForge en ligne (projet `harmonyos-x64`, dossier `v2-preview`). Les workflows/04-publish poussent vers IA si les secrets `IA_ACCESS_KEY` / `IA_SECRET_KEY` sont définis (à créer à la main, voir `docs/mirrors.md`).
-- **2026-12-07 20:3x** : F9b/F9c. F9b : la relance de 20:10 échoue à 20:18 (587/66 025), car le patch officiel `x86_pfnmap_tracking.patch` attend la ligne `amd-fch.h` dans `amd.c`. Elle est ajoutée à la copie upstream. F9c : la relance de 20:21 meurt à 20:22:48 sur un GPF de `gn` (`dmesg`) sans message dans le journal. `03-build.sh` relance désormais aussi quand `dmesg` montre un nouveau GPF ou segfault. Build relancé.
+- **2026-12-07 20:29** : F9b/F9c. F9b : la relance de 20:10 échoue à 20:18 (587/66 025), car le patch officiel `x86_pfnmap_tracking.patch` attend la ligne `amd-fch.h` dans `amd.c`. Elle est ajoutée à la copie upstream. F9c : la relance de 20:21 meurt à 20:22:48 sur un GPF de `gn` (`dmesg`) sans message dans le journal. `03-build.sh` relance désormais aussi quand `dmesg` montre un nouveau GPF ou segfault. Build relancé à 20:29:55 ; `amd.o` compilé à 20:44:28.
 - **2026-12-07 20:10** : F9 : le tree `kernel/linux/linux-6.6` (6.6.101) de la 7.0 contient des fichiers AMD plus récents que 6.6 (`amd.c`, `amd/pmc/pmc.c`, amdgpu `aqua_vanjaram.c` et `gfx_v9_4_3.c`, DC `link_dp_cts.c`). Ils sont cachés par le build officiel (CPU AMD désactivé) mais compilés par notre config PC. `06-apply-fixes.sh` les remplace par la version upstream v6.6.101 (`hp-build/kernel-6.6.101-amd/`, original en `*.ohos7`). Le `make` complet du noyau est validé sur le HP (181 s, rc=0). Build relancé en incrémental à 20:10:19.
 - **2026-12-07 18:01** : F8 : `03-build.sh` reconnaît comme crash les codes de signal de ninja (256−N : 245 SIGSEGV, 249 SIGBUS, 250 SIGABRT, 252 SIGILL, 248 SIGFPE, 247 SIGKILL ; et 128+N) ainsi que « linker failed due to signal » ; `HP_BUILD_RETRIES` passe de 3 à 6 ; build relancé.
 - **2026-12-07 11:57** : F7 : `libfl-dev` (fournit `/usr/include/FlexLexer.h`) ajouté à `01-prereqs.sh` et au contrôle F3/F7 de `06-apply-fixes.sh` ; build relancé en incrémental.
@@ -68,7 +68,7 @@ Preuves : `docs/img/`, `tests-logs/`.
 - Pas de runner auto-hébergé enregistré sans accord explicite du propriétaire.
 
 ## 7. Build complet sur le HP (WSL2)
-**Statut HP au 2026-12-07 20:14 Europe/Paris :** build **en cours** : relance F9 à 20:10:19 CET, ninja à 223 / 66 045, 0 erreur. Une seule instance de `05-wait-and-publish.sh` ; tmux `ohos` (keep, build, publish), keepalive WSL et keepawake actifs. Échec précédent (18:57:49, noyau `amd.c`) corrigé par F9.
+**Statut HP au 2026-12-07 20:47 Europe/Paris :** build **en cours** : relance de 20:29:55 CET, ninja à 880 / 65 897, 0 FAILED. L'action `build_kernel` tourne et `amd.o` est compilé. Une seule instance de `05-wait-and-publish.sh` ; tmux `ohos` (keep, build, publish), keepalive WSL et keepawake actifs.
 - Sync initiale le **6/12/2026 à 12:30** (tag `OpenHarmony-v7.0-Release`) ; succès avant 13:03 ; LFS 13:03–13:15 ; prébuilts OK, `SYNC_DONE` 13:24. Sync du groupe complémentaire : `GROUP_SYNC_DONE` 13:46.
 - **Échec 13:26** : `./build.sh --product-name x86_64_virt` (le nom de produit est **correct** : `vendor/ohemu/qemu_x86_64_linux_full/config.json` définit `product_name=x86_64_virt`). Erreur LOAD : `find component harfbuzz failed` (puis, pour le sous-build `ohos-sdk`, `ace_engine_lite`). Cause : `repo init -g ohos:standard` **exclut le groupe `default`**, donc `third_party/harfbuzz` et `foundation/arkui/ace_engine_lite` (groupes `default,ohos:mini,ohos:small` uniquement) n'avaient pas été synchronisés. `03-build.sh` avait en plus enregistré `BUILD_EXIT=0` alors que le journal contenait `=====build error=====` (`build.sh` renvoie 0 même en échec ; pas d'images).
 - **Correctifs** : `repo init -g default,ohos:standard` puis `repo sync` (harfbuzz et ace_engine_lite présents) ; `03-build.sh` écrit le vrai statut dans `~/ohos-logs/build.exit` (journal + présence de `system.img`) ; 04/05 ne publient d'images qu'en cas de succès.
