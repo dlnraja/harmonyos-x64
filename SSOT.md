@@ -1,6 +1,6 @@
 # SSOT — source unique de vérité (harmonyos-x64)
 
-**Dernière synchronisation du dépôt :** 2026-12-08 00:39 CET
+**Dernière synchronisation du dépôt :** 2026-12-08 00:44 CET
 Heures en Europe/Paris (CET, UTC+1). Détails historiques : `docs/NOTES-STATUS.md`.
 
 ## 1. Objectif et périmètre
@@ -18,7 +18,7 @@ ISO **OpenHarmony 7.0 x86_64** installable, démarrant en **BIOS et UEFI**, d'ab
 | Miroir IA | https://archive.org/details/harmonyos-x64-v2-preview (disponible, 6/12/2026) |
 | Miroir SourceForge | https://sourceforge.net/projects/harmonyos-x64/files/v2-preview/ (disponible, 6/12/2026) |
 | Workflows | `kernel-and-iso.yml` (runner GitHub, non validé en conditions réelles ; se déclenche par `workflow_dispatch` ou par tag `build-v*` — le tag `v2-preview` a déclenché un run par erreur, annulé, déclencheur corrigé) ; `full-ohos-build-selfhosted.yml` (runner auto-hébergé **non enregistré**, TODO des patches remplacé par `apply-ohos-qemu-patches.sh`, non testé) |
-| Build complet 7.0 | **en cours** : relance F9c le 2026-12-07 à 20:29:55 CET (incrémentale, `HP_JOBS=6`, 6 relances max). La première passe de cette relance s’est arrêtée vers 21:12–21:17 (crash `clang++`, `code=245`, et lien `vmlinux` en échec) ; relance automatique **1/6** à 21:17:23. À 21:56, ninja de cette passe à **1 566 / 64 752**, 0 `FAILED`. `build_kernel` recompile : `amd.o` 21:28, `aqua_vanjaram.o` 21:47, `pmc.o` 21:50, `gfx_v9_4_3.o` 21:52 ; pas encore de `bzImage`. Voir §7. |
+| Build complet 7.0 | **en cours** : relance F10 le 2026-12-08 à 00:39:32 CET (incrémentale, `HP_JOBS=6`, 6 relances max), noyau sans debug info. Échec précédent : 2026-12-07 22:05:55 au RSTRIP de `vmlinux` (`objcopy .debug_info`), corrigé par F10 ; build noyau autonome vérifié (`bzImage`, rc=0). Voir §7. |
 
 ## 3. Versions
 - OpenHarmony : 7.0-Release (tag `OpenHarmony-v7.0-Release`), manifeste `https://gitcode.com/openharmony/manifest.git` (le manifeste 7.0 n'existe pas sur gitee). Verrou ohos-qemu : manifeste `f079c4ad9848f9cc4a9a4b3a3613ad8fbb142549`, 519 projets.
@@ -47,6 +47,7 @@ Preuves : `docs/img/`, `tests-logs/`.
 6. L'installateur efface le disque choisi : jamais hors VM / disque jetable.
 
 ## 6. Décisions (datées)
+- **2026-12-08 00:39** : F10 : noyau sans debug info (`CONFIG_DEBUG_INFO_NONE=y`, fragment PC + `scripts/config` de `build_kernel.sh`). Le `vmlinux.o` DWARF4 de ~1,9 Go faisait échouer `ld`/`objcopy` 2.38 au lien final (passe de 20:29 et arrêt de 22:05:55). Build noyau autonome sur le HP : rc=0 en 1 569 s, `vmlinux.o` 137 Mo, `bzImage` 22,9 Mo (00:27). Build produit relancé en incrémental à 00:39:32.
 - **2026-12-06 (matin)** : base OpenHarmony, pas HarmonyOS commercial (pas d'image publique x86_64 ; on ne télécharge/redistribue pas d'images commerciales).
 - **2026-12-06** : utiliser les images communautaires ohos-qemu v20261204 comme première base, avec ISO hybride GRUB maison.
 - **2026-12-06 07:35** : neutraliser `mke2fs` automatique de `qemu-init-setup.sh` (cause de l'effacement des disques).
@@ -68,7 +69,7 @@ Preuves : `docs/img/`, `tests-logs/`.
 - Pas de runner auto-hébergé enregistré sans accord explicite du propriétaire.
 
 ## 7. Build complet sur le HP (WSL2)
-**Statut HP au 2026-12-07 23:51 Europe/Paris :** build **terminé en échec définitif** à 22:05:55 CET. Relance F9 de 20:29:55 CET : 2 passes (passe initiale + **relance automatique 1/6** à 21:17:23 CET), puis arrêt définitif. `~/ohos-logs/build.exit` = **1** (écrit 22:05:55). Aucun `ninja`, `build.sh`, `03-build.sh` ni `05-wait-and-publish` en cours ; fenêtres build et publish de tmux `ohos` revenues au prompt, seul le keepalive WSL tourne. Étape en échec : `ACTION //device/qemu/common/virt_full/kernel:build_kernel` (`FAILED: [code=2] packages/phone/images/bzImage`, ninja `ret_code: 2`, progression max de la passe **1 687 / 64 752**). Erreur exacte, au post-traitement du `vmlinux` final (après `LD vmlinux`, `SORTTAB`, `RELOCS`) : `objcopy: vmlinux(.debug_info): relocation 3366711 has invalid symbol index 671088641`, puis `make[3]: *** [arch/x86/Makefile.postlink:33: vmlinux] Error 1`, `make[2]: *** [scripts/Makefile.vmlinux:37: vmlinux] Error 2` (`Deleting file 'vmlinux'`). Pas de `bzImage`, répertoire `out/x86_64_virt/packages/phone/images/` vide. `clang-retry.log` : 1 entrée (22:02:53, rc=1, `photo_asset_custom_record_napi.o`, objet ensuite produit à 22:03:19). Le waiter de publication a déposé les journaux dans `build-results/20261207-2206/` (22:06 CET), sans release d'images. Disque WSL : 21 % utilisés, 763 Go libres sur 1 007 Go.
+**Statut HP au 2026-12-08 00:45 Europe/Paris :** build **en cours** : relance F10 à 00:39:32 CET, ninja à 447 / 64 346, 0 `FAILED`. Une seule instance de `03-build.sh`, de ninja et de `05-wait-and-publish.sh` ; tmux `ohos` (keep, build, publish), keepalive WSL et keepawake actifs.
 - Sync initiale le **6/12/2026 à 12:30** (tag `OpenHarmony-v7.0-Release`) ; succès avant 13:03 ; LFS 13:03–13:15 ; prébuilts OK, `SYNC_DONE` 13:24. Sync du groupe complémentaire : `GROUP_SYNC_DONE` 13:46.
 - **Échec 13:26** : `./build.sh --product-name x86_64_virt` (le nom de produit est **correct** : `vendor/ohemu/qemu_x86_64_linux_full/config.json` définit `product_name=x86_64_virt`). Erreur LOAD : `find component harfbuzz failed` (puis, pour le sous-build `ohos-sdk`, `ace_engine_lite`). Cause : `repo init -g ohos:standard` **exclut le groupe `default`**, donc `third_party/harfbuzz` et `foundation/arkui/ace_engine_lite` (groupes `default,ohos:mini,ohos:small` uniquement) n'avaient pas été synchronisés. `03-build.sh` avait en plus enregistré `BUILD_EXIT=0` alors que le journal contenait `=====build error=====` (`build.sh` renvoie 0 même en échec ; pas d'images).
 - **Correctifs** : `repo init -g default,ohos:standard` puis `repo sync` (harfbuzz et ace_engine_lite présents) ; `03-build.sh` écrit le vrai statut dans `~/ohos-logs/build.exit` (journal + présence de `system.img`) ; 04/05 ne publient d'images qu'en cas de succès.
@@ -115,7 +116,7 @@ Preuves : `docs/img/`, `tests-logs/`.
 - Arrêt keepalive WSL : créer `C:\Users\HP\ohos-build-logs\STOP-WSL`.
 
 ## 8. Prochaines étapes
-1. Suivre la relance F9 (20:10:19 CET). Vérifier que `build_kernel` passe (vers 6 586 / ~66 000) puis que le build va jusqu'aux images ; ensuite, récupérer les images et le noyau exact, et regarder si `renderD128` est possible avec vgem/i915/amdgpu (amdgpu est désormais compilé). Le test RAM du HP reste pertinent pour les crashs antérieurs (clang/lld/python).
+1. Suivre la relance F10 (2026-12-08 00:39:32 CET). Vérifier que `build_kernel` produit `out/x86_64_virt/packages/phone/images/bzImage`, puis que le build va jusqu'aux images ; ensuite, récupérer les images et regarder si `renderD128` est possible avec vgem/i915/amdgpu. Le test RAM du HP reste pertinent (crashs clang/lld/python/gn).
 2. Reconstruire l'ISO avec ce noyau (+ correctif anti-formatage, à reporter dans le `vendor` si le build l'embarque), retester la matrice.
 3. Authentifier `gh` sur le HP pour publier journaux et images ; **accord du propriétaire requis** avant d'enregistrer un runner auto-hébergé (`full-ohos-build-selfhosted.yml`).
 4. Valider `kernel-and-iso.yml` en exécution réelle sur GitHub Actions.
